@@ -23,6 +23,13 @@ window.SHOW_DATA = {
     copyrightYear: '2026'
   },
 
+  themeAudio: {
+    src: 'assets/theme.mp3',
+    title: 'شغّل تتر كورة في الأوت',
+    playingTitle: 'جاري تشغيل تتر البرنامج',
+    defaultDurationSeconds: 39
+  },
+
   platforms: [
     {
       id: 'youtube',
@@ -64,9 +71,15 @@ window.SHOW_DATA = {
     // توقيت القاهرة (+02:00): السبت 5 ديسمبر 2026 الساعة 6:00 مساءً
     releaseIso: '2026-12-05T18:00:00+02:00',
     cover: 'assets/ep3_cover.jpg',
-    // TODO: استبدل الرابط برابط فيديو الخطيب المباشر فور النشر
-    watchUrl: 'https://www.youtube.com/@KoraFiElOut',
-    ctaBeforeRelease: 'توجّه لقناة يوتيوب وتابع العرض',
+    // TODO: استبدل روابط القنوات بالروابط المباشرة للحلقة الثالثة فور النشر الساعة 6:00 مساءً
+    links: {
+      youtube: 'https://www.youtube.com/@KoraFiElOut',
+      tiktok: 'https://www.tiktok.com/@korafielout',
+      instagram: 'https://www.instagram.com/korafielout/',
+      facebook: 'https://www.facebook.com/KoraFiElOut',
+      x: 'https://x.com/korafielout'
+    },
+    ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
       'الخطيب سجل 24 هدف مع منتخب مصر؟ فصلنا مباريات الأولمبياد عن الفئة الأولى للفيفا، ورجعنا لأرشيف هدف تونس 1977 المنسي.',
@@ -75,7 +88,28 @@ window.SHOW_DATA = {
       'قاعدة بيانات الكرة المصرية (د. طارق سعيد)',
       'سجلات الاتحاد المصري لكرة القدم ومعايير الفيفا لمباريات الفئة الأولى (Category A) بعد 1952',
       'لقطة أرشيفية: هدف محمود الخطيب في مرمى تونس (تصفيات مونديال 1978 - 25 نوفمبر 1977)'
-    ]
+    ],
+    debate: {
+      sectionKicker: 'محكمة الأوت',
+      sectionTitle: 'صمّم كارت رأيك للستوري',
+      question: 'رأيك بصراحة في أرقام الخطيب مع المنتخب؟',
+      defaultName: 'مشاهد من كورة في الأوت',
+      handleWatermark: '@korafielout',
+      siteUrl: 'korafielout.github.io',
+      downloadFilename: 'korafielout-opinion.png',
+      choices: [
+        {
+          id: '1',
+          accent: 'gold',
+          label: '1 | أسطورة اتظلمت بقلة الماتشات'
+        },
+        {
+          id: '2',
+          accent: 'crimson',
+          label: '2 | أسطورة أندية مش منتخبات'
+        }
+      ]
+    }
   },
 
   episodes: [
@@ -84,8 +118,14 @@ window.SHOW_DATA = {
       title: 'الخطيب مع المنتخب: أسطورة الأهلي.. بس؟!',
       cover: 'assets/ep3_cover.jpg',
       badge: 'الحلقة الجديدة',
-      // TODO: استبدل الرابط برابط فيديو الخطيب المباشر فور النشر
-      watchUrl: 'https://www.youtube.com/@KoraFiElOut',
+      // TODO: استبدل روابط القنوات بالروابط المباشرة للحلقة الثالثة فور النشر الساعة 6:00 مساءً
+      links: {
+        youtube: 'https://www.youtube.com/@KoraFiElOut',
+        tiktok: 'https://www.tiktok.com/@korafielout',
+        instagram: 'https://www.instagram.com/korafielout/',
+        facebook: 'https://www.facebook.com/KoraFiElOut',
+        x: 'https://x.com/korafielout'
+      },
       sources: [
         'أرشيف الإحصائيات الدولية RSSSF (سجل مباريات وأهداف محمود الخطيب الدولية)',
         'قاعدة بيانات الكرة المصرية (د. طارق سعيد)',
@@ -98,36 +138,88 @@ window.SHOW_DATA = {
       title: 'مرموش vs تريزيجيه: الفلوس ما كسبتش؟!',
       cover: 'assets/ep_marmoush_trez.jpg',
       badge: 'تحليل بالأرقام',
-      // TODO: استبدل الرابط برابط حلقة مرموش وتريزيجيه المباشر فور توفره
-      watchUrl: 'https://www.youtube.com/@KoraFiElOut',
-      sources: ['سيتم إضافة روابط المصادر التفصيلية قريباً']
+      links: {
+        youtube: 'https://www.youtube.com/shorts/Q1daosvvO9k',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7715480841517878535',
+        instagram: 'https://www.instagram.com/p/DgiF_8vhd6K/',
+        facebook: '',
+        x: ''
+      },
+      sources: ['سيتم إضافة المصادر التفصيلية قريباً']
+    },
+    {
+      id: 'ep-ahly-zamalek',
+      title: 'حقيقتين في مقتل! | الأهلي ولا الزمالك آخر 3 مواسم',
+      cover: 'assets/ep_ahly_zamalek.jpg',
+      badge: 'تحليل بالأرقام',
+      links: {
+        youtube: 'https://www.youtube.com/shorts/dl5vBC61d0s',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7715072660522290433',
+        instagram: '',
+        facebook: '',
+        x: ''
+      },
+      sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
       id: 'ep-bassem-belal',
       title: 'تاريخك كله 60 جون؟! باسم مرسي vs أحمد بلال',
       cover: 'assets/ep_bassem_belal.jpg',
       badge: 'الأكثر مشاهدة',
-      // TODO: استبدل الرابط برابط فيديو باسم مرسي وأحمد بلال المباشر فور توفره
-      watchUrl: 'https://www.tiktok.com/@korafielout',
-      sources: ['سيتم إضافة روابط المصادر التفصيلية قريباً']
+      links: {
+        youtube: 'https://www.youtube.com/shorts/qR2dcNYguOk',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7714718343487327509',
+        instagram: 'https://www.instagram.com/p/DgdErzJs3w4/',
+        facebook: '',
+        x: ''
+      },
+      sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
       id: 'ep-billion-squad',
       title: 'فرقة المليار؟!',
       cover: 'assets/ep_billion_squad.jpg',
       badge: 'ملف خاص',
-      // TODO: استبدل الرابط برابط حلقة فرقة المليار المباشر فور توفره
-      watchUrl: 'https://www.youtube.com/@KoraFiElOut',
-      sources: ['سيتم إضافة روابط المصادر التفصيلية قريباً']
+      links: {
+        youtube: 'https://www.youtube.com/shorts/CINeQ1dPtXI',
+        tiktok: '',
+        instagram: 'https://www.instagram.com/p/DgaZzdqADxD/',
+        facebook: '',
+        x: ''
+      },
+      sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
       id: 'ep-united',
       title: 'اليونايتد في التشامبيونشيب؟!',
       cover: 'assets/ep_united.jpg',
       badge: 'أرشيف الأرقام',
-      // TODO: استبدل الرابط برابط حلقة اليونايتد المباشر فور توفره
-      watchUrl: 'https://www.youtube.com/@KoraFiElOut',
-      sources: ['سيتم إضافة روابط المصادر التفصيلية قريباً']
+      links: {
+        youtube: 'https://www.youtube.com/shorts/wWfNYyDDqe4',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7714013183282875668',
+        instagram: 'https://www.instagram.com/reel/DgX4YvngtHh/',
+        facebook: '',
+        x: ''
+      },
+      sources: ['سيتم إضافة المصادر التفصيلية قريباً']
+    }
+  ],
+
+  /**
+   * لوحة شرف الكشّافين: أضف مقترح كل حلقة جديدة هنا خلال ثوانٍ
+   */
+  hallOfFame: [
+    {
+      name: 'Abo Essam',
+      handle: '@aboessam000',
+      profileUrl: 'https://www.tiktok.com/@aboessam000',
+      platform: 'tiktok',
+      platformLabel: 'تيك توك',
+      episodeCount: 1,
+      rank: 'كشّاف حلقة',
+      episodeId: 'ep3-khatib',
+      episodeTitle: 'أسطورة الأهلي.. بس؟! | محمود الخطيب',
+      quote: 'ممكن إحصائية للخطيب مع المنتخب علشان نسكت الشكاكين'
     }
   ]
 };

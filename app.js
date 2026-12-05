@@ -1,5 +1,5 @@
 /**
- * كورة في الأوت — Mini Show Hub Logic
+ * كورة في الأوت: Mini Show Hub Logic
  * Pure Vanilla JS (zero dependencies, instant load in in-app browsers)
  */
 (function () {
@@ -18,6 +18,12 @@
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>',
     play:
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 4.6a1 1 0 0 1 1.52-.85l11 6.9a1 1 0 0 1 0 1.7l-11 6.9A1 1 0 0 1 7.5 18.4V4.6Z"/></svg>',
+    pause:
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1"/></svg>',
+    download:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>',
+    share:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>',
     archive:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>',
     mail:
@@ -152,7 +158,12 @@
     }
     if (titleEl) titleEl.textContent = ep.title;
     if (summaryEl) summaryEl.textContent = ep.summary;
-    if (watchBtn && ep.watchUrl) watchBtn.href = ep.watchUrl;
+
+    if (watchBtn) {
+      watchBtn.addEventListener('click', function () {
+        openWatchModal(ep);
+      });
+    }
 
     if (sourcesBtn) {
       sourcesBtn.addEventListener('click', function () {
@@ -168,7 +179,7 @@
 
       if (remainingMs > 0) {
         if (badgeEl) badgeEl.textContent = ep.badgeBeforeRelease || 'الحلقة الجديدة';
-        if (ctaText) ctaText.textContent = ep.ctaBeforeRelease || 'توجّه لقناة يوتيوب وتابع العرض';
+        if (ctaText) ctaText.textContent = ep.ctaBeforeRelease || 'اختر المنصة وتابع العرض';
         if (livePillEl) livePillEl.hidden = true;
         if (countdownBox) countdownBox.hidden = false;
         if (countdownTimer) countdownTimer.textContent = formatDuration(remainingMs);
@@ -253,24 +264,13 @@
       const card = document.createElement('article');
       card.className = 'comic-card episode-card';
 
-      const posterLink = document.createElement('a');
-      posterLink.className = 'episode-poster-wrap';
-      posterLink.href = ep.watchUrl;
-      posterLink.target = '_blank';
-      posterLink.rel = 'noopener noreferrer';
-      posterLink.setAttribute('aria-label', 'مشاهدة: ' + ep.title);
-
-      if (ep.badge) {
-        const badge = document.createElement('span');
-        badge.className = 'comic-stamp comic-stamp--crimson episode-badge-pin';
-        badge.setAttribute('data-episode-badge', ep.id);
-        if (featuredEpisode && ep.id === featuredEpisode.id && isFeaturedReleased) {
-          badge.textContent = featuredEpisode.badgeAfterRelease || 'متاحة الآن';
-        } else {
-          badge.textContent = ep.badge;
-        }
-        posterLink.appendChild(badge);
-      }
+      const posterBtn = document.createElement('button');
+      posterBtn.type = 'button';
+      posterBtn.className = 'episode-poster-wrap';
+      posterBtn.setAttribute('aria-label', 'اختر منصة مشاهدة: ' + ep.title);
+      posterBtn.addEventListener('click', function () {
+        openWatchModal(ep);
+      });
 
       const frame = document.createElement('div');
       frame.className = 'poster-frame';
@@ -284,10 +284,22 @@
       applyImageFallback(img, ep.title);
 
       frame.appendChild(img);
-      posterLink.appendChild(frame);
+      posterBtn.appendChild(frame);
 
       const body = document.createElement('div');
       body.className = 'episode-card-body';
+
+      if (ep.badge) {
+        const badge = document.createElement('span');
+        badge.className = 'comic-stamp comic-stamp--crimson episode-card-badge';
+        badge.setAttribute('data-episode-badge', ep.id);
+        if (featuredEpisode && ep.id === featuredEpisode.id && isFeaturedReleased) {
+          badge.textContent = featuredEpisode.badgeAfterRelease || 'متاحة الآن';
+        } else {
+          badge.textContent = ep.badge;
+        }
+        body.appendChild(badge);
+      }
 
       const title = document.createElement('h3');
       title.className = 'episode-card-title';
@@ -296,13 +308,14 @@
       const actions = document.createElement('div');
       actions.className = 'episode-card-actions';
 
-      const watchLink = document.createElement('a');
-      watchLink.className = 'comic-btn comic-btn--gold';
-      watchLink.href = ep.watchUrl;
-      watchLink.target = '_blank';
-      watchLink.rel = 'noopener noreferrer';
-      watchLink.innerHTML =
+      const watchBtn = document.createElement('button');
+      watchBtn.type = 'button';
+      watchBtn.className = 'comic-btn comic-btn--gold';
+      watchBtn.innerHTML =
         '<span class="btn-icon" aria-hidden="true">' + ICONS.play + '</span><span>شاهد الحلقة</span>';
+      watchBtn.addEventListener('click', function () {
+        openWatchModal(ep);
+      });
 
       const sourcesBtn = document.createElement('button');
       sourcesBtn.type = 'button';
@@ -313,16 +326,826 @@
         openSourcesModal(ep.title, ep.sources || []);
       });
 
-      actions.appendChild(watchLink);
+      actions.appendChild(watchBtn);
       actions.appendChild(sourcesBtn);
 
       body.appendChild(title);
       body.appendChild(actions);
 
-      card.appendChild(posterLink);
+      card.appendChild(posterBtn);
       card.appendChild(body);
       grid.appendChild(card);
     });
+  }
+
+  /* ==========================================================================
+     Watch Platform Picker Modal (#watch-modal)
+     ========================================================================== */
+
+  const WATCH_PLATFORMS = [
+    { id: 'youtube', label: 'يوتيوب' },
+    { id: 'tiktok', label: 'تيك توك' },
+    { id: 'instagram', label: 'إنستجرام' },
+    { id: 'facebook', label: 'فيسبوك' },
+    { id: 'x', label: 'منصة X' }
+  ];
+
+  function openWatchModal(episode) {
+    if (!episode) return;
+    const titleEl = document.getElementById('watch-modal-title');
+    const thumbEl = document.getElementById('watch-modal-thumb');
+    const listEl = document.getElementById('watch-platforms-list');
+    if (!titleEl || !listEl) return;
+
+    titleEl.textContent = episode.title || 'اختر المنصة';
+
+    if (thumbEl) {
+      if (episode.cover) {
+        thumbEl.src = episode.cover;
+        thumbEl.alt = episode.title || '';
+        thumbEl.hidden = false;
+      } else {
+        thumbEl.hidden = true;
+      }
+    }
+
+    listEl.innerHTML = '';
+    const links = episode.links || {};
+
+    WATCH_PLATFORMS.forEach(function (platform) {
+      const url = typeof links[platform.id] === 'string' ? links[platform.id].trim() : '';
+      if (!url) return;
+
+      const link = document.createElement('a');
+      link.className = 'watch-platform-btn watch-platform-btn--' + platform.id;
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      const iconBox = document.createElement('span');
+      iconBox.className = 'platform-icon-box';
+      iconBox.setAttribute('aria-hidden', 'true');
+      iconBox.innerHTML = ICONS[platform.id] || ICONS.play;
+
+      const label = document.createElement('span');
+      label.className = 'watch-platform-label';
+      label.textContent = 'مشاهدة على ' + platform.label;
+
+      const arrow = document.createElement('span');
+      arrow.className = 'platform-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.innerHTML = ICONS.arrowLeft;
+
+      link.appendChild(iconBox);
+      link.appendChild(label);
+      link.appendChild(arrow);
+      listEl.appendChild(link);
+    });
+
+    openModal('watch-modal');
+  }
+
+  /* ==========================================================================
+     Hall of Fame ("لوحة شرف الكشّافين")
+     ========================================================================== */
+
+  function openSuggestFlow(brand) {
+    if (brand && brand.suggestFormUrl) {
+      window.open(brand.suggestFormUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    const feedback = document.getElementById('suggest-feedback');
+    if (feedback) {
+      feedback.hidden = true;
+      feedback.classList.remove('is-error');
+    }
+    openModal('suggest-modal');
+  }
+
+  function renderHallOfFame(items, brand, episodes, featuredEpisode) {
+    const grid = document.getElementById('hall-of-fame-grid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+    const list = Array.isArray(items) ? items : [];
+    const allEpisodes = Array.isArray(episodes) ? episodes : [];
+
+    list.forEach(function (item) {
+      const card = document.createElement('article');
+      card.className = 'comic-card hof-card';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'hof-card-top';
+
+      const identity = document.createElement('div');
+      identity.className = 'hof-identity';
+
+      if (item.profileUrl) {
+        const nameLink = document.createElement('a');
+        nameLink.className = 'hof-name hof-name-link';
+        nameLink.href = item.profileUrl;
+        nameLink.target = '_blank';
+        nameLink.rel = 'noopener noreferrer';
+        nameLink.textContent = item.name;
+        identity.appendChild(nameLink);
+      } else {
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'hof-name';
+        nameSpan.textContent = item.name;
+        identity.appendChild(nameSpan);
+      }
+
+      if (item.handle) {
+        const handleEl = document.createElement('span');
+        handleEl.className = 'hof-handle';
+        handleEl.setAttribute('dir', 'ltr');
+        handleEl.textContent = item.handle;
+        identity.appendChild(handleEl);
+      }
+
+      const badges = document.createElement('div');
+      badges.className = 'hof-badges';
+
+      const rankStamp = document.createElement('span');
+      rankStamp.className = 'comic-stamp comic-stamp--gold';
+      rankStamp.textContent =
+        item.rank || (Number(item.episodeCount) >= 2 ? 'كبير الكشّافين' : 'كشّاف حلقة');
+      badges.appendChild(rankStamp);
+
+      if (item.platformLabel) {
+        const platformPill = document.createElement('span');
+        platformPill.className = 'hof-platform-pill';
+        const iconSvg = ICONS[item.platform] || ICONS.spark;
+        platformPill.innerHTML = iconSvg;
+        const pText = document.createElement('span');
+        pText.textContent = item.platformLabel;
+        platformPill.appendChild(pText);
+        badges.appendChild(platformPill);
+      }
+
+      topRow.appendChild(identity);
+      topRow.appendChild(badges);
+      card.appendChild(topRow);
+
+      if (item.quote) {
+        const quote = document.createElement('blockquote');
+        quote.className = 'hof-quote';
+        quote.textContent = '"' + item.quote + '"';
+        card.appendChild(quote);
+      }
+
+      if (item.episodeTitle) {
+        const epBtn = document.createElement('button');
+        epBtn.type = 'button';
+        epBtn.className = 'hof-episode-link';
+        epBtn.innerHTML = ICONS.play;
+        const epText = document.createElement('span');
+        epText.textContent = 'حلقة: ' + item.episodeTitle;
+        epBtn.appendChild(epText);
+
+        const targetEpisode =
+          allEpisodes.find(function (ep) {
+            return ep.id === item.episodeId;
+          }) || featuredEpisode;
+
+        epBtn.addEventListener('click', function () {
+          if (targetEpisode) {
+            openWatchModal(targetEpisode);
+          }
+        });
+        card.appendChild(epBtn);
+      }
+
+      grid.appendChild(card);
+    });
+
+    const ctaCard = document.createElement('article');
+    ctaCard.className = 'hof-cta-card';
+
+    const ctaStamp = document.createElement('span');
+    ctaStamp.className = 'comic-stamp comic-stamp--crimson';
+    ctaStamp.textContent = 'شارك في الإعداد';
+
+    const ctaTitle = document.createElement('h3');
+    ctaTitle.className = 'hof-cta-title';
+    ctaTitle.textContent = 'المكان الجاي باسمك؟';
+
+    const ctaDesc = document.createElement('p');
+    ctaDesc.className = 'hof-cta-desc';
+    ctaDesc.textContent =
+      'عندك لاعب شايف أرقامه محتاجة مراجعة أو مقارنة كروية حابب نحسمها بالأرقام؟ ابعتلنا فكرتك وإذا تحولت لحلقة ينزل اسمك هنا.';
+
+    const ctaBtn = document.createElement('button');
+    ctaBtn.type = 'button';
+    ctaBtn.id = 'open-suggest-btn';
+    ctaBtn.className = 'comic-btn comic-btn--crimson';
+    ctaBtn.innerHTML =
+      '<span class="btn-icon" aria-hidden="true">' + ICONS.spark + '</span><span>اقترح موضوع أو لاعب</span>';
+    ctaBtn.addEventListener('click', function () {
+      openSuggestFlow(brand);
+    });
+
+    ctaCard.appendChild(ctaStamp);
+    ctaCard.appendChild(ctaTitle);
+    ctaCard.appendChild(ctaDesc);
+    ctaCard.appendChild(ctaBtn);
+    grid.appendChild(ctaCard);
+  }
+
+  /* ==========================================================================
+     Floating Theme Song Player
+     ========================================================================== */
+
+  function formatPlayerTime(seconds) {
+    const safe = Number.isFinite(seconds) && seconds >= 0 ? Math.floor(seconds) : 0;
+    const mins = Math.floor(safe / 60);
+    const secs = safe % 60;
+    return mins + ':' + String(secs).padStart(2, '0');
+  }
+
+  function setupThemePlayer(config) {
+    const player = document.getElementById('theme-player');
+    const audio = document.getElementById('theme-audio');
+    const toggleBtn = document.getElementById('theme-toggle-btn');
+    const toggleIcon = document.getElementById('theme-toggle-icon');
+    const labelEl = document.getElementById('theme-label');
+    const timeEl = document.getElementById('theme-time');
+    const trackEl = document.getElementById('theme-progress-track');
+    const fillEl = document.getElementById('theme-progress-fill');
+
+    if (!player || !audio || !toggleBtn || !toggleIcon) return;
+
+    const idleTitle = (config && config.title) || 'شغّل تتر كورة في الأوت';
+    const playingTitle = (config && config.playingTitle) || 'جاري تشغيل تتر البرنامج';
+    let totalDuration = (config && config.defaultDurationSeconds) || 39;
+
+    if (config && config.src) {
+      audio.src = config.src;
+    }
+
+    function updateTimeAndBar() {
+      const current = audio.currentTime || 0;
+      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : totalDuration;
+      const pct = duration > 0 ? Math.min(100, (current / duration) * 100) : 0;
+
+      if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
+      if (trackEl) trackEl.setAttribute('aria-valuenow', String(Math.round(pct)));
+      if (timeEl) timeEl.textContent = formatPlayerTime(current) + ' / ' + formatPlayerTime(duration);
+    }
+
+    function setPlayingUI(isPlaying) {
+      player.classList.toggle('is-playing', isPlaying);
+      toggleBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', isPlaying ? 'إيقاف تتر كورة في الأوت' : 'تشغيل تتر كورة في الأوت');
+      setIcon(toggleIcon, isPlaying ? 'pause' : 'play');
+      if (labelEl) labelEl.textContent = isPlaying ? playingTitle : idleTitle;
+    }
+
+    setPlayingUI(false);
+    updateTimeAndBar();
+
+    toggleBtn.addEventListener('click', function () {
+      if (audio.paused) {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(function () {
+              setPlayingUI(true);
+            })
+            .catch(function () {
+              setPlayingUI(false);
+            });
+        } else {
+          setPlayingUI(true);
+        }
+      } else {
+        audio.pause();
+        setPlayingUI(false);
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', function () {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        totalDuration = audio.duration;
+      }
+      updateTimeAndBar();
+    });
+
+    audio.addEventListener('timeupdate', updateTimeAndBar);
+
+    audio.addEventListener('ended', function () {
+      audio.currentTime = 0;
+      setPlayingUI(false);
+      updateTimeAndBar();
+    });
+
+    if (trackEl) {
+      trackEl.addEventListener('click', function (event) {
+        const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : totalDuration;
+        if (!duration) return;
+        const rect = trackEl.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * duration;
+        updateTimeAndBar();
+      });
+    }
+  }
+
+  /* ==========================================================================
+     Interactive Story Opinion Card Generator (1080x1920 Canvas PNG)
+     ========================================================================== */
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function wrapArabicText(ctx, text, maxWidth) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return [''];
+    const words = clean.split(' ');
+    const lines = [];
+    let currentLine = '';
+
+    words.forEach(function (word) {
+      const candidate = currentLine ? currentLine + ' ' + word : word;
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        currentLine = candidate;
+      } else {
+        if (currentLine) {
+          lines.push(currentLine);
+          currentLine = word;
+        } else {
+          // Break single oversized token safely
+          let part = '';
+          for (let i = 0; i < word.length; i += 1) {
+            const next = part + word[i];
+            if (ctx.measureText(next).width > maxWidth && part) {
+              lines.push(part);
+              part = word[i];
+            } else {
+              part = next;
+            }
+          }
+          currentLine = part;
+        }
+      }
+    });
+
+    if (currentLine) lines.push(currentLine);
+    return lines;
+  }
+
+  function drawComicPanel(ctx, x, y, w, h, radius, fillStyle, shadowColor, shadowOffset) {
+    const offset = shadowOffset || 10;
+    ctx.save();
+    drawRoundedRect(ctx, x + offset, y + offset, w, h, radius);
+    ctx.fillStyle = shadowColor || '#000000';
+    ctx.fill();
+
+    drawRoundedRect(ctx, x, y, w, h, radius);
+    ctx.fillStyle = fillStyle;
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#000000';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function setupOpinionGenerator(featuredEpisode, brand) {
+    const section = document.getElementById('opinion-section');
+    const debate = featuredEpisode && featuredEpisode.debate;
+    const canvas = document.getElementById('opinion-canvas');
+    if (!section || !debate || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const kickerEl = document.getElementById('opinion-kicker');
+    const titleEl = document.getElementById('opinion-section-title');
+    const questionEl = document.getElementById('opinion-question');
+    const choicesWrap = document.getElementById('opinion-choices');
+    const nameInput = document.getElementById('opinion-name-input');
+    const downloadBtn = document.getElementById('download-opinion-btn');
+    const shareBtn = document.getElementById('share-opinion-btn');
+    const shareLabel = document.getElementById('share-opinion-label');
+    const feedbackEl = document.getElementById('opinion-feedback');
+
+    if (kickerEl && debate.sectionKicker) kickerEl.textContent = debate.sectionKicker;
+    if (titleEl && debate.sectionTitle) titleEl.textContent = debate.sectionTitle;
+    if (questionEl && debate.question) questionEl.textContent = debate.question;
+
+    let selectedChoice = (debate.choices && debate.choices[0]) || {
+      id: '1',
+      accent: 'gold',
+      label: '1 | أسطورة اتظلمت بقلة الماتشات'
+    };
+
+    const assetsState = {
+      logo: null,
+      cover: null
+    };
+
+    function loadCanvasImage(src, key) {
+      if (!src) return;
+      const img = new Image();
+      img.onload = function () {
+        assetsState[key] = img;
+        scheduleDraw();
+      };
+      img.src = src;
+    }
+
+    loadCanvasImage((brand && brand.logo) || 'assets/logo.png', 'logo');
+    loadCanvasImage((featuredEpisode && featuredEpisode.cover) || 'assets/ep3_cover.jpg', 'cover');
+
+    function showOpinionFeedback(msg, isError) {
+      if (!feedbackEl) return;
+      feedbackEl.textContent = msg;
+      feedbackEl.classList.toggle('is-error', Boolean(isError));
+      feedbackEl.hidden = false;
+    }
+
+    function renderChoiceButtons() {
+      if (!choicesWrap || !Array.isArray(debate.choices)) return;
+      choicesWrap.innerHTML = '';
+
+      debate.choices.forEach(function (choice) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = choice.id === selectedChoice.id;
+        btn.className = 'opinion-choice-btn' + (isActive ? ' is-active' : '');
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+        btn.setAttribute('data-accent', choice.accent || 'gold');
+        btn.innerHTML = '<span class="opinion-choice-dot" aria-hidden="true"></span>';
+
+        const text = document.createElement('span');
+        text.textContent = choice.label;
+        btn.appendChild(text);
+
+        btn.addEventListener('click', function () {
+          selectedChoice = choice;
+          renderChoiceButtons();
+          scheduleDraw();
+        });
+
+        choicesWrap.appendChild(btn);
+      });
+    }
+
+    async function ensureFontsReady() {
+      if (!document.fonts) return;
+      try {
+        await Promise.all([
+          document.fonts.ready,
+          document.fonts.load('700 32px Cairo'),
+          document.fonts.load('800 38px Cairo'),
+          document.fonts.load('900 50px Cairo')
+        ]);
+      } catch (e) {
+        // Proceed with loaded fonts if font loader throws
+      }
+    }
+
+    async function drawOpinionCard() {
+      await ensureFontsReady();
+
+      const W = 1080;
+      const H = 1920;
+      const isCrimson = selectedChoice.accent === 'crimson';
+      const accentColor = isCrimson ? '#d91e36' : '#ffbe0b';
+      const accentText = isCrimson ? '#ffffff' : '#000000';
+      const secondaryAccent = isCrimson ? '#ffbe0b' : '#d91e36';
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Stormy Stadium Night Background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#0b0914');
+      bgGrad.addColorStop(0.48, '#1a112c');
+      bgGrad.addColorStop(1, '#0b0914');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Floodlight & accent radial glows
+      const topGlow = ctx.createRadialGradient(W / 2, 260, 40, W / 2, 260, 640);
+      topGlow.addColorStop(0, 'rgba(245, 166, 35, 0.28)');
+      topGlow.addColorStop(0.55, 'rgba(217, 30, 54, 0.14)');
+      topGlow.addColorStop(1, 'rgba(11, 9, 20, 0)');
+      ctx.fillStyle = topGlow;
+      ctx.fillRect(0, 0, W, 1050);
+
+      // Subtle comic rays from top center
+      ctx.save();
+      ctx.translate(W / 2, 290);
+      for (let i = 0; i < 16; i += 1) {
+        const angle = (i * Math.PI * 2) / 16;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(angle) * 1450, Math.sin(angle) * 1450);
+        ctx.lineTo(Math.cos(angle + 0.11) * 1450, Math.sin(angle + 0.11) * 1450);
+        ctx.closePath();
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 190, 11, 0.045)' : 'rgba(217, 30, 54, 0.04)';
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Halftone dot pattern
+      ctx.save();
+      ctx.fillStyle = 'rgba(247, 239, 226, 0.07)';
+      for (let py = 200; py < 1680; py += 28) {
+        const offset = (py / 28) % 2 === 0 ? 0 : 14;
+        for (let px = 60 + offset; px < W - 50; px += 28) {
+          ctx.beginPath();
+          ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // Safe-zone subtle comic frame (Y: 200..1655, X: 65..1015)
+      ctx.save();
+      drawRoundedRect(ctx, 65, 200, 950, 1455, 28);
+      ctx.strokeStyle = 'rgba(255, 190, 11, 0.3)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Top Logo (Y: 215..355)
+      if (assetsState.logo) {
+        const logoH = 140;
+        const logoW = (assetsState.logo.naturalWidth / assetsState.logo.naturalHeight) * logoH;
+        ctx.save();
+        ctx.shadowColor = 'rgba(245, 166, 35, 0.52)';
+        ctx.shadowBlur = 22;
+        ctx.drawImage(assetsState.logo, (W - logoW) / 2, 216, logoW, logoH);
+        ctx.restore();
+      }
+
+      // 3. Tilted Comic Stamp ("محكمة الأوت") (Y: 368..424)
+      ctx.save();
+      ctx.translate(W / 2, 396);
+      ctx.rotate((-2.2 * Math.PI) / 180);
+      drawComicPanel(ctx, -155, -28, 310, 56, 10, '#d91e36', '#000000', 6);
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 32px "Cairo", Tahoma, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(debate.sectionKicker || 'محكمة الأوت', 0, 2);
+      ctx.restore();
+
+      // 4. Debate Question (Y: 438..546)
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.font = '900 46px "Cairo", Tahoma, sans-serif';
+      const qLines = wrapArabicText(ctx, debate.question, 900);
+      let qY = qLines.length > 1 ? 436 : 458;
+      qLines.slice(0, 2).forEach(function (line) {
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#000000';
+        ctx.strokeText(line, W / 2, qY);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(line, W / 2, qY);
+        qY += 56;
+      });
+      ctx.restore();
+
+      // 5. Centered Episode Cover Poster (Y: 562..952, 9:16 220x390)
+      ctx.save();
+      ctx.translate(W / 2, 757);
+      ctx.rotate((-1.5 * Math.PI) / 180);
+      drawComicPanel(ctx, -112, -197, 224, 394, 18, '#23173a', accentColor, 10);
+      if (assetsState.cover) {
+        drawRoundedRect(ctx, -106, -191, 212, 382, 14);
+        ctx.clip();
+        ctx.drawImage(assetsState.cover, -106, -191, 212, 382);
+      }
+      ctx.restore();
+
+      // 6. Full-Width High-Contrast Verdict Box BELOW Poster (X: 80..1000, Y: 985..1245)
+      const verdictBg = isCrimson ? '#d91e36' : '#ffbe0b';
+      const verdictShadow = isCrimson ? '#ffbe0b' : '#d91e36';
+      const verdictTextColor = isCrimson ? '#ffffff' : '#0b0914';
+
+      drawComicPanel(ctx, 80, 985, 920, 260, 22, verdictBg, verdictShadow, 12);
+
+      // Verdict Top Badge overlapping top border cleanly
+      ctx.save();
+      ctx.translate(W / 2, 985);
+      ctx.rotate((-1.5 * Math.PI) / 180);
+      drawComicPanel(ctx, -165, -26, 330, 52, 10, '#171024', '#000000', 5);
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 30px "Cairo", Tahoma, sans-serif';
+      ctx.fillStyle = '#ffbe0b';
+      ctx.fillText('اختياري في الحلقة', 0, 2);
+      ctx.restore();
+
+      // Giant Stance Label inside Full-Width Verdict Box
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      let choiceFontSize = 58;
+      ctx.font = '900 ' + choiceFontSize + 'px "Cairo", Tahoma, sans-serif';
+      let choiceLines = wrapArabicText(ctx, selectedChoice.label, 850);
+      if (choiceLines.length > 2) {
+        choiceFontSize = 48;
+        ctx.font = '900 ' + choiceFontSize + 'px "Cairo", Tahoma, sans-serif';
+        choiceLines = wrapArabicText(ctx, selectedChoice.label, 850);
+      }
+      const lineStep = Math.round(choiceFontSize * 1.32);
+      const blockHeight = choiceLines.slice(0, 3).length * lineStep;
+      let textY = 1130 - blockHeight / 2;
+      if (textY < 1028) textY = 1028;
+
+      choiceLines.slice(0, 3).forEach(function (line) {
+        if (isCrimson) {
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = '#000000';
+          ctx.strokeText(line, W / 2, textY);
+        }
+        ctx.fillStyle = verdictTextColor;
+        ctx.fillText(line, W / 2, textY);
+        textY += lineStep;
+      });
+      ctx.restore();
+
+      // 7. Enlarged Visitor Name Strip (X: 80..1000, Y: 1274..1414)
+      drawComicPanel(ctx, 80, 1274, 920, 140, 18, '#f7efe2', '#000000', 10);
+
+      const rawName = nameInput ? nameInput.value.trim() : '';
+      const displayName = rawName || debate.defaultName || 'مشاهد من كورة في الأوت';
+      const namePrefix = 'رأي: ' + displayName;
+
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      let nameFontSize = 50;
+      ctx.font = '900 ' + nameFontSize + 'px "Cairo", Tahoma, sans-serif';
+      while (ctx.measureText(namePrefix).width > 840 && nameFontSize > 30) {
+        nameFontSize -= 2;
+        ctx.font = '900 ' + nameFontSize + 'px "Cairo", Tahoma, sans-serif';
+      }
+      const nameLines = wrapArabicText(ctx, namePrefix, 840);
+      if (nameLines.length === 1) {
+        ctx.fillStyle = '#0b0914';
+        ctx.fillText(nameLines[0], W / 2, 1346);
+      } else {
+        ctx.fillStyle = '#0b0914';
+        ctx.fillText(nameLines[0], W / 2, 1318);
+        ctx.fillText(nameLines[1], W / 2, 1374);
+      }
+      ctx.restore();
+
+      // 8. Enlarged Bottom Callout Footer (Y: 1442..1636)
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.font = '800 34px "Cairo", Tahoma, sans-serif';
+      ctx.fillStyle = '#f7efe2';
+      ctx.fillText('شارك برأيك واعمل منشن لـ', W / 2, 1442);
+
+      ctx.direction = 'ltr';
+      ctx.font = '900 52px "Cairo", Tahoma, sans-serif';
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#000000';
+      const handleText = debate.handleWatermark || '@korafielout';
+      ctx.strokeText(handleText, W / 2, 1492);
+      ctx.fillStyle = '#ffbe0b';
+      ctx.fillText(handleText, W / 2, 1492);
+
+      drawComicPanel(ctx, 290, 1568, 500, 62, 999, '#171024', '#000000', 5);
+      ctx.font = '800 32px "Cairo", Tahoma, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(debate.siteUrl || 'korafielout.github.io', W / 2, 1600);
+      ctx.restore();
+    }
+
+    let drawScheduled = false;
+    function scheduleDraw() {
+      if (drawScheduled) return;
+      drawScheduled = true;
+      requestAnimationFrame(function () {
+        drawScheduled = false;
+        drawOpinionCard();
+      });
+    }
+
+    function canvasToPngBlob() {
+      return new Promise(function (resolve, reject) {
+        try {
+          canvas.toBlob(function (blob) {
+            if (blob) resolve(blob);
+            else reject(new Error('Failed to generate PNG blob'));
+          }, 'image/png');
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    const canNativeShareFile = function () {
+      try {
+        if (!navigator.share || !navigator.canShare || typeof File === 'undefined') return false;
+        const testFile = new File([new Uint8Array([0])], 'test.png', { type: 'image/png' });
+        return navigator.canShare({ files: [testFile] });
+      } catch (e) {
+        return false;
+      }
+    };
+
+    const supportsFileShare = canNativeShareFile();
+    if (shareBtn && shareLabel) {
+      shareLabel.textContent = supportsFileShare ? 'مشاركة مباشرة' : 'نسخ رابط الموقع';
+      setIcon(document.getElementById('opinion-share-icon'), supportsFileShare ? 'share' : 'copy');
+    }
+
+    if (nameInput) {
+      nameInput.addEventListener('input', scheduleDraw);
+    }
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', async function () {
+        try {
+          await drawOpinionCard();
+          const blob = await canvasToPngBlob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = debate.downloadFilename || 'korafielout-opinion.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 2000);
+          showOpinionFeedback('تم تجهيز وتحميل كارت الستوري (1080x1920) بنجاح.', false);
+        } catch (err) {
+          if (window.location.protocol === 'file:') {
+            showOpinionFeedback(
+              'المتصفح يمنع تصدير الصورة عند الفتح المباشر عبر file://. شغّل الموقع عبر رابط GitHub Pages أو خادم محلي.',
+              true
+            );
+          } else {
+            showOpinionFeedback('تعذر تصدير الصورة حالياً. جرّب التحديث أو استخدام متصفح آخر.', true);
+          }
+        }
+      });
+    }
+
+    if (shareBtn) {
+      shareBtn.addEventListener('click', async function () {
+        if (supportsFileShare) {
+          try {
+            await drawOpinionCard();
+            const blob = await canvasToPngBlob();
+            const file = new File([blob], debate.downloadFilename || 'korafielout-opinion.png', {
+              type: 'image/png'
+            });
+            await navigator.share({
+              title: (brand && brand.name) || 'كورة في الأوت',
+              text: debate.question,
+              files: [file]
+            });
+            showOpinionFeedback('تم فتح قائمة المشاركة بنجاح.', false);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        const siteUrl = 'https://' + (debate.siteUrl || 'korafielout.github.io');
+        copyText(siteUrl)
+          .then(function () {
+            if (shareLabel) shareLabel.textContent = 'تم نسخ الرابط';
+            showOpinionFeedback('تم نسخ رابط الموقع لمشاركته مع أصحابك.', false);
+            setTimeout(function () {
+              if (shareLabel) shareLabel.textContent = 'نسخ رابط الموقع';
+            }, 2200);
+          })
+          .catch(function () {
+            showOpinionFeedback('تعذر نسخ الرابط تلقائياً: ' + siteUrl, true);
+          });
+      });
+    }
+
+    renderChoiceButtons();
+    drawOpinionCard();
   }
 
   /* ==========================================================================
@@ -400,16 +1223,7 @@
     const openSuggestBtn = document.getElementById('open-suggest-btn');
     if (openSuggestBtn) {
       openSuggestBtn.addEventListener('click', function () {
-        if (brand && brand.suggestFormUrl) {
-          window.open(brand.suggestFormUrl, '_blank', 'noopener,noreferrer');
-          return;
-        }
-        const feedback = document.getElementById('suggest-feedback');
-        if (feedback) {
-          feedback.hidden = true;
-          feedback.classList.remove('is-error');
-        }
-        openModal('suggest-modal');
+        openSuggestFlow(brand);
       });
     }
 
@@ -522,7 +1336,8 @@
     setIcon(document.getElementById('countdown-icon'), 'clock');
     setIcon(document.getElementById('featured-play-icon'), 'play');
     setIcon(document.getElementById('featured-sources-icon'), 'archive');
-    setIcon(document.getElementById('suggest-btn-icon'), 'spark');
+    setIcon(document.getElementById('opinion-download-icon'), 'download');
+    setIcon(document.getElementById('opinion-share-icon'), 'copy');
     setIcon(document.getElementById('footer-mail-icon'), 'mail');
     setIcon(document.getElementById('footer-copy-icon'), 'copy');
     setIcon(document.getElementById('suggest-mail-icon'), 'mail');
@@ -536,10 +1351,13 @@
     initStaticIcons();
     renderBrand(data.brand);
     renderFeaturedEpisode(data.featuredEpisode);
+    setupOpinionGenerator(data.featuredEpisode, data.brand);
     renderPlatforms(data.platforms);
     renderEpisodes(data.episodes, data.featuredEpisode);
+    renderHallOfFame(data.hallOfFame, data.brand, data.episodes, data.featuredEpisode);
     setupModals(data.brand);
     setupCopyEmail(data.brand);
+    setupThemePlayer(data.themeAudio);
   }
 
   if (document.readyState === 'loading') {

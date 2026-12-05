@@ -1,5 +1,5 @@
 /* ==========================================================================
-   كورة في الأوت — Comic-Book Sports Archive Design System
+   كورة في الأوت: Comic-Book Sports Archive Design System
    Mobile-First RTL Static Stylesheet
    ========================================================================== */
 
@@ -149,6 +149,13 @@ textarea {
   line-height: 1.25;
   color: var(--white);
   text-shadow: 3px 3px 0 var(--ink);
+}
+
+.section-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -514,6 +521,167 @@ textarea {
 }
 
 /* ==========================================================================
+   2.5 Interactive Story Opinion Card Generator
+   ========================================================================== */
+
+.opinion-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 18px 16px;
+  background: linear-gradient(155deg, #211635 0%, #140d21 100%);
+  box-shadow: var(--shadow-gold);
+}
+
+.opinion-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.opinion-question {
+  margin: 0;
+  font-size: clamp(1.18rem, 3.4vw, 1.55rem);
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--white);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.opinion-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.opinion-choice-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: right;
+  padding: 12px 14px;
+  background-color: #251b3a;
+  color: var(--cream);
+  border: var(--border-comic);
+  border-radius: 10px;
+  box-shadow: var(--shadow-ink);
+  font-weight: 900;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.opinion-choice-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.opinion-choice-btn.is-active[data-accent='gold'] {
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--crimson);
+}
+
+.opinion-choice-btn.is-active[data-accent='crimson'] {
+  background-color: var(--crimson);
+  color: var(--white);
+  box-shadow: 4px 4px 0 var(--gold-bright);
+}
+
+.opinion-choice-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 2px solid var(--ink);
+  background-color: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.opinion-choice-btn.is-active .opinion-choice-dot {
+  background-color: var(--ink);
+}
+
+.opinion-choice-btn.is-active[data-accent='crimson'] .opinion-choice-dot {
+  background-color: var(--gold-bright);
+}
+
+.opinion-name-field {
+  width: 100%;
+}
+
+.opinion-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--cream);
+}
+
+.opinion-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.opinion-actions .comic-btn {
+  width: 100%;
+}
+
+.opinion-feedback {
+  margin: 0;
+  width: 100%;
+  padding: 9px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.opinion-feedback.is-error {
+  background-color: #ffd6dc;
+  color: #8b0c1e;
+}
+
+.opinion-preview-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.opinion-preview-frame {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 9 / 16;
+  border: var(--border-comic);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+#opinion-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.opinion-preview-caption {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
    3. Official Platforms Hub
    ========================================================================== */
 
@@ -582,27 +750,32 @@ textarea {
   flex-shrink: 0;
 }
 
-.platform-card--youtube .platform-icon-box {
+.platform-card--youtube .platform-icon-box,
+.watch-platform-btn--youtube .platform-icon-box {
   background-color: #ff1e1e;
   color: var(--white);
 }
 
-.platform-card--tiktok .platform-icon-box {
+.platform-card--tiktok .platform-icon-box,
+.watch-platform-btn--tiktok .platform-icon-box {
   background-color: #111111;
   color: #25f4ee;
 }
 
-.platform-card--instagram .platform-icon-box {
+.platform-card--instagram .platform-icon-box,
+.watch-platform-btn--instagram .platform-icon-box {
   background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
   color: var(--white);
 }
 
-.platform-card--facebook .platform-icon-box {
+.platform-card--facebook .platform-icon-box,
+.watch-platform-btn--facebook .platform-icon-box {
   background-color: #1877f2;
   color: var(--white);
 }
 
-.platform-card--x .platform-icon-box {
+.platform-card--x .platform-icon-box,
+.watch-platform-btn--x .platform-icon-box {
   background-color: #0f0f14;
   color: var(--white);
 }
@@ -652,14 +825,16 @@ textarea {
    ========================================================================== */
 
 .episodes-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
 .episode-card {
   display: flex;
   flex-direction: column;
+  width: calc(50% - 6px);
   padding: 10px;
   background-color: var(--bg-card);
   gap: 10px;
@@ -674,15 +849,12 @@ textarea {
 .episode-poster-wrap {
   position: relative;
   display: block;
-}
-
-.episode-badge-pin {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
-  font-size: 0.7rem;
-  padding: 3px 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
 }
 
 .episode-card-body {
@@ -691,6 +863,12 @@ textarea {
   flex: 1;
   gap: 10px;
   min-width: 0;
+}
+
+.episode-card-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  padding: 3px 9px;
 }
 
 .episode-card-title {
@@ -713,6 +891,168 @@ textarea {
   min-height: 38px;
   padding: 7px 10px;
   font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   4.5 Hall of Fame Section
+   ========================================================================== */
+
+.hof-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.hof-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(155deg, #211635 0%, #171024 100%);
+  box-shadow: var(--shadow-gold);
+}
+
+.hof-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hof-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hof-name {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.3;
+}
+
+.hof-name-link {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hof-name-link:hover {
+  color: var(--white);
+}
+
+.hof-handle {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.hof-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hof-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background-color: #111111;
+  color: #25f4ee;
+  font-size: 0.76rem;
+  font-weight: 900;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.hof-platform-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hof-quote {
+  margin: 0;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background-color: var(--bg-deep);
+  color: var(--cream);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.5;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.hof-episode-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 900;
+  text-align: right;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.hof-episode-link:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.hof-episode-link svg {
+  width: 15px;
+  height: 15px;
+  color: var(--crimson);
+  flex-shrink: 0;
+}
+
+.hof-cta-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: right;
+  gap: 10px;
+  padding: 20px 18px;
+  border: 2.5px dashed var(--crimson);
+  border-radius: var(--radius-card);
+  background-color: var(--cream);
+  color: var(--ink);
+  box-shadow: var(--shadow-gold);
+}
+
+.hof-cta-title {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.hof-cta-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2b2238;
+  max-width: 42ch;
+}
+
+.hof-cta-card .comic-btn {
+  width: 100%;
+  margin-top: 4px;
 }
 
 /* ==========================================================================
@@ -767,7 +1107,7 @@ textarea {
    ========================================================================== */
 
 .site-footer {
-  padding: 12px 0 36px;
+  padding: 12px 0 96px;
 }
 
 .footer-inner {
@@ -943,6 +1283,87 @@ textarea {
   justify-content: flex-end;
 }
 
+/* Watch Platform Picker Modal */
+.watch-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.watch-modal-thumb {
+  width: 56px;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--ink);
+  background-color: var(--bg-deep);
+  flex-shrink: 0;
+}
+
+.watch-platforms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.watch-platform-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: var(--border-comic);
+  border-radius: 10px;
+  background-color: var(--bg-card);
+  color: var(--white);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 900;
+  font-size: 0.98rem;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.watch-platform-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+  background-color: #271c40;
+}
+
+.watch-platform-btn--youtube:hover {
+  box-shadow: 3px 3px 0 #ff2b2b;
+}
+
+.watch-platform-btn--tiktok:hover {
+  box-shadow: 3px 3px 0 #25f4ee;
+}
+
+.watch-platform-btn--instagram:hover {
+  box-shadow: 3px 3px 0 #e1306c;
+}
+
+.watch-platform-btn--facebook:hover {
+  box-shadow: 3px 3px 0 #1877f2;
+}
+
+.watch-platform-btn--x:hover {
+  box-shadow: 3px 3px 0 var(--gold-bright);
+}
+
+.watch-platform-btn .platform-icon-box {
+  width: 38px;
+  height: 38px;
+}
+
+.watch-platform-btn .platform-icon-box svg {
+  width: 20px;
+  height: 20px;
+}
+
+.watch-platform-label {
+  flex: 1;
+  min-width: 0;
+}
+
 /* Suggest Form */
 .suggest-form {
   display: flex;
@@ -1008,6 +1429,162 @@ textarea {
 }
 
 /* ==========================================================================
+   Floating Theme Song Player
+   ========================================================================== */
+
+.theme-player {
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(320px, calc(100vw - 28px));
+  padding: 8px 10px;
+  background-color: var(--bg-mid);
+  border: var(--border-comic);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-player.is-playing {
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--gold), 0 0 18px rgba(245, 166, 35, 0.35);
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: var(--border-comic);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.theme-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.theme-label {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.eq-bar {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--gold-bright);
+  transition: height 0.15s ease;
+}
+
+.theme-player.is-playing .eq-bar:nth-child(1) {
+  animation: eqBounce 0.65s ease-in-out infinite alternate;
+}
+
+.theme-player.is-playing .eq-bar:nth-child(2) {
+  animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate;
+}
+
+.theme-player.is-playing .eq-bar:nth-child(3) {
+  animation: eqBounce 0.75s ease-in-out 0.3s infinite alternate;
+}
+
+.theme-player.is-playing .eq-bar:nth-child(4) {
+  animation: eqBounce 0.58s ease-in-out 0.1s infinite alternate;
+}
+
+@keyframes eqBounce {
+  0% {
+    height: 4px;
+  }
+  100% {
+    height: 13px;
+  }
+}
+
+.theme-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-progress-track {
+  position: relative;
+  flex: 1;
+  height: 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background-color: var(--bg-deep);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.theme-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--crimson) 0%, var(--gold-bright) 100%);
+  transition: width 0.12s linear;
+}
+
+.theme-time {
+  font-size: 0.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Desktop >= 720px)
    ========================================================================== */
 
@@ -1039,6 +1616,27 @@ textarea {
     width: auto;
   }
 
+  .opinion-card {
+    grid-template-columns: 1fr 270px;
+    gap: 26px;
+    padding: 22px;
+    align-items: center;
+  }
+
+  .opinion-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .opinion-actions .comic-btn {
+    width: auto;
+  }
+
+  .hof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
   .platforms-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
@@ -1053,11 +1651,11 @@ textarea {
   }
 
   .episodes-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 
   .episode-card {
+    width: calc((100% - 32px) / 3);
     padding: 12px;
   }
 
@@ -1094,7 +1692,17 @@ textarea {
   .comic-btn,
   .platform-card,
   .episode-card,
-  .modal-close-btn {
+  .modal-close-btn,
+  .opinion-choice-btn,
+  .hof-episode-link,
+  .watch-platform-btn,
+  .theme-player,
+  .theme-toggle-btn {
     transition: none;
+  }
+
+  .theme-player.is-playing .eq-bar {
+    animation: none;
+    height: 9px;
   }
 }
