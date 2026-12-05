@@ -71,13 +71,12 @@ window.SHOW_DATA = {
     // توقيت القاهرة (+02:00): السبت 5 ديسمبر 2026 الساعة 6:00 مساءً
     releaseIso: '2026-12-05T18:00:00+02:00',
     cover: 'assets/ep3_cover.jpg',
-    // TODO: استبدل روابط القنوات بالروابط المباشرة للحلقة الثالثة فور النشر الساعة 6:00 مساءً
     links: {
-      youtube: 'https://www.youtube.com/@KoraFiElOut',
-      tiktok: 'https://www.tiktok.com/@korafielout',
-      instagram: 'https://www.instagram.com/korafielout/',
-      facebook: 'https://www.facebook.com/KoraFiElOut',
-      x: 'https://x.com/korafielout'
+      youtube: 'https://youtube.com/shorts/CRR6HQXbsDA',
+      tiktok: 'https://www.tiktok.com/@korafielout/video/7715835157839826183',
+      instagram: 'https://www.instagram.com/reel/DgkrdTWvoA2/?avpt=MzRlODBiNWFlZA==',
+      facebook: 'https://www.facebook.com/share/r/191qmRg6gh/',
+      x: 'https://x.com/korafielout/status/2129251971752415261'
     },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
@@ -118,13 +117,12 @@ window.SHOW_DATA = {
       title: 'الخطيب مع المنتخب: أسطورة الأهلي.. بس؟!',
       cover: 'assets/ep3_cover.jpg',
       badge: 'الحلقة الجديدة',
-      // TODO: استبدل روابط القنوات بالروابط المباشرة للحلقة الثالثة فور النشر الساعة 6:00 مساءً
       links: {
-        youtube: 'https://www.youtube.com/@KoraFiElOut',
-        tiktok: 'https://www.tiktok.com/@korafielout',
-        instagram: 'https://www.instagram.com/korafielout/',
-        facebook: 'https://www.facebook.com/KoraFiElOut',
-        x: 'https://x.com/korafielout'
+        youtube: 'https://youtube.com/shorts/CRR6HQXbsDA',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7715835157839826183',
+        instagram: 'https://www.instagram.com/reel/DgkrdTWvoA2/?avpt=MzRlODBiNWFlZA==',
+        facebook: 'https://www.facebook.com/share/r/191qmRg6gh/',
+        x: 'https://x.com/korafielout/status/2129251971752415261'
       },
       sources: [
         'أرشيف الإحصائيات الدولية RSSSF (سجل مباريات وأهداف محمود الخطيب الدولية)',
