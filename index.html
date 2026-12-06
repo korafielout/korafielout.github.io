@@ -93,6 +93,103 @@
     </header>
 
     <main class="container main-flow">
+      <!-- 1.5 Upcoming Episode Trailer & Reminders -->
+      <section id="upcoming-trailer-section" class="section" aria-labelledby="trailer-section-title" hidden>
+        <div class="section-header">
+          <span class="section-kicker">إعلان الحلقة القادمة</span>
+          <h2 id="trailer-section-title" class="section-title">قريباً في كورة في الأوت</h2>
+        </div>
+
+        <article class="comic-card trailer-card">
+          <div class="trailer-media-col">
+            <div class="trailer-media-frame">
+              <video
+                id="trailer-video"
+                class="trailer-video"
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/ep4_cover.jpg"
+                aria-label="إعلان الحلقة القادمة"
+              ></video>
+              <div id="trailer-youtube-wrap" class="trailer-youtube-wrap" hidden>
+                <a
+                  id="trailer-youtube-link"
+                  class="comic-btn comic-btn--crimson"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="btn-icon" id="trailer-yt-icon" aria-hidden="true"></span>
+                  <span>شاهد البرومو على يوتيوب</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="trailer-body">
+            <div class="trailer-meta-row">
+              <span id="trailer-badge" class="comic-stamp comic-stamp--crimson">قريباً في كورة في الأوت</span>
+              <span id="trailer-release-label" class="trailer-release-pill">الإثنين 7 ديسمبر | 6:00 مساءً بتوقيت القاهرة</span>
+            </div>
+
+            <h3 id="trailer-title" class="trailer-title">
+              تكتيك معتمد جمال: عبقري.. ولا طوارئ؟!
+            </h3>
+
+            <p id="trailer-description" class="trailer-description">
+              عجز 1.2 مليار و11 لاعب غايب... إزاي الزمالك كسب الإفريقي والمولودية بصفر فرص محققة للخصمين؟ 3 خدع على السبورة وفخ واحد ممكن يهد كل حاجة.
+            </p>
+
+            <div class="trailer-countdown-wrap" aria-live="polite">
+              <span class="trailer-countdown-heading">العد التنازلي لموعد عرض الحلقة</span>
+              <div id="trailer-countdown" class="trailer-countdown-grid" dir="ltr">
+                <div class="trailer-time-unit">
+                  <span id="trailer-days" class="trailer-time-val">00</span>
+                  <span class="trailer-time-label">يوم</span>
+                </div>
+                <div class="trailer-time-unit">
+                  <span id="trailer-hours" class="trailer-time-val">00</span>
+                  <span class="trailer-time-label">ساعة</span>
+                </div>
+                <div class="trailer-time-unit">
+                  <span id="trailer-minutes" class="trailer-time-val">00</span>
+                  <span class="trailer-time-label">دقيقة</span>
+                </div>
+                <div class="trailer-time-unit">
+                  <span id="trailer-seconds" class="trailer-time-val">00</span>
+                  <span class="trailer-time-label">ثانية</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trailer-actions">
+              <a
+                id="trailer-gcal-btn"
+                class="comic-btn comic-btn--primary"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="btn-icon" id="trailer-gcal-icon" aria-hidden="true"></span>
+                <span>تذكير تقويم جوجل</span>
+              </a>
+
+              <button
+                id="trailer-ical-btn"
+                type="button"
+                class="comic-btn comic-btn--cream"
+              >
+                <span class="btn-icon" id="trailer-ical-icon" aria-hidden="true"></span>
+                <span>تذكير Apple / iCal</span>
+              </button>
+            </div>
+
+            <p id="trailer-feedback" class="opinion-feedback" role="status" aria-live="polite" hidden></p>
+          </div>
+        </article>
+      </section>
+
       <!-- 2. Featured Episode Card + Smart Countdown -->
       <section class="section" aria-labelledby="featured-section-title">
         <div class="section-header">

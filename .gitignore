@@ -1,4 +1,5 @@
 *.mp4
+!assets/*_trailer.mp4
 *.mov
 .DS_Store
 Thumbs.db

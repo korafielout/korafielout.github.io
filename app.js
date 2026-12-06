@@ -39,11 +39,16 @@
     clock:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     spark:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>'
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>',
+    calendar:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>',
+    bell:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
   };
 
   let lastFocusedElement = null;
   let countdownInterval = null;
+  let trailerInterval = null;
 
   function setIcon(el, iconKey) {
     if (el && ICONS[iconKey]) {
@@ -632,6 +637,10 @@
     });
 
     audio.addEventListener('timeupdate', updateTimeAndBar);
+
+    audio.addEventListener('pause', function () {
+      setPlayingUI(false);
+    });
 
     audio.addEventListener('ended', function () {
       audio.currentTime = 0;
@@ -1332,7 +1341,218 @@
     });
   }
 
+  /* ==========================================================================
+     Upcoming Episode Trailer & Calendar Reminders
+     ========================================================================== */
+
+  function formatUtcCalendarStamp(ms) {
+    const d = new Date(ms);
+    const pad = function (n) {
+      return String(n).padStart(2, '0');
+    };
+    return (
+      d.getUTCFullYear() +
+      pad(d.getUTCMonth() + 1) +
+      pad(d.getUTCDate()) +
+      'T' +
+      pad(d.getUTCHours()) +
+      pad(d.getUTCMinutes()) +
+      pad(d.getUTCSeconds()) +
+      'Z'
+    );
+  }
+
+  function escapeIcsText(value) {
+    return String(value || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\r?\n/g, '\\n')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,');
+  }
+
+  function buildGoogleCalendarUrl(trailer, startMs, endMs, siteUrl) {
+    const startStamp = formatUtcCalendarStamp(startMs);
+    const endStamp = formatUtcCalendarStamp(endMs);
+    const summary = 'كورة في الأوت: ' + (trailer.title || 'حلقة جديدة');
+    const details = (trailer.description || '') + '\n\nمشاهدة الحلقة عبر الموقع: ' + siteUrl;
+
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: summary,
+      dates: startStamp + '/' + endStamp,
+      details: details,
+      location: siteUrl
+    });
+    return 'https://calendar.google.com/calendar/render?' + params.toString();
+  }
+
+  function downloadIcsReminder(trailer, startMs, endMs, siteUrl) {
+    const summary = 'كورة في الأوت: ' + (trailer.title || 'حلقة جديدة');
+    const description = (trailer.description || '') + '\n\nرابط البرنامج: ' + siteUrl;
+    const uid = 'korafielout-' + startMs + '@korafielout.github.io';
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Kora Fi El Out//Show Hub//AR',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:' + uid,
+      'DTSTAMP:' + formatUtcCalendarStamp(Date.now()),
+      'DTSTART:' + formatUtcCalendarStamp(startMs),
+      'DTEND:' + formatUtcCalendarStamp(endMs),
+      'SUMMARY:' + escapeIcsText(summary),
+      'DESCRIPTION:' + escapeIcsText(description),
+      'URL:' + siteUrl,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT15M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + escapeIcsText('تذكير: عرض ' + summary + ' بعد 15 دقيقة'),
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], {
+      type: 'text/calendar;charset=utf-8'
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'korafielout-reminder.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 2000);
+  }
+
+  function renderUpcomingTrailer(trailer) {
+    const section = document.getElementById('upcoming-trailer-section');
+    if (!section || !trailer || !trailer.enabled) return;
+
+    const targetMs = Date.parse(trailer.releaseDate);
+    if (trailer.autoHideAfterRelease && Number.isFinite(targetMs) && Date.now() >= targetMs) {
+      section.hidden = true;
+      return;
+    }
+
+    section.hidden = false;
+
+    const badgeEl = document.getElementById('trailer-badge');
+    const titleEl = document.getElementById('trailer-title');
+    const descEl = document.getElementById('trailer-description');
+    const releaseLabelEl = document.getElementById('trailer-release-label');
+    const videoEl = document.getElementById('trailer-video');
+    const ytWrap = document.getElementById('trailer-youtube-wrap');
+    const ytLink = document.getElementById('trailer-youtube-link');
+    const daysEl = document.getElementById('trailer-days');
+    const hoursEl = document.getElementById('trailer-hours');
+    const minutesEl = document.getElementById('trailer-minutes');
+    const secondsEl = document.getElementById('trailer-seconds');
+    const gcalBtn = document.getElementById('trailer-gcal-btn');
+    const icalBtn = document.getElementById('trailer-ical-btn');
+    const feedbackEl = document.getElementById('trailer-feedback');
+
+    if (badgeEl && trailer.badge) badgeEl.textContent = trailer.badge;
+    if (titleEl && trailer.title) titleEl.textContent = trailer.title;
+    if (descEl && trailer.description) descEl.textContent = trailer.description;
+
+    if (releaseLabelEl && Number.isFinite(targetMs)) {
+      try {
+        const formattedDate = new Intl.DateTimeFormat('ar-EG', {
+          timeZone: 'Africa/Cairo',
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          hour: 'numeric',
+          minute: '2-digit'
+        }).format(new Date(targetMs));
+        releaseLabelEl.textContent = formattedDate + ' بتوقيت القاهرة';
+      } catch (e) {
+        releaseLabelEl.textContent = 'الإثنين 7 ديسمبر | 6:00 مساءً بتوقيت القاهرة';
+      }
+    }
+
+    if (videoEl) {
+      if (trailer.posterImage) videoEl.poster = trailer.posterImage;
+      if (trailer.mp4Path) {
+        videoEl.src = trailer.mp4Path;
+        videoEl.hidden = false;
+        if (ytWrap) ytWrap.hidden = true;
+      } else if (trailer.youtubeUrl && ytWrap && ytLink) {
+        ytLink.href = trailer.youtubeUrl;
+        ytWrap.hidden = false;
+      }
+
+      videoEl.addEventListener('play', function () {
+        const themeAudio = document.getElementById('theme-audio');
+        if (themeAudio && !themeAudio.paused) {
+          themeAudio.pause();
+        }
+      });
+    }
+
+    function updateTrailerCountdown() {
+      const remainingMs = Number.isFinite(targetMs) ? targetMs - Date.now() : 0;
+      if (remainingMs <= 0) {
+        if (trailerInterval) {
+          clearInterval(trailerInterval);
+          trailerInterval = null;
+        }
+        if (trailer.autoHideAfterRelease) {
+          section.hidden = true;
+        }
+        return false;
+      }
+
+      const totalSec = Math.floor(remainingMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+      const pad = function (n) {
+        return String(n).padStart(2, '0');
+      };
+
+      if (daysEl) daysEl.textContent = pad(days);
+      if (hoursEl) hoursEl.textContent = pad(hours);
+      if (minutesEl) minutesEl.textContent = pad(minutes);
+      if (secondsEl) secondsEl.textContent = pad(seconds);
+      return true;
+    }
+
+    if (updateTrailerCountdown()) {
+      trailerInterval = setInterval(updateTrailerCountdown, 1000);
+    }
+
+    if (Number.isFinite(targetMs)) {
+      const durationMs = (Number(trailer.durationMinutes) || 15) * 60000;
+      const endMs = targetMs + durationMs;
+      const siteUrl = 'https://korafielout.github.io/';
+
+      if (gcalBtn) {
+        gcalBtn.href = buildGoogleCalendarUrl(trailer, targetMs, endMs, siteUrl);
+      }
+
+      if (icalBtn) {
+        icalBtn.addEventListener('click', function () {
+          downloadIcsReminder(trailer, targetMs, endMs, siteUrl);
+          if (feedbackEl) {
+            feedbackEl.textContent = 'تم تحميل ملف التذكير (korafielout-reminder.ics). افتحه لإضافة الموعد لتقويم جهازك.';
+            feedbackEl.classList.remove('is-error');
+            feedbackEl.hidden = false;
+          }
+        });
+      }
+    }
+  }
+
   function initStaticIcons() {
+    setIcon(document.getElementById('trailer-gcal-icon'), 'calendar');
+    setIcon(document.getElementById('trailer-ical-icon'), 'bell');
+    setIcon(document.getElementById('trailer-yt-icon'), 'youtube');
     setIcon(document.getElementById('countdown-icon'), 'clock');
     setIcon(document.getElementById('featured-play-icon'), 'play');
     setIcon(document.getElementById('featured-sources-icon'), 'archive');
@@ -1350,6 +1570,7 @@
 
     initStaticIcons();
     renderBrand(data.brand);
+    renderUpcomingTrailer(data.upcomingTrailer);
     renderFeaturedEpisode(data.featuredEpisode);
     setupOpinionGenerator(data.featuredEpisode, data.brand);
     renderPlatforms(data.platforms);

@@ -30,6 +30,20 @@ window.SHOW_DATA = {
     defaultDurationSeconds: 39
   },
 
+  upcomingTrailer: {
+    enabled: true,
+    badge: 'قريباً في كورة في الأوت',
+    title: 'تكتيك معتمد جمال: عبقري.. ولا طوارئ؟!',
+    description:
+      'عجز 1.2 مليار و11 لاعب غايب... إزاي الزمالك كسب الإفريقي والمولودية بصفر فرص محققة للخصمين؟ 3 خدع على السبورة وفخ واحد ممكن يهد كل حاجة.',
+    releaseDate: '2026-12-07T18:00:00+02:00',
+    durationMinutes: 15,
+    youtubeUrl: '',
+    mp4Path: 'assets/ep4_trailer.mp4',
+    posterImage: 'assets/ep4_cover.jpg',
+    autoHideAfterRelease: true
+  },
+
   platforms: [
     {
       id: 'youtube',
