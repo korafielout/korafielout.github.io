@@ -27,7 +27,7 @@ window.SHOW_DATA = {
     src: 'assets/theme.mp3',
     title: 'شغّل تتر كورة في الأوت',
     playingTitle: 'جاري تشغيل تتر البرنامج',
-    defaultDurationSeconds: 39
+    defaultDurationSeconds: 121
   },
 
   upcomingTrailer: {

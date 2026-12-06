@@ -582,10 +582,17 @@
 
     const idleTitle = (config && config.title) || 'شغّل تتر كورة في الأوت';
     const playingTitle = (config && config.playingTitle) || 'جاري تشغيل تتر البرنامج';
-    let totalDuration = (config && config.defaultDurationSeconds) || 39;
+    let totalDuration = (config && config.defaultDurationSeconds) || 121;
 
-    if (config && config.src) {
+    if (config && config.src && audio.getAttribute('src') !== config.src) {
       audio.src = config.src;
+    }
+
+    function syncDurationFromMetadata() {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        totalDuration = audio.duration;
+      }
+      updateTimeAndBar();
     }
 
     function updateTimeAndBar() {
@@ -607,7 +614,11 @@
     }
 
     setPlayingUI(false);
-    updateTimeAndBar();
+    if (audio.readyState >= 1) {
+      syncDurationFromMetadata();
+    } else {
+      updateTimeAndBar();
+    }
 
     toggleBtn.addEventListener('click', function () {
       if (audio.paused) {
@@ -629,12 +640,8 @@
       }
     });
 
-    audio.addEventListener('loadedmetadata', function () {
-      if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        totalDuration = audio.duration;
-      }
-      updateTimeAndBar();
-    });
+    audio.addEventListener('loadedmetadata', syncDurationFromMetadata);
+    audio.addEventListener('durationchange', syncDurationFromMetadata);
 
     audio.addEventListener('timeupdate', updateTimeAndBar);
 
