@@ -424,10 +424,6 @@
       feedback.hidden = true;
       feedback.classList.remove('is-error');
     }
-    const gmailFallback = document.getElementById('suggest-gmail-fallback');
-    if (gmailFallback) {
-      gmailFallback.hidden = true;
-    }
     openModal('suggest-modal');
   }
 
@@ -1251,10 +1247,6 @@
     const copySuggestionBtn = document.getElementById('copy-suggestion-btn');
     const copySuggestionLabel = document.getElementById('copy-suggestion-label');
     const feedbackEl = document.getElementById('suggest-feedback');
-    const submitBtn = document.getElementById('suggest-submit-btn');
-    const submitLabel = document.getElementById('suggest-submit-label');
-    const gmailFallback = document.getElementById('suggest-gmail-fallback');
-    const honeyInput = document.getElementById('suggest-honey');
 
     function getFormValues() {
       const topic = (document.getElementById('suggest-topic').value || '').trim();
@@ -1291,7 +1283,7 @@
     }
 
     if (suggestForm) {
-      suggestForm.addEventListener('submit', async function (event) {
+      suggestForm.addEventListener('submit', function (event) {
         event.preventDefault();
         const vals = getFormValues();
         if (!vals.topic || !vals.angle) {
@@ -1300,56 +1292,14 @@
         }
 
         const email = (brand && brand.email) || 'korafielout@gmail.com';
-        const endpoint =
-          (brand && brand.suggestEndpoint) || 'https://formsubmit.co/ajax/' + encodeURIComponent(email);
         const subject = 'اقتراح حلقة جديدة: ' + vals.topic;
         const bodyText = buildFormattedSuggestion(vals);
-        const honeyVal = honeyInput ? honeyInput.value : '';
+        const gmailUrl = buildGmailComposeUrl(email, subject, bodyText);
 
-        if (gmailFallback) gmailFallback.hidden = true;
-        if (submitBtn) submitBtn.disabled = true;
-        if (submitLabel) submitLabel.textContent = 'جاري الإرسال...';
-
-        try {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json'
-            },
-            body: JSON.stringify({
-              'اللاعب أو الموضوع': vals.topic,
-              'السؤال أو الزاوية': vals.angle,
-              'الاسم أو الحساب': vals.sender || 'غير مذكور',
-              _subject: subject,
-              _template: 'table',
-              _captcha: 'false',
-              _honey: honeyVal
-            })
-          });
-
-          const result = await response.json().catch(function () {
-            return {};
-          });
-
-          if (!response.ok || (result.success !== true && result.success !== 'true')) {
-            throw new Error(result.message || 'Direct submission failed');
-          }
-
-          suggestForm.reset();
-          showFeedback('تم إرسال اقتراحك بنجاح! شكراً لمشاركتك في إعداد كورة في الأوت.', false);
-        } catch (err) {
-          if (gmailFallback) {
-            gmailFallback.href = buildGmailComposeUrl(email, subject, bodyText);
-            gmailFallback.hidden = false;
-          }
-          showFeedback(
-            'تعذر الإرسال المباشر حالياً. يمكنك استخدام زر "فتح رسالة جاهزة في Gmail" أو "نسخ الاقتراح".',
-            true
-          );
-        } finally {
-          if (submitBtn) submitBtn.disabled = false;
-          if (submitLabel) submitLabel.textContent = 'إرسال الاقتراح';
+        showFeedback('تم فتح رسالة جاهزة في Gmail. يمكنك أيضاً استخدام زر نسخ الاقتراح.', false);
+        const popup = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        if (!popup) {
+          window.location.href = gmailUrl;
         }
       });
     }
@@ -1627,7 +1577,6 @@
     setIcon(document.getElementById('footer-mail-icon'), 'mail');
     setIcon(document.getElementById('footer-copy-icon'), 'copy');
     setIcon(document.getElementById('suggest-mail-icon'), 'mail');
-    setIcon(document.getElementById('suggest-gmail-icon'), 'mail');
     setIcon(document.getElementById('suggest-copy-icon'), 'copy');
   }
 

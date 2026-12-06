@@ -491,16 +491,6 @@
         </div>
 
         <form id="suggest-form" class="modal-body suggest-form" novalidate>
-          <input
-            id="suggest-honey"
-            type="text"
-            name="_honey"
-            tabindex="-1"
-            autocomplete="off"
-            style="display:none"
-            aria-hidden="true"
-          />
-
           <div class="form-field">
             <label for="suggest-topic" class="form-label">اسم اللاعب أو الموضوع المقترح</label>
             <input
@@ -538,22 +528,10 @@
 
           <p id="suggest-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
 
-          <a
-            id="suggest-gmail-fallback"
-            class="comic-btn comic-btn--gold"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            hidden
-          >
-            <span class="btn-icon" id="suggest-gmail-icon" aria-hidden="true"></span>
-            <span>فتح رسالة جاهزة في Gmail</span>
-          </a>
-
           <div class="suggest-modal-actions">
             <button id="suggest-submit-btn" type="submit" class="comic-btn comic-btn--primary">
               <span class="btn-icon" id="suggest-mail-icon" aria-hidden="true"></span>
-              <span id="suggest-submit-label">إرسال الاقتراح</span>
+              <span id="suggest-submit-label">إرسال عبر Gmail</span>
             </button>
 
             <button id="copy-suggestion-btn" type="button" class="comic-btn comic-btn--cream">
