@@ -20,6 +20,8 @@ window.SHOW_DATA = {
     banner: 'assets/banner.jpg',
     // اتركه فارغاً لاستخدام نافذة الاقتراح المدمجة في الموقع، أو ضع رابط Google Form / Tally خارجي
     suggestFormUrl: '',
+    // رابط الإرسال المباشر لاقتراحات الحلقات (يصل مباشرة إلى البريد دون فتح تطبيق البريد)
+    suggestEndpoint: 'https://formsubmit.co/ajax/korafielout@gmail.com',
     copyrightYear: '2026'
   },
 
