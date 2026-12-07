@@ -31,16 +31,16 @@ window.SHOW_DATA = {
   },
 
   upcomingTrailer: {
-    enabled: false,
+    enabled: true,
     badge: 'قريباً في كورة في الأوت',
-    title: 'تكتيك معتمد جمال: عبقري.. ولا طوارئ؟!',
+    title: 'ميدو ولا محمد زيدان؟! الأرقام صادمة!',
     description:
-      'عجز 1.2 مليار و11 لاعب غايب... إزاي الزمالك كسب الإفريقي والمولودية بصفر فرص محققة للخصمين؟ 3 خدع على السبورة وفخ واحد ممكن يهد كل حاجة.',
-    releaseDate: '2026-12-07T18:00:00+02:00',
+      'نفس عدد الدقايق تقريباً في الدوريات الخمسة الكبرى، بس واحد فيهم اكتسح التاني بفارق مرعب! قوة 190 سنتي ورأسيات في ريال مدريد ضد سرعة ومهارة كلوب قال إنها أعلى من صلاح.',
+    releaseDate: '2026-12-10T18:00:00+02:00',
     durationMinutes: 15,
     youtubeUrl: '',
-    mp4Path: 'assets/ep4_trailer.mp4',
-    posterImage: 'assets/ep4_cover.jpg',
+    mp4Path: 'assets/ep5_trailer.mp4',
+    posterImage: 'assets/ep5_cover.jpg',
     autoHideAfterRelease: true
   },
 
