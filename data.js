@@ -31,7 +31,7 @@ window.SHOW_DATA = {
   },
 
   upcomingTrailer: {
-    enabled: true,
+    enabled: false,
     badge: 'قريباً في كورة في الأوت',
     title: 'ميدو ولا محمد زيدان؟! الأرقام صادمة!',
     description:
@@ -78,35 +78,35 @@ window.SHOW_DATA = {
   ],
 
   featuredEpisode: {
-    id: 'ep4-motamed-gamal',
-    title: 'تكتيك معتمد جمال: عبقري.. ولا طوارئ؟! | 3 خدع على السبورة',
+    id: 'ep5-mido-zidan',
+    title: 'ميدو ولا محمد زيدان؟! نفس الدقايق بس النتيجة صادمة! | مواجهة الأرقام والأسلوب',
     badgeBeforeRelease: 'الحلقة الجديدة',
     badgeAfterRelease: 'متاحة الآن',
-    // توقيت القاهرة (+02:00): الإثنين 7 ديسمبر 2026 الساعة 6:00 مساءً
-    releaseIso: '2026-12-07T18:00:00+02:00',
-    cover: 'assets/ep4_cover.jpg',
+    // توقيت القاهرة (+02:00): الخميس 10 ديسمبر 2026 الساعة 6:00 مساءً
+    releaseIso: '2026-12-10T18:00:00+02:00',
+    cover: 'assets/ep5_cover.jpg',
     links: {
-      youtube: 'https://www.youtube.com/shorts/H37i14Wzdxw',
-      tiktok: 'https://www.tiktok.com/@korafielout/video/7716586624984927540',
-      instagram: 'https://www.instagram.com/p/Dgp13IFBprf/',
-      facebook: 'https://www.facebook.com/share/v/1A56by6UEQ/',
-      x: 'https://x.com/korafielout/status/2129974550851125337'
+      youtube: 'https://youtube.com/shorts/QmouEom-eBI',
+      tiktok: 'https://www.tiktok.com/@korafielout/video/7717705422278233345',
+      instagram: 'https://www.instagram.com/reel/DgxiRIYOKUR/?cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+      facebook: 'https://www.facebook.com/share/v/1V6ZmRBCVw/',
+      x: 'https://x.com/korafielout/status/2131058703101034612'
     },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
-      'تحليل تكتيكي بالسبورة لانتصاري الزمالك على الإفريقي التونسي ومولودية الجزائر رغم 11 غياباً وعجز 1.2 مليار جنيه، وكشف السقف التكتيكي للمنظومة.',
+      'مقارنة بالأرقام والأسلوب التكتيكي بين أحمد حسام ميدو ومحمد زيدان في الدوريات الخمسة الكبرى ومنتخب مصر، وكشف مفارقة الدقائق المتساوية وسقف الانضباط.',
     sources: [
-      'FotMob & 365Scores: إحصائيات مباراتي الزمالك أمام الإفريقي التونسي ومولودية الجزائر بدوري أبطال أفريقيا 2026-2027 (الاستحواذ، دقة التمرير، العرضيات، والتشتيتات)',
-      'Sofascore: بيانات الأهداف المتوقعة (xG) وتقييمات اللاعبين',
-      'الاتحاد الأفريقي لكرة القدم (CAF) & FilGoal: التشكيلات الرسمية، التبديلات، والرقم القياسي التاريخي لعبد الله السعيد (157 مباراة أفريقية)',
-      'Kora Plus & winwin: التحليل التكتيكي لتوظيف عبد الله السعيد، أحمد فتوح، محمود بنتايج، وشيكو بانزا',
-      'القوائم المالية المعتمدة لنادي الزمالك وتقارير اليوم السابع ومصراوي: بيانات العجز المالي (1.196 مليار جنيه)، المستحقات المتأخرة، وقائمة الغيابات'
+      'FBref & Premier League Official: إحصائيات الدقائق والأهداف والتمريرات الحاسمة لميدو ومحمد زيدان في الدوريات الأوروبية الخمسة الكبرى والدوري الهولندي والدنماركي',
+      'DFB Datencenter & Borussia Dortmund Official: سجل مشاركات وأهداف محمد زيدان في البوندسليجا والمسابقات الألمانية',
+      'RSSSF, Football Database & Sofascore: السجل الدولي الكامل لميدو (51 مباراة / 19 هدفاً) وزيدان (41-44 مباراة / 11-13 هدفاً) وتحديد القدم الأساسية لكل لاعب',
+      'Goal+Assist Lab & Playmakerstats: إجماليات المسيرة الاحترافية مع الأندية (297 مباراة و102 هدف لزيدان مقابل 276 مباراة و86 هدفاً لميدو)',
+      'FilGoal, KingFut & CNN Arabic: أرشيف التصريحات الموثقة ليورجن كلوب وميدو وحسن شحاتة ومواقف بطولات أمم أفريقيا 2006 و2008 و2010'
     ],
     debate: {
       sectionKicker: 'محكمة الأوت',
       sectionTitle: 'صمّم كارت رأيك للستوري',
-      question: 'تكتيك معتمد جمال مع الزمالك.. عبقري ولا خطة طوارئ؟',
+      question: 'لو هتبني هجوم منتخب مصر على واحد فيهم في قمة مستواه.. تختار مين؟',
       defaultName: 'مشاهد من كورة في الأوت',
       handleWatermark: '@korafielout',
       siteUrl: 'korafielout.github.io',
@@ -115,12 +115,12 @@ window.SHOW_DATA = {
         {
           id: '1',
           accent: 'gold',
-          label: '1 | عبقري تكتيكي لازم يكمّل'
+          label: '1 | قوة وحضور ميدو'
         },
         {
           id: '2',
           accent: 'crimson',
-          label: '2 | خطة طوارئ مؤقتة وسقفها محدود'
+          label: '2 | مهارة وحسم زيدان'
         }
       ]
     }
@@ -128,10 +128,30 @@ window.SHOW_DATA = {
 
   episodes: [
     {
+      id: 'ep5-mido-zidan',
+      title: 'ميدو ولا محمد زيدان؟! نفس الدقايق بس النتيجة صادمة!',
+      cover: 'assets/ep5_cover.jpg',
+      badge: 'الحلقة الجديدة',
+      links: {
+        youtube: 'https://youtube.com/shorts/QmouEom-eBI',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7717705422278233345',
+        instagram: 'https://www.instagram.com/reel/DgxiRIYOKUR/?cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+        facebook: 'https://www.facebook.com/share/v/1V6ZmRBCVw/',
+        x: 'https://x.com/korafielout/status/2131058703101034612'
+      },
+      sources: [
+        'FBref & Premier League Official: إحصائيات الدقائق والأهداف والتمريرات الحاسمة لميدو ومحمد زيدان في الدوريات الأوروبية الخمسة الكبرى والدوري الهولندي والدنماركي',
+        'DFB Datencenter & Borussia Dortmund Official: سجل مشاركات وأهداف محمد زيدان في البوندسليجا والمسابقات الألمانية',
+        'RSSSF, Football Database & Sofascore: السجل الدولي الكامل لميدو (51 مباراة / 19 هدفاً) وزيدان (41-44 مباراة / 11-13 هدفاً) وتحديد القدم الأساسية لكل لاعب',
+        'Goal+Assist Lab & Playmakerstats: إجماليات المسيرة الاحترافية مع الأندية (297 مباراة و102 هدف لزيدان مقابل 276 مباراة و86 هدفاً لميدو)',
+        'FilGoal, KingFut & CNN Arabic: أرشيف التصريحات الموثقة ليورجن كلوب وميدو وحسن شحاتة ومواقف بطولات أمم أفريقيا 2006 و2008 و2010'
+      ]
+    },
+    {
       id: 'ep4-motamed-gamal',
       title: 'تكتيك معتمد جمال: عبقري.. ولا طوارئ؟!',
       cover: 'assets/ep4_cover.jpg',
-      badge: 'الحلقة الجديدة',
+      badge: 'تحليل بالأرقام',
       links: {
         youtube: 'https://www.youtube.com/shorts/H37i14Wzdxw',
         tiktok: 'https://www.tiktok.com/@korafielout/video/7716586624984927540',
