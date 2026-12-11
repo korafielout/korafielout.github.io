@@ -31,16 +31,16 @@ window.SHOW_DATA = {
   },
 
   upcomingTrailer: {
-    enabled: false,
-    badge: 'قريباً في كورة في الأوت',
-    title: 'ميدو ولا محمد زيدان؟! الأرقام صادمة!',
+    enabled: true,
+    badge: 'الحلقة القادمة | السبت 6:00 مساءً',
+    title: 'الأهلي طرد الحسين عموتة بنسبة فوز 79%! اتظلم ولا خدعة؟!',
     description:
-      'نفس عدد الدقايق تقريباً في الدوريات الخمسة الكبرى، بس واحد فيهم اكتسح التاني بفارق مرعب! قوة 190 سنتي ورأسيات في ريال مدريد ضد سرعة ومهارة كلوب قال إنها أعلى من صلاح.',
-    releaseDate: '2026-12-10T18:00:00+02:00',
+      'كسب 11 ماتش من 14 واتطرد الفجر بعد 4 ساعات بس من تصريح الـ CV! لكن لما فككنا أرقامه تحت السطح اكتشفنا سر بدأ في رسالة ماجستير سنة 1994. الحلقة باقتراح صديق البرنامج: أحمد حسام.',
+    releaseDate: '2026-12-12T18:00:00+02:00',
     durationMinutes: 15,
     youtubeUrl: '',
-    mp4Path: 'assets/ep5_trailer.mp4',
-    posterImage: 'assets/ep5_cover.jpg',
+    mp4Path: '',
+    posterImage: 'assets/ep6_teaser_poster.jpg',
     autoHideAfterRelease: true
   },
 

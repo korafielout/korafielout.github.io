@@ -1460,6 +1460,7 @@
     const titleEl = document.getElementById('trailer-title');
     const descEl = document.getElementById('trailer-description');
     const releaseLabelEl = document.getElementById('trailer-release-label');
+    const posterImgEl = document.getElementById('trailer-poster-img');
     const videoEl = document.getElementById('trailer-video');
     const ytWrap = document.getElementById('trailer-youtube-wrap');
     const ytLink = document.getElementById('trailer-youtube-link');
@@ -1487,21 +1488,47 @@
         }).format(new Date(targetMs));
         releaseLabelEl.textContent = formattedDate + ' بتوقيت القاهرة';
       } catch (e) {
-        releaseLabelEl.textContent = 'الإثنين 7 ديسمبر | 6:00 مساءً بتوقيت القاهرة';
+        releaseLabelEl.textContent = trailer.badge || 'قريباً بتوقيت القاهرة';
+      }
+    }
+
+    const hasMp4 = Boolean(typeof trailer.mp4Path === 'string' && trailer.mp4Path.trim());
+    const hasYoutube = Boolean(typeof trailer.youtubeUrl === 'string' && trailer.youtubeUrl.trim());
+    const hasPoster = Boolean(typeof trailer.posterImage === 'string' && trailer.posterImage.trim());
+
+    if (hasMp4 && videoEl) {
+      if (hasPoster) videoEl.poster = trailer.posterImage;
+      videoEl.src = trailer.mp4Path.trim();
+      videoEl.hidden = false;
+      if (posterImgEl) posterImgEl.hidden = true;
+      if (ytWrap) ytWrap.hidden = true;
+    } else {
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.removeAttribute('poster');
+        videoEl.hidden = true;
+      }
+      if (posterImgEl) {
+        if (hasPoster) {
+          posterImgEl.src = trailer.posterImage.trim();
+          posterImgEl.alt = trailer.title || 'إعلان الحلقة القادمة';
+          posterImgEl.hidden = false;
+        } else {
+          posterImgEl.hidden = true;
+        }
+      }
+      if (ytWrap && ytLink) {
+        if (hasYoutube) {
+          ytLink.href = trailer.youtubeUrl.trim();
+          ytWrap.hidden = false;
+        } else {
+          ytWrap.hidden = true;
+        }
       }
     }
 
     if (videoEl) {
-      if (trailer.posterImage) videoEl.poster = trailer.posterImage;
-      if (trailer.mp4Path) {
-        videoEl.src = trailer.mp4Path;
-        videoEl.hidden = false;
-        if (ytWrap) ytWrap.hidden = true;
-      } else if (trailer.youtubeUrl && ytWrap && ytLink) {
-        ytLink.href = trailer.youtubeUrl;
-        ytWrap.hidden = false;
-      }
-
       videoEl.addEventListener('play', function () {
         const themeAudio = document.getElementById('theme-audio');
         if (themeAudio && !themeAudio.paused) {
