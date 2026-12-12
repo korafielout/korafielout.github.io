@@ -31,7 +31,7 @@ window.SHOW_DATA = {
   },
 
   upcomingTrailer: {
-    enabled: true,
+    enabled: false,
     badge: 'الحلقة القادمة | السبت 6:00 مساءً',
     title: 'الأهلي طرد الحسين عموتة بنسبة فوز 79%! اتظلم ولا خدعة؟!',
     description:
@@ -78,35 +78,35 @@ window.SHOW_DATA = {
   ],
 
   featuredEpisode: {
-    id: 'ep5-mido-zidan',
-    title: 'ميدو ولا محمد زيدان؟! نفس الدقايق بس النتيجة صادمة! | مواجهة الأرقام والأسلوب',
+    id: 'ep6-amouta-ahly',
+    title: 'الأهلي طرد الحسين عموتة بنسبة فوز 79%! اتظلم ولا خدعة؟ | كشف حساب بالأرقام',
     badgeBeforeRelease: 'الحلقة الجديدة',
     badgeAfterRelease: 'متاحة الآن',
-    // توقيت القاهرة (+02:00): الخميس 10 ديسمبر 2026 الساعة 6:00 مساءً
-    releaseIso: '2026-12-10T18:00:00+02:00',
-    cover: 'assets/ep5_cover.jpg',
+    // توقيت القاهرة (+02:00): السبت 12 ديسمبر 2026 الساعة 6:00 مساءً
+    releaseIso: '2026-12-12T18:00:00+02:00',
+    cover: 'assets/ep6_cover.jpg',
     links: {
-      youtube: 'https://youtube.com/shorts/QmouEom-eBI',
-      tiktok: 'https://www.tiktok.com/@korafielout/video/7717705422278233345',
-      instagram: 'https://www.instagram.com/reel/DgxiRIYOKUR/?cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
-      facebook: 'https://www.facebook.com/share/v/1V6ZmRBCVw/',
-      x: 'https://x.com/korafielout/status/2131058703101034612'
+      youtube: 'https://www.youtube.com/shorts/Zlahual7WgQ',
+      tiktok: 'https://www.tiktok.com/@korafielout/video/7718449997431213319',
+      instagram: 'https://www.instagram.com/reel/Dg2s7_RBiYA/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==',
+      facebook: 'https://www.facebook.com/share/v/19zCkyLoCt/',
+      x: 'https://x.com/korafielout/status/2131784769575006353?a=z_NcCcWVQy4fltVLPw8&s=20'
     },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
-      'مقارنة بالأرقام والأسلوب التكتيكي بين أحمد حسام ميدو ومحمد زيدان في الدوريات الخمسة الكبرى ومنتخب مصر، وكشف مفارقة الدقائق المتساوية وسقف الانضباط.',
+      'تفكيك تجربة الحسين عموتة مع الأهلي بالأرقام (11 فوزاً من 14 مباراة مقابل انهيار الاستحواذ والأهداف المتوقعة في آخر 4 جولات بالدوري وعقم رأسي الحربة وأزمة أوضة اللبس)، وسر رسالة ماجستير 1994. باقتراح صديق البرنامج: أحمد حسام.',
     sources: [
-      'FBref & Premier League Official: إحصائيات الدقائق والأهداف والتمريرات الحاسمة لميدو ومحمد زيدان في الدوريات الأوروبية الخمسة الكبرى والدوري الهولندي والدنماركي',
-      'DFB Datencenter & Borussia Dortmund Official: سجل مشاركات وأهداف محمد زيدان في البوندسليجا والمسابقات الألمانية',
-      'RSSSF, Football Database & Sofascore: السجل الدولي الكامل لميدو (51 مباراة / 19 هدفاً) وزيدان (41-44 مباراة / 11-13 هدفاً) وتحديد القدم الأساسية لكل لاعب',
-      'Goal+Assist Lab & Playmakerstats: إجماليات المسيرة الاحترافية مع الأندية (297 مباراة و102 هدف لزيدان مقابل 276 مباراة و86 هدفاً لميدو)',
-      'FilGoal, KingFut & CNN Arabic: أرشيف التصريحات الموثقة ليورجن كلوب وميدو وحسن شحاتة ومواقف بطولات أمم أفريقيا 2006 و2008 و2010'
+      'الموقع الرسمي للنادي الأهلي ورابطة الأندية المصرية المحترفة - بيان الإقالة الرسمي فجر 24 نوفمبر 2026 وسجل المباريات الـ 14 الرسمية (11 فوزاً، تعادلان، خسارة واحدة، 30 هدفاً له و9 عليه)',
+      '365Scores & Scorehubio - الإحصائيات المتقدمة للجولات التسع بالدوري المصري (هبوط الاستحواذ من 61.20% إلى 48.75% وتراجع الأهداف المتوقعة بنسبة 41% من 1.56 إلى 0.92 و0 فرص خطيرة أمام بيراميدز)',
+      'CAF, FIFA & BeSoccer - السجل الرسمي لبطولات الحسين عموتة الـ 11 ووصافة كأس آسيا 2023 مع الأردن',
+      'يلا كورة وكووورة وwinwin - توثيق رسالة الماجستير بالمعهد الملكي بالرباط عام 1994 وأزمة إمام عاشور واستبعاد رضا سليم وتصريحات أحمد شوبير حول غرفة الملابس',
+      'الجزيرة نت وبطولات ومصراوي وصدى البلد - تغطية مؤتمر بيراميدز وتصريح السيرة الذاتية والعقوبات المضاعفة وتجميد مستحقات اللاعبين'
     ],
     debate: {
       sectionKicker: 'محكمة الأوت',
       sectionTitle: 'صمّم كارت رأيك للستوري',
-      question: 'لو هتبني هجوم منتخب مصر على واحد فيهم في قمة مستواه.. تختار مين؟',
+      question: 'بعد أرقام عموتة تحت السطح وقصة رسالة ماجستير 94.. إيه حكمك؟',
       defaultName: 'مشاهد من كورة في الأوت',
       handleWatermark: '@korafielout',
       siteUrl: 'korafielout.github.io',
@@ -115,23 +115,42 @@ window.SHOW_DATA = {
         {
           id: '1',
           accent: 'gold',
-          label: '1 | قوة وحضور ميدو'
+          label: '1 | مدرب كبير واتظلم'
         },
         {
           id: '2',
           accent: 'crimson',
-          label: '2 | مهارة وحسم زيدان'
+          label: '2 | أرقام خادعة وإقالته صح'
         }
       ]
     }
   },
-
   episodes: [
+    {
+      id: 'ep6-amouta-ahly',
+      title: 'الأهلي طرد الحسين عموتة بنسبة فوز 79%! اتظلم ولا خدعة؟ | كشف حساب بالأرقام',
+      cover: 'assets/ep6_cover.jpg',
+      badge: 'الحلقة الجديدة',
+      links: {
+        youtube: 'https://www.youtube.com/shorts/Zlahual7WgQ',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7718449997431213319',
+        instagram: 'https://www.instagram.com/reel/Dg2s7_RBiYA/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==',
+        facebook: 'https://www.facebook.com/share/v/19zCkyLoCt/',
+        x: 'https://x.com/korafielout/status/2131784769575006353?a=z_NcCcWVQy4fltVLPw8&s=20'
+      },
+      sources: [
+        'الموقع الرسمي للنادي الأهلي ورابطة الأندية المصرية المحترفة - بيان الإقالة الرسمي فجر 24 نوفمبر 2026 وسجل المباريات الـ 14 الرسمية (11 فوزاً، تعادلان، خسارة واحدة، 30 هدفاً له و9 عليه)',
+        '365Scores & Scorehubio - الإحصائيات المتقدمة للجولات التسع بالدوري المصري (هبوط الاستحواذ من 61.20% إلى 48.75% وتراجع الأهداف المتوقعة بنسبة 41% من 1.56 إلى 0.92 و0 فرص خطيرة أمام بيراميدز)',
+        'CAF, FIFA & BeSoccer - السجل الرسمي لبطولات الحسين عموتة الـ 11 ووصافة كأس آسيا 2023 مع الأردن',
+        'يلا كورة وكووورة وwinwin - توثيق رسالة الماجستير بالمعهد الملكي بالرباط عام 1994 وأزمة إمام عاشور واستبعاد رضا سليم وتصريحات أحمد شوبير حول غرفة الملابس',
+        'الجزيرة نت وبطولات ومصراوي وصدى البلد - تغطية مؤتمر بيراميدز وتصريح السيرة الذاتية والعقوبات المضاعفة وتجميد مستحقات اللاعبين'
+      ]
+    },
     {
       id: 'ep5-mido-zidan',
       title: 'ميدو ولا محمد زيدان؟! نفس الدقايق بس النتيجة صادمة!',
       cover: 'assets/ep5_cover.jpg',
-      badge: 'الحلقة الجديدة',
+      badge: 'مواجهة بالأرقام',
       links: {
         youtube: 'https://youtube.com/shorts/QmouEom-eBI',
         tiktok: 'https://www.tiktok.com/@korafielout/video/7717705422278233345',
@@ -273,6 +292,18 @@ window.SHOW_DATA = {
       episodeId: 'ep3-khatib',
       episodeTitle: 'أسطورة الأهلي.. بس؟! | محمود الخطيب',
       quote: 'ممكن إحصائية للخطيب مع المنتخب علشان نسكت الشكاكين'
+    },
+    {
+      name: 'أحمد حسام',
+      handle: '@ahmedkotp09',
+      profileUrl: 'https://www.tiktok.com/@ahmedkotp09',
+      platform: 'tiktok',
+      platformLabel: 'تيك توك',
+      episodeCount: 1,
+      rank: 'كشّاف حلقة',
+      episodeId: 'ep6-amouta-ahly',
+      episodeTitle: 'الحسين عموتة مع الأهلي: اتظلم ولا أرقام خادعة؟!',
+      quote: 'كنت عاوز اعرف هل حسين عموته مجني ولا مجني عليه وهل كان يستحق انه يمشي ولا لا'
     }
   ]
 };
