@@ -78,35 +78,35 @@ window.SHOW_DATA = {
   ],
 
   featuredEpisode: {
-    id: 'ep6-amouta-ahly',
-    title: 'الأهلي طرد الحسين عموتة بنسبة فوز 79%! اتظلم ولا خدعة؟ | كشف حساب بالأرقام',
+    id: 'ep7-ghaly-gullit',
+    title: 'رود خوليت عن حسام غالي: "أكبر فشل في مسيرتي!" | عنده كل حاجة إلا العقلية؟',
     badgeBeforeRelease: 'الحلقة الجديدة',
     badgeAfterRelease: 'متاحة الآن',
-    // توقيت القاهرة (+02:00): السبت 12 ديسمبر 2026 الساعة 6:00 مساءً
-    releaseIso: '2026-12-12T18:00:00+02:00',
-    cover: 'assets/ep6_cover.jpg',
+    // توقيت القاهرة (+02:00): الثلاثاء 15 ديسمبر 2026 الساعة 10:00 مساءً
+    releaseIso: '2026-12-15T22:00:00+02:00',
+    cover: 'assets/ep7_cover.jpg',
     links: {
-      youtube: 'https://www.youtube.com/shorts/Zlahual7WgQ',
-      tiktok: 'https://www.tiktok.com/@korafielout/video/7718449997431213319',
-      instagram: 'https://www.instagram.com/reel/Dg2s7_RBiYA/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==',
-      facebook: 'https://www.facebook.com/share/v/19zCkyLoCt/',
-      x: 'https://x.com/korafielout/status/2131784769575006353?a=z_NcCcWVQy4fltVLPw8&s=20'
+      youtube: 'https://www.youtube.com/shorts/UThCXtm4WWc',
+      tiktok: 'https://www.tiktok.com/@korafielout/video/7719415105540181300',
+      instagram: 'https://www.instagram.com/p/Dg-aF2Ox42J/',
+      facebook: 'https://www.facebook.com/share/v/1FxUyZbYuU/',
+      x: ''
     },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
-      'تفكيك تجربة الحسين عموتة مع الأهلي بالأرقام (11 فوزاً من 14 مباراة مقابل انهيار الاستحواذ والأهداف المتوقعة في آخر 4 جولات بالدوري وعقم رأسي الحربة وأزمة أوضة اللبس)، وسر رسالة ماجستير 1994. باقتراح صديق البرنامج: أحمد حسام.',
+      'تفكيك شهادة أسطورة البالون دور رود خوليت عن حسام غالي: من أرقام الكابيتانو (464 مباراة مع 6 أندية، 71 مساهمة تهديفية، و64% مراوغات ناجحة في البريميرليج) وتيفو جماهير فاينورد بعد 21 سنة وبراءة معمل كولن الألماني، إلى كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات.',
     sources: [
-      'الموقع الرسمي للنادي الأهلي ورابطة الأندية المصرية المحترفة - بيان الإقالة الرسمي فجر 24 نوفمبر 2026 وسجل المباريات الـ 14 الرسمية (11 فوزاً، تعادلان، خسارة واحدة، 30 هدفاً له و9 عليه)',
-      '365Scores & Scorehubio - الإحصائيات المتقدمة للجولات التسع بالدوري المصري (هبوط الاستحواذ من 61.20% إلى 48.75% وتراجع الأهداف المتوقعة بنسبة 41% من 1.56 إلى 0.92 و0 فرص خطيرة أمام بيراميدز)',
-      'CAF, FIFA & BeSoccer - السجل الرسمي لبطولات الحسين عموتة الـ 11 ووصافة كأس آسيا 2023 مع الأردن',
-      'يلا كورة وكووورة وwinwin - توثيق رسالة الماجستير بالمعهد الملكي بالرباط عام 1994 وأزمة إمام عاشور واستبعاد رضا سليم وتصريحات أحمد شوبير حول غرفة الملابس',
-      'الجزيرة نت وبطولات ومصراوي وصدى البلد - تغطية مؤتمر بيراميدز وتصريح السيرة الذاتية والعقوبات المضاعفة وتجميد مستحقات اللاعبين'
+      'The Overlap / Stick to Football Podcast: شهادة رود خوليت الكاملة حول تدريب حسام غالي في فاينورد وتجربة كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات',
+      'Transfermarkt & Premier League Stats: السجل الإجمالي لحسام غالي (464 مباراة مع 6 أندية، 71 مساهمة تهديفية، 31 أسيست مع الأهلي) وأرقام ديربي كاونتي وتوتنهام',
+      'Feyenoord Rotterdam Archives: توثيق تيفو جماهير فاينورد "Geen Genade" (بلا رحمة) بعد 21 عاماً من رحيله',
+      'WADA & DSHS Cologne / USM Penang Lab: ملف فحص عينة المنشطات عام 2010 وبراءة حسام غالي في المعمل الألماني وإيقاف اعتماد المعمل الماليزي',
+      'BBC Sport & Al Ahly Official Archives: وقائع توتنهام وبرمنجهام وأزمة 2009 وشارة القيادة 2015 واستبعاده قبل أمم أفريقيا 2017 وكأس العالم 2018'
     ],
     debate: {
       sectionKicker: 'محكمة الأوت',
       sectionTitle: 'صمّم كارت رأيك للستوري',
-      question: 'بعد أرقام عموتة تحت السطح وقصة رسالة ماجستير 94.. إيه حكمك؟',
+      question: 'شخصية حسام غالي هي اللي صنعت أسطورته بـ 14 بطولة وتيفو بعد 21 سنة.. ولا هي اللي ضيّعت عليه العالمية وكأس العالم؟',
       defaultName: 'مشاهد من كورة في الأوت',
       handleWatermark: '@korafielout',
       siteUrl: 'korafielout.github.io',
@@ -115,22 +115,42 @@ window.SHOW_DATA = {
         {
           id: '1',
           accent: 'gold',
-          label: '1 | مدرب كبير واتظلم'
+          label: '1 | صنعت أسطورته (14 بطولة + تيفو)'
         },
         {
           id: '2',
           accent: 'crimson',
-          label: '2 | أرقام خادعة وإقالته صح'
+          label: '2 | ضيّعت العالمية وكأس العالم'
         }
       ]
     }
   },
   episodes: [
     {
+      id: 'ep7-ghaly-gullit',
+      title: 'رود خوليت عن حسام غالي: "أكبر فشل في مسيرتي!" | عنده كل حاجة إلا العقلية؟',
+      cover: 'assets/ep7_cover.jpg',
+      badge: 'الحلقة الجديدة',
+      links: {
+        youtube: 'https://www.youtube.com/shorts/UThCXtm4WWc',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7719415105540181300',
+        instagram: 'https://www.instagram.com/p/Dg-aF2Ox42J/',
+        facebook: 'https://www.facebook.com/share/v/1FxUyZbYuU/',
+        x: ''
+      },
+      sources: [
+        'The Overlap / Stick to Football Podcast: شهادة رود خوليت الكاملة حول تدريب حسام غالي في فاينورد وتجربة كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات',
+        'Transfermarkt & Premier League Stats: السجل الإجمالي لحسام غالي (464 مباراة مع 6 أندية، 71 مساهمة تهديفية، 31 أسيست مع الأهلي) وأرقام ديربي كاونتي وتوتنهام',
+        'Feyenoord Rotterdam Archives: توثيق تيفو جماهير فاينورد "Geen Genade" (بلا رحمة) بعد 21 عاماً من رحيله',
+        'WADA & DSHS Cologne / USM Penang Lab: ملف فحص عينة المنشطات عام 2010 وبراءة حسام غالي في المعمل الألماني وإيقاف اعتماد المعمل الماليزي',
+        'BBC Sport & Al Ahly Official Archives: وقائع توتنهام وبرمنجهام وأزمة 2009 وشارة القيادة 2015 واستبعاده قبل أمم أفريقيا 2017 وكأس العالم 2018'
+      ]
+    },
+    {
       id: 'ep6-amouta-ahly',
       title: 'الأهلي طرد الحسين عموتة بنسبة فوز 79%! اتظلم ولا خدعة؟ | كشف حساب بالأرقام',
       cover: 'assets/ep6_cover.jpg',
-      badge: 'الحلقة الجديدة',
+      badge: 'كشف حساب بالأرقام',
       links: {
         youtube: 'https://www.youtube.com/shorts/Zlahual7WgQ',
         tiktok: 'https://www.tiktok.com/@korafielout/video/7718449997431213319',
