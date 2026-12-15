@@ -1,13 +1,14 @@
 /**
  * Cloudflare Pages Function: /api/views
- * Aggregates cross-platform episode view counts from:
- * 1) Optional Google Sheet CSV (env.VIEWS_SHEET_CSV_URL)
- *    Expected columns: id, youtube, tiktok, instagram, facebook, x
- * 2) Optional live YouTube Data API v3 (env.YOUTUBE_API_KEY)
- *    via query parameter ?yt=epId:videoId,epId2:videoId2
+ * GET: Aggregates cross-platform episode view counts from:
+ *   1) Cloudflare KV (env.VIEWS_KV, key "episodes_views")
+ *   2) Optional Google Sheet CSV (env.VIEWS_SHEET_CSV_URL)
+ *   3) Optional live YouTube Data API v3 (env.YOUTUBE_API_KEY)
+ * POST: Updates stored view counts in Cloudflare KV (requires env.VIEWS_KV and env.ADMIN_PASSWORD).
  */
 
 const PLATFORM_KEYS = ['youtube', 'tiktok', 'instagram', 'facebook', 'x'];
+const KV_KEY = 'episodes_views';
 
 function toSafeCount(val) {
   if (typeof val === 'number') {
@@ -17,6 +18,18 @@ function toSafeCount(val) {
   if (!cleaned) return 0;
   const num = Number(cleaned);
   return Number.isFinite(num) && num > 0 ? Math.floor(num) : 0;
+}
+
+function sanitizeEpisodeRow(raw) {
+  const entry = {};
+  let total = 0;
+  PLATFORM_KEYS.forEach((key) => {
+    const val = toSafeCount(raw && raw[key]);
+    entry[key] = val;
+    total += val;
+  });
+  entry.total = total;
+  return entry;
 }
 
 function parseCsvLine(line) {
@@ -128,16 +141,58 @@ async function fetchYouTubeViews(pairs, apiKey) {
   return result;
 }
 
+function mergeEpisodes(target, incoming) {
+  if (!incoming || typeof incoming !== 'object') return;
+  Object.keys(incoming).forEach((epId) => {
+    const row = sanitizeEpisodeRow(incoming[epId]);
+    if (!target[epId]) {
+      target[epId] = row;
+      return;
+    }
+    PLATFORM_KEYS.forEach((key) => {
+      target[epId][key] = Math.max(target[epId][key] || 0, row[key]);
+    });
+  });
+}
+
+function jsonResponse(payload, status, cacheControl) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': cacheControl || 'no-store'
+    }
+  });
+}
+
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const episodes = {};
-  const sources = { sheet: false, youtube: false };
+  const sources = { kv: false, sheet: false, youtube: false };
 
+  const hasKv = Boolean(env && env.VIEWS_KV);
   const sheetUrl = env && env.VIEWS_SHEET_CSV_URL ? String(env.VIEWS_SHEET_CSV_URL).trim() : '';
   const ytApiKey = env && env.YOUTUBE_API_KEY ? String(env.YOUTUBE_API_KEY).trim() : '';
   const ytPairs = parseYouTubeQuery(url.searchParams.get('yt'));
 
+  let kvData = null;
+  let sheetData = null;
+  let ytData = null;
+
   const tasks = [];
+
+  if (hasKv) {
+    tasks.push(
+      env.VIEWS_KV.get(KV_KEY, 'json')
+        .then((val) => {
+          if (val && typeof val === 'object') {
+            kvData = val;
+            sources.kv = true;
+          }
+        })
+        .catch(() => {})
+    );
+  }
 
   if (sheetUrl) {
     tasks.push(
@@ -146,10 +201,8 @@ export async function onRequestGet({ request, env }) {
         .then((csvText) => {
           if (!csvText) return;
           const parsed = parseViewsCsv(csvText);
-          Object.keys(parsed).forEach((epId) => {
-            episodes[epId] = parsed[epId];
-          });
           if (Object.keys(parsed).length > 0) {
+            sheetData = parsed;
             sources.sheet = true;
           }
         })
@@ -161,13 +214,8 @@ export async function onRequestGet({ request, env }) {
     tasks.push(
       fetchYouTubeViews(ytPairs, ytApiKey)
         .then((ytCounts) => {
-          Object.keys(ytCounts).forEach((epId) => {
-            if (!episodes[epId]) {
-              episodes[epId] = { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 };
-            }
-            episodes[epId].youtube = Math.max(episodes[epId].youtube || 0, ytCounts[epId]);
-          });
           if (Object.keys(ytCounts).length > 0) {
+            ytData = ytCounts;
             sources.youtube = true;
           }
         })
@@ -177,24 +225,91 @@ export async function onRequestGet({ request, env }) {
 
   await Promise.all(tasks);
 
+  mergeEpisodes(episodes, sheetData);
+  mergeEpisodes(episodes, kvData);
+
+  if (ytData) {
+    Object.keys(ytData).forEach((epId) => {
+      if (!episodes[epId]) {
+        episodes[epId] = sanitizeEpisodeRow({});
+      }
+      episodes[epId].youtube = Math.max(episodes[epId].youtube || 0, ytData[epId]);
+    });
+  }
+
   Object.keys(episodes).forEach((epId) => {
-    const row = episodes[epId];
-    row.total = PLATFORM_KEYS.reduce((sum, key) => sum + toSafeCount(row[key]), 0);
+    episodes[epId] = sanitizeEpisodeRow(episodes[epId]);
   });
 
-  return new Response(
-    JSON.stringify({
+  const isFresh = url.searchParams.get('fresh') === '1';
+  return jsonResponse(
+    {
       ok: true,
       updatedAt: new Date().toISOString(),
       sources,
       episodes
-    }),
+    },
+    200,
+    isFresh ? 'no-store' : 'public, max-age=30, stale-while-revalidate=60'
+  );
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!env || !env.VIEWS_KV) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: 'لم يتم ربط قاعدة البيانات VIEWS_KV في إعدادات Cloudflare Pages.'
+      },
+      503
+    );
+  }
+
+  const expectedPassword = env.ADMIN_PASSWORD ? String(env.ADMIN_PASSWORD) : '';
+  if (!expectedPassword) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: 'لم يتم ضبط كلمة المرور ADMIN_PASSWORD في متغيرات البيئة على Cloudflare Pages.'
+      },
+      503
+    );
+  }
+
+  const authHeader = request.headers.get('Authorization') || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  if (!token || token !== expectedPassword) {
+    return jsonResponse({ ok: false, error: 'كلمة المرور غير صحيحة.' }, 401);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: 'صيغة البيانات المرسلة غير صالحة.' }, 400);
+  }
+
+  const rawEpisodes = body && body.episodes;
+  if (!rawEpisodes || typeof rawEpisodes !== 'object' || Array.isArray(rawEpisodes)) {
+    return jsonResponse({ ok: false, error: 'الحقل episodes مطلوب.' }, 400);
+  }
+
+  const sanitized = {};
+  Object.keys(rawEpisodes).forEach((epId) => {
+    const cleanId = String(epId || '').trim();
+    if (!/^[A-Za-z0-9_-]{2,80}$/.test(cleanId)) return;
+    sanitized[cleanId] = sanitizeEpisodeRow(rawEpisodes[epId]);
+  });
+
+  await env.VIEWS_KV.put(KV_KEY, JSON.stringify(sanitized));
+
+  return jsonResponse(
     {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'public, max-age=300, stale-while-revalidate=600'
-      }
-    }
+      ok: true,
+      updatedAt: new Date().toISOString(),
+      episodes: sanitized
+    },
+    200,
+    'no-store'
   );
 }

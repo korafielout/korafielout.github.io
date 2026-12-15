@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>لوحة تحديث المشاهدات | كورة في الأوت</title>
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=9" />
+    <script src="data.js?v=9" defer></script>
+    <style>
+      .admin-shell {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 28px 16px 64px;
+      }
+
+      .admin-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .admin-brand-mini {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .admin-brand-mini img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+      }
+
+      .admin-auth-card {
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+
+      .admin-auth-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: flex-end;
+      }
+
+      .admin-auth-row .form-field {
+        flex: 1 1 240px;
+      }
+
+      .admin-episodes-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .admin-ep-card {
+        padding: 16px;
+      }
+
+      .admin-ep-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .admin-ep-title {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.45;
+      }
+
+      .admin-ep-id {
+        display: inline-block;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        direction: ltr;
+      }
+
+      .admin-ep-total {
+        padding: 4px 12px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: var(--bg-deep);
+        color: var(--gold-bright);
+        font-weight: 900;
+        font-size: 0.85rem;
+      }
+
+      .admin-inputs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 10px;
+      }
+
+      .admin-platform-field label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-weight: 800;
+      }
+
+      .admin-platform-field input {
+        width: 100%;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .admin-status {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 2px solid var(--ink);
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      .admin-status.is-ok {
+        background: rgba(22, 163, 74, 0.2);
+        color: #86efac;
+      }
+
+      .admin-status.is-error {
+        background: rgba(217, 30, 54, 0.24);
+        color: #fecaca;
+      }
+
+      .admin-sticky-save {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stadium-bg" aria-hidden="true">
+      <div class="stadium-floodlight"></div>
+      <div class="halftone-overlay"></div>
+    </div>
+
+    <main class="admin-shell">
+      <div class="admin-topbar">
+        <div class="admin-brand-mini">
+          <img src="assets/logo.png" alt="كورة في الأوت" />
+          <div>
+            <span class="comic-stamp comic-stamp--gold">لوحة الكشّاف السريعة</span>
+            <h1 style="margin: 6px 0 0; font-size: 1.4rem;">تحديث مشاهدات الحلقات</h1>
+          </div>
+        </div>
+
+        <a href="/" class="comic-btn comic-btn--dark">الرجوع للموقع</a>
+      </div>
+
+      <section class="comic-card admin-auth-card" aria-label="كلمة المرور والحفظ">
+        <div class="admin-auth-row">
+          <div class="form-field">
+            <label for="admin-password" class="form-label">كلمة مرور الإدارة (ADMIN_PASSWORD)</label>
+            <input
+              id="admin-password"
+              type="password"
+              class="form-input"
+              placeholder="اكتب كلمة المرور المحفوظة في Cloudflare"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <button id="admin-save-top" type="button" class="comic-btn comic-btn--primary">
+            حفظ كل الأرقام
+          </button>
+        </div>
+
+        <p id="admin-status" class="admin-status" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section id="admin-episodes-list" class="admin-episodes-list" aria-label="قائمة الحلقات"></section>
+
+      <div class="admin-sticky-save">
+        <span style="color: var(--text-muted); font-size: 0.85rem;">
+          أي حلقة إجمالي مشاهداتها 0 لن يظهر لها عداد على الموقع.
+        </span>
+        <button id="admin-save-bottom" type="button" class="comic-btn comic-btn--primary">
+          حفظ كل الأرقام
+        </button>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        const PLATFORMS = [
+          ['youtube', 'يوتيوب'],
+          ['tiktok', 'تيك توك'],
+          ['instagram', 'إنستجرام'],
+          ['facebook', 'فيسبوك'],
+          ['x', 'منصة X']
+        ];
+
+        const STORAGE_KEY = 'korafielout_admin_pass';
+        const listEl = document.getElementById('admin-episodes-list');
+        const passInput = document.getElementById('admin-password');
+        const statusEl = document.getElementById('admin-status');
+        const saveButtons = [
+          document.getElementById('admin-save-top'),
+          document.getElementById('admin-save-bottom')
+        ].filter(Boolean);
+
+        function setStatus(message, isError) {
+          statusEl.textContent = message;
+          statusEl.className = 'admin-status ' + (isError ? 'is-error' : 'is-ok');
+          statusEl.hidden = false;
+        }
+
+        function toCount(val) {
+          const n = Math.floor(Number(String(val || '').replace(/[,\s]/g, '')));
+          return Number.isFinite(n) && n > 0 ? n : 0;
+        }
+
+        function getAllEpisodes() {
+          const data = window.SHOW_DATA || {};
+          const map = new Map();
+          if (data.featuredEpisode && data.featuredEpisode.id) {
+            map.set(data.featuredEpisode.id, data.featuredEpisode);
+          }
+          if (Array.isArray(data.episodes)) {
+            data.episodes.forEach(function (ep) {
+              if (ep && ep.id && !map.has(ep.id)) {
+                map.set(ep.id, ep);
+              }
+            });
+          }
+          return Array.from(map.values());
+        }
+
+        function updateCardTotal(card) {
+          const inputs = card.querySelectorAll('input[data-platform]');
+          let sum = 0;
+          inputs.forEach(function (inp) {
+            sum += toCount(inp.value);
+          });
+          const totalEl = card.querySelector('.admin-ep-total');
+          if (totalEl) {
+            totalEl.textContent = sum.toLocaleString('en-US') + ' مشاهدة';
+          }
+        }
+
+        function renderCards(episodes, remoteViews) {
+          listEl.innerHTML = '';
+          episodes.forEach(function (ep) {
+            const card = document.createElement('article');
+            card.className = 'comic-card admin-ep-card';
+            card.dataset.epId = ep.id;
+
+            const saved = (remoteViews && remoteViews[ep.id]) || ep.views || {};
+
+            const head = document.createElement('div');
+            head.className = 'admin-ep-head';
+
+            const titleWrap = document.createElement('div');
+            const title = document.createElement('h2');
+            title.className = 'admin-ep-title';
+            title.textContent = ep.title;
+
+            const idBadge = document.createElement('span');
+            idBadge.className = 'admin-ep-id';
+            idBadge.textContent = ep.id;
+
+            titleWrap.appendChild(title);
+            titleWrap.appendChild(idBadge);
+
+            const totalBadge = document.createElement('span');
+            totalBadge.className = 'admin-ep-total';
+
+            head.appendChild(titleWrap);
+            head.appendChild(totalBadge);
+
+            const grid = document.createElement('div');
+            grid.className = 'admin-inputs-grid';
+
+            PLATFORMS.forEach(function (pair) {
+              const key = pair[0];
+              const labelText = pair[1];
+              const field = document.createElement('div');
+              field.className = 'admin-platform-field';
+
+              const inputId = 'views-' + ep.id + '-' + key;
+              const label = document.createElement('label');
+              label.setAttribute('for', inputId);
+              label.textContent = labelText;
+
+              const input = document.createElement('input');
+              input.id = inputId;
+              input.type = 'number';
+              input.min = '0';
+              input.step = '1';
+              input.inputMode = 'numeric';
+              input.className = 'form-input';
+              input.dataset.platform = key;
+              input.value = String(toCount(saved[key]));
+
+              input.addEventListener('input', function () {
+                updateCardTotal(card);
+              });
+
+              field.appendChild(label);
+              field.appendChild(input);
+              grid.appendChild(field);
+            });
+
+            card.appendChild(head);
+            card.appendChild(grid);
+            updateCardTotal(card);
+            listEl.appendChild(card);
+          });
+        }
+
+        function collectPayload() {
+          const episodes = {};
+          const cards = listEl.querySelectorAll('.admin-ep-card');
+          cards.forEach(function (card) {
+            const epId = card.dataset.epId;
+            if (!epId) return;
+            const row = {};
+            card.querySelectorAll('input[data-platform]').forEach(function (inp) {
+              row[inp.dataset.platform] = toCount(inp.value);
+            });
+            episodes[epId] = row;
+          });
+          return episodes;
+        }
+
+        async function saveAll() {
+          const password = (passInput.value || '').trim();
+          if (!password) {
+            setStatus('من فضلك اكتب كلمة المرور أولاً.', true);
+            passInput.focus();
+            return;
+          }
+
+          try {
+            sessionStorage.setItem(STORAGE_KEY, password);
+          } catch (_) {}
+
+          saveButtons.forEach(function (btn) {
+            btn.disabled = true;
+          });
+          setStatus('جاري حفظ الأرقام على Cloudflare...', false);
+
+          try {
+            const res = await fetch('/api/views', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + password
+              },
+              body: JSON.stringify({ episodes: collectPayload() })
+            });
+            const payload = await res.json().catch(function () {
+              return {};
+            });
+            if (!res.ok || !payload.ok) {
+              setStatus(payload.error || 'فشل الحفظ (كود ' + res.status + ').', true);
+              return;
+            }
+            setStatus('تم حفظ الأرقام بنجاح وستظهر على الموقع خلال ثوانٍ.', false);
+          } catch (err) {
+            setStatus('تعذر الاتصال بالخادم. تأكد من فتح الصفحة على رابط Cloudflare Pages.', true);
+          } finally {
+            saveButtons.forEach(function (btn) {
+              btn.disabled = false;
+            });
+          }
+        }
+
+        async function boot() {
+          try {
+            const savedPass = sessionStorage.getItem(STORAGE_KEY);
+            if (savedPass) passInput.value = savedPass;
+          } catch (_) {}
+
+          const episodes = getAllEpisodes();
+          let remoteViews = {};
+
+          try {
+            const res = await fetch('/api/views?fresh=1', {
+              headers: { Accept: 'application/json' }
+            });
+            if (res.ok) {
+              const payload = await res.json();
+              if (payload && payload.episodes) {
+                remoteViews = payload.episodes;
+              }
+            }
+          } catch (_) {}
+
+          renderCards(episodes, remoteViews);
+          saveButtons.forEach(function (btn) {
+            btn.addEventListener('click', saveAll);
+          });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', boot);
+        } else {
+          boot();
+        }
+      })();
+    </script>
+  </body>
+</html>
