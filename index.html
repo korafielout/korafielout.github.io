@@ -106,9 +106,8 @@
               <img
                 id="trailer-poster-img"
                 class="trailer-poster-img"
-                src=""
                 alt=""
-                loading="eager"
+                loading="lazy"
                 hidden
               />
               <video
@@ -210,9 +209,11 @@
             <div class="poster-frame poster-frame--featured" data-fallback-title="الحلقة الجديدة">
               <img
                 id="featured-cover"
-                src="assets/ep3_cover.jpg"
-                alt="غلاف الحلقة الثالثة: أسطورة الأهلي.. بس؟! | أرقام الخطيب الحقيقية مع المنتخب"
+                src="assets/ep7_cover.jpg"
+                alt="غلاف الحلقة السابعة: رود خوليت عن حسام غالي"
                 loading="eager"
+                decoding="async"
+                fetchpriority="high"
               />
             </div>
           </div>
@@ -404,7 +405,7 @@
       <div class="comic-card modal-panel">
         <div class="modal-header">
           <div class="watch-modal-head">
-            <img id="watch-modal-thumb" class="watch-modal-thumb" src="" alt="" />
+            <img id="watch-modal-thumb" class="watch-modal-thumb" alt="" />
             <div class="modal-title-group">
               <span class="comic-stamp comic-stamp--gold">اختر المنصة</span>
               <h3 id="watch-modal-title" class="modal-title"></h3>
@@ -553,7 +554,7 @@
 
     <!-- Floating Theme Song Player -->
     <aside id="theme-player" class="theme-player" aria-label="مشغل تتر كورة في الأوت">
-      <audio id="theme-audio" src="assets/theme.mp3" preload="metadata"></audio>
+      <audio id="theme-audio" src="assets/theme.mp3" preload="none"></audio>
 
       <button
         id="theme-toggle-btn"
