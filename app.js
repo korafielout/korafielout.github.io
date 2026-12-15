@@ -310,6 +310,11 @@
       title.className = 'episode-card-title';
       title.textContent = ep.title;
 
+      const viewsPill = document.createElement('span');
+      viewsPill.className = 'views-counter-pill views-counter-pill--compact';
+      viewsPill.setAttribute('data-episode-views', ep.id);
+      viewsPill.hidden = true;
+
       const actions = document.createElement('div');
       actions.className = 'episode-card-actions';
 
@@ -335,6 +340,7 @@
       actions.appendChild(sourcesBtn);
 
       body.appendChild(title);
+      body.appendChild(viewsPill);
       body.appendChild(actions);
 
       card.appendChild(posterBtn);
@@ -1607,6 +1613,198 @@
     setIcon(document.getElementById('suggest-copy-icon'), 'copy');
   }
 
+  /* ==========================================================================
+     Cross-Platform Episode View Counter (/api/views + static fallback)
+     ========================================================================== */
+
+  const VIEW_PLATFORM_LABELS = [
+    ['youtube', 'يوتيوب'],
+    ['tiktok', 'تيك توك'],
+    ['instagram', 'إنستجرام'],
+    ['facebook', 'فيسبوك'],
+    ['x', 'X']
+  ];
+
+  function extractYouTubeId(url) {
+    if (!url || typeof url !== 'string') return '';
+    const match =
+      url.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{6,20})/) ||
+      url.match(/youtu\.be\/([A-Za-z0-9_-]{6,20})/) ||
+      url.match(/[?&]v=([A-Za-z0-9_-]{6,20})/);
+    return match ? match[1] : '';
+  }
+
+  function normalizeViewsEntry(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const entry = {
+      youtube: Math.max(0, Math.floor(Number(raw.youtube) || 0)),
+      tiktok: Math.max(0, Math.floor(Number(raw.tiktok) || 0)),
+      instagram: Math.max(0, Math.floor(Number(raw.instagram) || 0)),
+      facebook: Math.max(0, Math.floor(Number(raw.facebook) || 0)),
+      x: Math.max(0, Math.floor(Number(raw.x) || 0))
+    };
+    const sum = entry.youtube + entry.tiktok + entry.instagram + entry.facebook + entry.x;
+    const explicitTotal = Math.max(0, Math.floor(Number(raw.total) || 0));
+    entry.total = Math.max(sum, explicitTotal);
+    return entry.total > 0 ? entry : null;
+  }
+
+  function buildViewsBreakdown(entry) {
+    const parts = [];
+    VIEW_PLATFORM_LABELS.forEach(function (pair) {
+      const val = entry[pair[0]];
+      if (val > 0) {
+        parts.push(pair[1] + ': ' + val.toLocaleString('en-US'));
+      }
+    });
+    return parts.length ? 'تفاصيل المشاهدات — ' + parts.join(' | ') : '';
+  }
+
+  function animateCounterValue(numEl, targetValue) {
+    const prevValue = Number(numEl.dataset.currentCount || 0);
+    numEl.dataset.currentCount = String(targetValue);
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || prevValue === targetValue) {
+      numEl.textContent = targetValue.toLocaleString('en-US');
+      return;
+    }
+
+    const startTime = performance.now();
+    const duration = 650;
+
+    function tick(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(prevValue + (targetValue - prevValue) * eased);
+      numEl.textContent = current.toLocaleString('en-US');
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function updateViewsPillElement(pillEl, entry) {
+    if (!pillEl || !entry || entry.total <= 0) return;
+
+    let numEl = pillEl.querySelector('.views-counter-num');
+    if (!numEl) {
+      pillEl.innerHTML =
+        '<span class="views-live-dot" aria-hidden="true"></span>' +
+        '<span class="views-counter-num">0</span>' +
+        '<span class="views-counter-label">مشاهدة</span>';
+      numEl = pillEl.querySelector('.views-counter-num');
+    }
+
+    const breakdown = buildViewsBreakdown(entry);
+    if (breakdown) {
+      pillEl.title = breakdown;
+      pillEl.setAttribute('aria-label', 'إجمالي المشاهدات ' + entry.total.toLocaleString('en-US') + '. ' + breakdown);
+    }
+
+    pillEl.hidden = false;
+    animateCounterValue(numEl, entry.total);
+  }
+
+  function applyEpisodeViewsMap(viewsMap, featuredEpisode) {
+    if (!viewsMap || typeof viewsMap !== 'object') return;
+
+    if (featuredEpisode && featuredEpisode.id && viewsMap[featuredEpisode.id]) {
+      const featuredMeta = document.querySelector('.featured-meta-row');
+      if (featuredMeta) {
+        let featuredPill = document.getElementById('featured-views-pill');
+        if (!featuredPill) {
+          featuredPill = document.createElement('span');
+          featuredPill.id = 'featured-views-pill';
+          featuredPill.className = 'views-counter-pill';
+          featuredPill.hidden = true;
+          featuredMeta.appendChild(featuredPill);
+        }
+        updateViewsPillElement(featuredPill, viewsMap[featuredEpisode.id]);
+      }
+    }
+
+    Object.keys(viewsMap).forEach(function (epId) {
+      const archivePill = document.querySelector('[data-episode-views="' + epId + '"]');
+      if (archivePill) {
+        updateViewsPillElement(archivePill, viewsMap[epId]);
+      }
+    });
+  }
+
+  function setupLiveViewsCounter(data) {
+    const localViews = {};
+    const ytPairs = [];
+    const seenIds = {};
+
+    function collectEpisode(ep) {
+      if (!ep || !ep.id || seenIds[ep.id]) return;
+      seenIds[ep.id] = true;
+
+      const normalized = normalizeViewsEntry(ep.views);
+      if (normalized) {
+        localViews[ep.id] = normalized;
+      }
+
+      const ytId = ep.links ? extractYouTubeId(ep.links.youtube) : '';
+      if (ytId) {
+        ytPairs.push(ep.id + ':' + ytId);
+      }
+    }
+
+    collectEpisode(data.featuredEpisode);
+    if (Array.isArray(data.episodes)) {
+      data.episodes.forEach(collectEpisode);
+    }
+
+    if (Object.keys(localViews).length > 0) {
+      applyEpisodeViewsMap(localViews, data.featuredEpisode);
+    }
+
+    if (!window.fetch) return;
+
+    const query = ytPairs.length ? '?yt=' + encodeURIComponent(ytPairs.join(',')) : '';
+    fetch('/api/views' + query, { headers: { Accept: 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) return null;
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.indexOf('application/json') === -1) return null;
+        return res.json();
+      })
+      .then(function (payload) {
+        if (!payload || !payload.episodes || typeof payload.episodes !== 'object') return;
+        const merged = {};
+        Object.keys(payload.episodes).forEach(function (epId) {
+          const remoteEntry = normalizeViewsEntry(payload.episodes[epId]);
+          const localEntry = localViews[epId];
+          if (remoteEntry && localEntry) {
+            const combined = {
+              youtube: Math.max(remoteEntry.youtube, localEntry.youtube),
+              tiktok: Math.max(remoteEntry.tiktok, localEntry.tiktok),
+              instagram: Math.max(remoteEntry.instagram, localEntry.instagram),
+              facebook: Math.max(remoteEntry.facebook, localEntry.facebook),
+              x: Math.max(remoteEntry.x, localEntry.x)
+            };
+            combined.total =
+              combined.youtube + combined.tiktok + combined.instagram + combined.facebook + combined.x;
+            if (combined.total > 0) merged[epId] = combined;
+          } else if (remoteEntry) {
+            merged[epId] = remoteEntry;
+          }
+        });
+
+        if (Object.keys(merged).length > 0) {
+          applyEpisodeViewsMap(merged, data.featuredEpisode);
+        }
+      })
+      .catch(function () {
+        // Silent fallback on static hosts without /api/views
+      });
+  }
+
   function init() {
     const data = window.SHOW_DATA;
     if (!data) return;
@@ -1622,6 +1820,7 @@
     setupModals(data.brand);
     setupCopyEmail(data.brand);
     setupThemePlayer(data.themeAudio);
+    setupLiveViewsCounter(data);
   }
 
   if (document.readyState === 'loading') {

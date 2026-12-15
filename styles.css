@@ -1873,4 +1873,62 @@ textarea {
     animation: none;
     height: 9px;
   }
+
+  .views-live-dot {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Cross-Platform Live Views Counter Pill
+   ========================================================================== */
+
+.views-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background-color: var(--bg-deep);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1.25;
+  box-shadow: 2px 2px 0 var(--ink);
+  white-space: nowrap;
+}
+
+.views-counter-pill--compact {
+  align-self: flex-start;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  background-color: rgba(11, 9, 20, 0.92);
+}
+
+.views-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+  flex-shrink: 0;
+  animation: viewsPulse 2s ease-in-out infinite;
+}
+
+@keyframes viewsPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+}
+
+.views-counter-num {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
