@@ -806,6 +806,7 @@
         btn.setAttribute('role', 'radio');
         btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
         btn.setAttribute('data-accent', choice.accent || 'gold');
+        btn.setAttribute('data-choice-id', choice.id);
         btn.innerHTML = '<span class="opinion-choice-dot" aria-hidden="true"></span>';
 
         const text = document.createElement('span');
@@ -1151,7 +1152,7 @@
           }
         }
 
-        const siteUrl = 'https://' + (debate.siteUrl || 'korafielout.github.io');
+        const siteUrl = 'https://' + (debate.siteUrl || 'korafielout.pages.dev');
         copyText(siteUrl)
           .then(function () {
             if (shareLabel) shareLabel.textContent = 'تم نسخ الرابط';
@@ -1289,7 +1290,8 @@
     }
 
     if (suggestForm) {
-      suggestForm.addEventListener('submit', function (event) {
+      const submitBtn = document.getElementById('suggest-submit-btn');
+      suggestForm.addEventListener('submit', async function (event) {
         event.preventDefault();
         const vals = getFormValues();
         if (!vals.topic || !vals.angle) {
@@ -1297,6 +1299,31 @@
           return;
         }
 
+        if (submitBtn) submitBtn.disabled = true;
+        showFeedback('جاري إرسال اقتراحك لفريق الإعداد...', false);
+
+        try {
+          const res = await fetch('/api/suggest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(vals)
+          });
+          if (res.ok) {
+            const payload = await res.json().catch(function () {
+              return {};
+            });
+            if (payload && payload.ok) {
+              suggestForm.reset();
+              showFeedback('تم استلام اقتراحك وحفظه لفريق الإعداد بنجاح! شكراً يا كشّاف.', false);
+              if (submitBtn) submitBtn.disabled = false;
+              return;
+            }
+          }
+        } catch (_) {
+          // Fallback to Gmail compose on static hosts
+        }
+
+        if (submitBtn) submitBtn.disabled = false;
         const email = (brand && brand.email) || 'korafielout@gmail.com';
         const subject = 'اقتراح حلقة جديدة: ' + vals.topic;
         const bodyText = buildFormattedSuggestion(vals);
@@ -1763,6 +1790,7 @@
     if (Object.keys(localViews).length > 0) {
       applyEpisodeViewsMap(localViews, data.featuredEpisode);
     }
+    renderProgramStats(data, localViews);
 
     if (!window.fetch) return;
 
@@ -1776,7 +1804,7 @@
       })
       .then(function (payload) {
         if (!payload || !payload.episodes || typeof payload.episodes !== 'object') return;
-        const merged = {};
+        const merged = Object.assign({}, localViews);
         Object.keys(payload.episodes).forEach(function (epId) {
           const remoteEntry = normalizeViewsEntry(payload.episodes[epId]);
           const localEntry = localViews[epId];
@@ -1798,11 +1826,285 @@
 
         if (Object.keys(merged).length > 0) {
           applyEpisodeViewsMap(merged, data.featuredEpisode);
+          renderProgramStats(data, merged);
         }
       })
       .catch(function () {
         // Silent fallback on static hosts without /api/views
       });
+  }
+
+  /* ==========================================================================
+     Program Stats Bar & Live Audience Polls (Debate + Next Episode)
+     ========================================================================== */
+
+  function renderProgramStats(data, viewsMap) {
+    const totalViewsEl = document.getElementById('stat-total-views');
+    const totalEpisodesEl = document.getElementById('stat-total-episodes');
+    const totalScoutsEl = document.getElementById('stat-total-scouts');
+
+    if (totalEpisodesEl && Array.isArray(data.episodes)) {
+      totalEpisodesEl.textContent = String(data.episodes.length);
+    }
+    if (totalScoutsEl && Array.isArray(data.hallOfFame)) {
+      totalScoutsEl.textContent = String(data.hallOfFame.length);
+    }
+    if (totalViewsEl && viewsMap && typeof viewsMap === 'object') {
+      let sum = 0;
+      Object.keys(viewsMap).forEach(function (epId) {
+        if (viewsMap[epId] && viewsMap[epId].total > 0) {
+          sum += viewsMap[epId].total;
+        }
+      });
+      if (sum > 0) {
+        totalViewsEl.textContent = sum.toLocaleString('en-US') + '+';
+      }
+    }
+  }
+
+  function getSavedVote(pollId) {
+    try {
+      return localStorage.getItem('korafielout_vote_' + pollId) || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function setSavedVote(pollId, optionId) {
+    try {
+      localStorage.setItem('korafielout_vote_' + pollId, optionId);
+    } catch (_) {}
+  }
+
+  function setupLivePolls(data) {
+    const featured = data.featuredEpisode;
+    const debate = featured && featured.debate;
+    const debatePollId = featured && debate ? 'debate-' + featured.id : '';
+    const nextVote = data.nextEpisodeVote;
+    const nextPollId = nextVote && nextVote.enabled && nextVote.pollId ? nextVote.pollId : '';
+
+    const pollIds = [];
+    if (debatePollId) pollIds.push(debatePollId);
+    if (nextPollId) pollIds.push(nextPollId);
+    if (pollIds.length === 0) return;
+
+    const debateBox = document.getElementById('debate-live-poll');
+    const debateVoteBtn = document.getElementById('debate-vote-btn');
+    const debateTotalEl = document.getElementById('debate-total-votes');
+    const debateBarsEl = document.getElementById('debate-poll-bars');
+    const debateFeedbackEl = document.getElementById('debate-vote-feedback');
+
+    const nextSection = document.getElementById('next-episode-vote-section');
+    const nextKickerEl = document.getElementById('next-vote-kicker');
+    const nextTitleEl = document.getElementById('next-vote-title');
+    const nextSubtitleEl = document.getElementById('next-vote-subtitle');
+    const nextBadgeEl = document.getElementById('next-vote-schedule-badge');
+    const nextTotalEl = document.getElementById('next-vote-total');
+    const nextOptionsEl = document.getElementById('next-vote-options');
+    const nextFeedbackEl = document.getElementById('next-vote-feedback');
+
+    const pollState = {};
+
+    function renderDebatePoll() {
+      if (!debateBox || !debate || !Array.isArray(debate.choices)) return;
+      const state = pollState[debatePollId] || { counts: {}, total: 0 };
+      const total = state.total || 0;
+      const votedOption = getSavedVote(debatePollId);
+
+      if (debateTotalEl) {
+        debateTotalEl.textContent =
+          total > 0 ? total.toLocaleString('en-US') + ' صوت حتى الآن' : 'كن أول من يشارك برأيه';
+      }
+
+      if (debateVoteBtn) {
+        if (votedOption) {
+          debateVoteBtn.textContent = 'تم تسجيل صوتك ✓';
+          debateVoteBtn.disabled = true;
+        } else {
+          debateVoteBtn.textContent = 'سجّل صوتك في محكمة الأوت';
+          debateVoteBtn.disabled = false;
+        }
+      }
+
+      if (debateBarsEl) {
+        debateBarsEl.innerHTML = '';
+        debate.choices.forEach(function (choice) {
+          const count = (state.counts && state.counts[choice.id]) || 0;
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+          const row = document.createElement('div');
+          row.className = 'poll-bar-row';
+
+          const meta = document.createElement('div');
+          meta.className = 'poll-bar-meta';
+
+          const lbl = document.createElement('span');
+          lbl.textContent = choice.label;
+
+          const pctEl = document.createElement('span');
+          pctEl.dir = 'ltr';
+          pctEl.textContent = pct + '% (' + count.toLocaleString('en-US') + ')';
+
+          meta.appendChild(lbl);
+          meta.appendChild(pctEl);
+
+          const track = document.createElement('div');
+          track.className = 'poll-bar-track';
+
+          const fill = document.createElement('div');
+          fill.className =
+            'poll-bar-fill' + (choice.accent === 'crimson' ? ' poll-bar-fill--crimson' : '');
+          fill.style.width = pct + '%';
+
+          track.appendChild(fill);
+          row.appendChild(meta);
+          row.appendChild(track);
+          debateBarsEl.appendChild(row);
+        });
+      }
+
+      debateBox.hidden = false;
+    }
+
+    function renderNextEpisodeVote() {
+      if (!nextSection || !nextVote || !nextVote.enabled || !Array.isArray(nextVote.options)) return;
+
+      if (nextKickerEl && nextVote.sectionKicker) nextKickerEl.textContent = nextVote.sectionKicker;
+      if (nextTitleEl && nextVote.sectionTitle) nextTitleEl.textContent = nextVote.sectionTitle;
+      if (nextSubtitleEl && nextVote.subtitle) nextSubtitleEl.textContent = nextVote.subtitle;
+      if (nextBadgeEl && nextVote.scheduleBadge) nextBadgeEl.textContent = nextVote.scheduleBadge;
+
+      const state = pollState[nextPollId] || { counts: {}, total: 0 };
+      const total = state.total || 0;
+      const votedOption = getSavedVote(nextPollId);
+
+      if (nextTotalEl) {
+        nextTotalEl.textContent =
+          total > 0 ? total.toLocaleString('en-US') + ' صوت مسجّل' : 'اختر موضوعك المفضل';
+      }
+
+      if (nextOptionsEl) {
+        nextOptionsEl.innerHTML = '';
+        nextVote.options.forEach(function (opt) {
+          const count = (state.counts && state.counts[opt.id]) || 0;
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'next-vote-option' + (votedOption === opt.id ? ' is-voted' : '');
+          btn.disabled = Boolean(votedOption);
+
+          const top = document.createElement('div');
+          top.className = 'next-vote-option-top';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = opt.label + (votedOption === opt.id ? ' ✓' : '');
+
+          const pctSpan = document.createElement('span');
+          pctSpan.className = 'next-vote-pct';
+          pctSpan.dir = 'ltr';
+          pctSpan.textContent = pct + '% (' + count.toLocaleString('en-US') + ')';
+
+          top.appendChild(labelSpan);
+          top.appendChild(pctSpan);
+
+          const track = document.createElement('div');
+          track.className = 'poll-bar-track';
+
+          const fill = document.createElement('div');
+          fill.className = 'poll-bar-fill';
+          fill.style.width = pct + '%';
+
+          track.appendChild(fill);
+          btn.appendChild(top);
+          btn.appendChild(track);
+
+          btn.addEventListener('click', function () {
+            submitVote(nextPollId, opt.id, nextFeedbackEl, renderNextEpisodeVote);
+          });
+
+          nextOptionsEl.appendChild(btn);
+        });
+      }
+
+      nextSection.hidden = false;
+    }
+
+    async function submitVote(pollId, optionId, feedbackEl, onSuccessRender) {
+      if (getSavedVote(pollId)) return;
+      if (feedbackEl) {
+        feedbackEl.textContent = 'جاري تسجيل صوتك...';
+        feedbackEl.classList.remove('is-error');
+        feedbackEl.hidden = false;
+      }
+
+      try {
+        const res = await fetch('/api/polls', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pollId: pollId, optionId: optionId })
+        });
+        const payload = await res.json().catch(function () {
+          return {};
+        });
+        if (!res.ok || !payload.ok) {
+          if (feedbackEl) {
+            feedbackEl.textContent =
+              payload.error || 'التصويت المباشر متاح على رابط Cloudflare الرسمي للموقع.';
+            feedbackEl.classList.add('is-error');
+            feedbackEl.hidden = false;
+          }
+          return;
+        }
+        pollState[pollId] = { counts: payload.counts || {}, total: payload.total || 0 };
+        setSavedVote(pollId, optionId);
+        if (feedbackEl) {
+          feedbackEl.textContent = 'تم تسجيل صوتك بنجاح!';
+          feedbackEl.classList.remove('is-error');
+          feedbackEl.hidden = false;
+        }
+        onSuccessRender();
+      } catch (_) {
+        if (feedbackEl) {
+          feedbackEl.textContent = 'تعذر تسجيل الصوت حالياً. جرّب فتح الموقع عبر korafielout.pages.dev.';
+          feedbackEl.classList.add('is-error');
+          feedbackEl.hidden = false;
+        }
+      }
+    }
+
+    if (debateVoteBtn && debatePollId) {
+      debateVoteBtn.addEventListener('click', function () {
+        const activeBtn = document.querySelector('#opinion-choices .opinion-choice-btn[aria-checked="true"]');
+        const optionId =
+          (activeBtn && activeBtn.getAttribute('data-choice-id')) ||
+          (debate.choices && debate.choices[0] && debate.choices[0].id) ||
+          '1';
+        submitVote(debatePollId, optionId, debateFeedbackEl, renderDebatePoll);
+      });
+    }
+
+    renderDebatePoll();
+    renderNextEpisodeVote();
+
+    if (!window.fetch) return;
+    fetch('/api/polls?ids=' + encodeURIComponent(pollIds.join(',')), {
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (res) {
+        if (!res.ok) return null;
+        const ct = res.headers.get('content-type') || '';
+        return ct.indexOf('application/json') !== -1 ? res.json() : null;
+      })
+      .then(function (payload) {
+        if (!payload || !payload.polls) return;
+        Object.keys(payload.polls).forEach(function (id) {
+          pollState[id] = payload.polls[id];
+        });
+        renderDebatePoll();
+        renderNextEpisodeVote();
+      })
+      .catch(function () {});
   }
 
   function init() {
@@ -1821,6 +2123,7 @@
     setupCopyEmail(data.brand);
     setupThemePlayer(data.themeAudio);
     setupLiveViewsCounter(data);
+    setupLivePolls(data);
   }
 
   if (document.readyState === 'loading') {

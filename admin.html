@@ -12,8 +12,8 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=9" />
-    <script src="data.js?v=10" defer></script>
+    <link rel="stylesheet" href="styles.css?v=11" />
+    <script src="data.js?v=11" defer></script>
     <style>
       .admin-shell {
         max-width: 960px;
@@ -199,6 +199,20 @@
           حفظ كل الأرقام
         </button>
       </div>
+
+      <section class="comic-card admin-auth-card" style="margin-top: 28px;" aria-label="اقتراحات الجمهور">
+        <div class="admin-ep-head" style="margin-bottom: 10px;">
+          <div>
+            <span class="comic-stamp comic-stamp--crimson">صندوق الكشّافين</span>
+            <h2 style="margin: 8px 0 0; font-size: 1.15rem;">اقتراحات الحلقات الواردة من الموقع</h2>
+          </div>
+          <button id="admin-load-suggestions" type="button" class="comic-btn comic-btn--gold">
+            عرض الاقتراحات
+          </button>
+        </div>
+        <p id="admin-suggestions-status" class="admin-status" hidden></p>
+        <div id="admin-suggestions-list" class="admin-episodes-list" style="margin-top: 12px;"></div>
+      </section>
     </main>
 
     <script>
@@ -414,6 +428,85 @@
           saveButtons.forEach(function (btn) {
             btn.addEventListener('click', saveAll);
           });
+
+          const loadSuggestionsBtn = document.getElementById('admin-load-suggestions');
+          const suggestionsListEl = document.getElementById('admin-suggestions-list');
+          const suggestionsStatusEl = document.getElementById('admin-suggestions-status');
+
+          if (loadSuggestionsBtn && suggestionsListEl && suggestionsStatusEl) {
+            loadSuggestionsBtn.addEventListener('click', async function () {
+              const password = (passInput.value || '').trim();
+              if (!password) {
+                suggestionsStatusEl.textContent = 'اكتب كلمة المرور فوق أولاً لعرض الاقتراحات.';
+                suggestionsStatusEl.className = 'admin-status is-error';
+                suggestionsStatusEl.hidden = false;
+                passInput.focus();
+                return;
+              }
+              try {
+                sessionStorage.setItem(STORAGE_KEY, password);
+              } catch (_) {}
+
+              loadSuggestionsBtn.disabled = true;
+              suggestionsStatusEl.textContent = 'جاري تحميل اقتراحات الجمهور...';
+              suggestionsStatusEl.className = 'admin-status';
+              suggestionsStatusEl.hidden = false;
+
+              try {
+                const res = await fetch('/api/suggest', {
+                  headers: { Authorization: 'Bearer ' + password }
+                });
+                const payload = await res.json().catch(function () {
+                  return {};
+                });
+                if (!res.ok || !payload.ok) {
+                  suggestionsStatusEl.textContent = payload.error || 'تعذر تحميل الاقتراحات.';
+                  suggestionsStatusEl.className = 'admin-status is-error';
+                  return;
+                }
+                const items = Array.isArray(payload.suggestions) ? payload.suggestions : [];
+                suggestionsListEl.innerHTML = '';
+                if (items.length === 0) {
+                  suggestionsStatusEl.textContent = 'لا توجد اقتراحات جديدة حتى الآن.';
+                  suggestionsStatusEl.className = 'admin-status is-ok';
+                  return;
+                }
+                suggestionsStatusEl.textContent = 'تم تحميل ' + items.length + ' اقتراح بنجاح.';
+                suggestionsStatusEl.className = 'admin-status is-ok';
+
+                items.forEach(function (item) {
+                  const box = document.createElement('article');
+                  box.className = 'comic-card admin-ep-card';
+
+                  const h = document.createElement('h3');
+                  h.className = 'admin-ep-title';
+                  h.textContent = item.topic || 'موضوع مقترح';
+
+                  const p = document.createElement('p');
+                  p.style.margin = '6px 0';
+                  p.style.color = 'var(--text-muted)';
+                  p.textContent = item.angle || '';
+
+                  const meta = document.createElement('span');
+                  meta.className = 'admin-ep-id';
+                  meta.textContent =
+                    (item.sender || 'متابع') +
+                    ' • ' +
+                    (item.createdAt ? new Date(item.createdAt).toLocaleString('ar-EG') : '');
+
+                  box.appendChild(h);
+                  box.appendChild(p);
+                  box.appendChild(meta);
+                  suggestionsListEl.appendChild(box);
+                });
+              } catch (_) {
+                suggestionsStatusEl.textContent = 'تعذر الاتصال بالخادم.';
+                suggestionsStatusEl.className = 'admin-status is-error';
+              } finally {
+                loadSuggestionsBtn.disabled = false;
+              }
+            });
+          }
         }
 
         if (document.readyState === 'loading') {

@@ -9,33 +9,33 @@
       content="برنامج كورة في الأوت: تحليل كورة ساخر بالأرقام والكوميكس، صفقات، كواليس، وحقائق خارج الخطوط. شاهد أحدث الحلقات واطّلع على مصادر الأرقام."
     />
     <meta name="theme-color" content="#0b0914" />
-    <link rel="canonical" href="https://korafielout.github.io/" />
+    <link rel="canonical" href="https://korafielout.pages.dev/" />
     <link rel="icon" type="image/png" href="assets/logo.png" />
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_EG" />
     <meta property="og:site_name" content="كورة في الأوت" />
-    <meta property="og:url" content="https://korafielout.github.io/" />
+    <meta property="og:url" content="https://korafielout.pages.dev/" />
     <meta property="og:title" content="كورة في الأوت | برنامج تحليل كورة ساخر بالأرقام والكوميكس" />
     <meta
       property="og:description"
       content="صفقات، كواليس، وحقائق خارج الخطوط: شاهد أحدث حلقات كورة في الأوت وتابع مصادر الأرقام الموثقة."
     />
-    <meta property="og:image" content="https://korafielout.github.io/assets/banner.jpg" />
+    <meta property="og:image" content="https://korafielout.pages.dev/assets/banner.jpg" />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="678" />
     <meta property="og:image:alt" content="كورة في الأوت | برنامج تحليل كورة ساخر بالأرقام والكوميكس" />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://korafielout.github.io/" />
+    <meta name="twitter:url" content="https://korafielout.pages.dev/" />
     <meta name="twitter:title" content="كورة في الأوت | برنامج تحليل كورة ساخر بالأرقام والكوميكس" />
     <meta
       name="twitter:description"
       content="صفقات، كواليس، وحقائق خارج الخطوط: شاهد أحدث حلقات كورة في الأوت وتابع مصادر الأرقام الموثقة."
     />
-    <meta name="twitter:image" content="https://korafielout.github.io/assets/banner.jpg" />
+    <meta name="twitter:image" content="https://korafielout.pages.dev/assets/banner.jpg" />
 
     <!-- Google Fonts: Cairo (700, 800, 900) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,9 +45,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=9" />
-    <script src="data.js?v=10" defer></script>
-    <script src="app.js?v=9" defer></script>
+    <link rel="stylesheet" href="styles.css?v=11" />
+    <script src="data.js?v=11" defer></script>
+    <script src="app.js?v=11" defer></script>
   </head>
   <body>
     <div class="stadium-bg" aria-hidden="true">
@@ -93,6 +93,26 @@
     </header>
 
     <main class="container main-flow">
+      <!-- 1.2 Program Total Stats Strip -->
+      <section id="program-stats-bar" class="program-stats-bar" aria-label="أرقام البرنامج الإجمالية">
+        <div class="stat-tile">
+          <span class="stat-label">إجمالي المشاهدات</span>
+          <strong id="stat-total-views" class="stat-value" dir="ltr">—</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">عدد الحلقات</span>
+          <strong id="stat-total-episodes" class="stat-value" dir="ltr">—</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">كشّافو البرنامج</span>
+          <strong id="stat-total-scouts" class="stat-value" dir="ltr">—</strong>
+        </div>
+        <div class="stat-tile stat-tile--schedule">
+          <span class="stat-label">مواعيد الحلقات</span>
+          <strong id="stat-schedule" class="stat-value stat-value--text">السبت والثلاثاء 6م</strong>
+        </div>
+      </section>
+
       <!-- 1.5 Upcoming Episode Trailer & Reminders -->
       <section id="upcoming-trailer-section" class="section" aria-labelledby="trailer-section-title" hidden>
         <div class="section-header">
@@ -284,6 +304,17 @@
               aria-labelledby="opinion-question"
             ></div>
 
+            <div id="debate-live-poll" class="live-poll-box" hidden>
+              <div class="live-poll-head">
+                <button id="debate-vote-btn" type="button" class="comic-btn comic-btn--gold live-vote-btn">
+                  سجّل صوتك في محكمة الأوت
+                </button>
+                <span id="debate-total-votes" class="live-poll-total"></span>
+              </div>
+              <div id="debate-poll-bars" class="live-poll-bars"></div>
+              <p id="debate-vote-feedback" class="opinion-feedback" role="status" aria-live="polite" hidden></p>
+            </div>
+
             <div class="form-field opinion-name-field">
               <label for="opinion-name-input" class="opinion-label">اسمك أو لقبك على الكارت (اختياري)</label>
               <input
@@ -321,6 +352,24 @@
             </div>
             <span class="opinion-preview-caption">معاينة حية بمقاس الستوري 1080x1920</span>
           </div>
+        </div>
+      </section>
+
+      <!-- 2.7 Next Episode Audience Vote -->
+      <section id="next-episode-vote-section" class="section" aria-labelledby="next-vote-title" hidden>
+        <div class="section-header">
+          <span id="next-vote-kicker" class="section-kicker">اختيار الجمهور</span>
+          <h2 id="next-vote-title" class="section-title">صوّت للحلقة الجاية</h2>
+          <p id="next-vote-subtitle" class="section-subtitle"></p>
+        </div>
+
+        <div class="comic-card next-vote-card">
+          <div class="next-vote-head">
+            <span id="next-vote-schedule-badge" class="comic-stamp comic-stamp--crimson"></span>
+            <span id="next-vote-total" class="live-poll-total"></span>
+          </div>
+          <div id="next-vote-options" class="next-vote-options"></div>
+          <p id="next-vote-feedback" class="opinion-feedback" role="status" aria-live="polite" hidden></p>
         </div>
       </section>
 
@@ -540,7 +589,7 @@
           <div class="suggest-modal-actions">
             <button id="suggest-submit-btn" type="submit" class="comic-btn comic-btn--primary">
               <span class="btn-icon" id="suggest-mail-icon" aria-hidden="true"></span>
-              <span id="suggest-submit-label">إرسال عبر Gmail</span>
+              <span id="suggest-submit-label">إرسال الاقتراح مباشرة</span>
             </button>
 
             <button id="copy-suggestion-btn" type="button" class="comic-btn comic-btn--cream">

@@ -20,6 +20,7 @@ window.SHOW_DATA = {
     banner: 'assets/banner.jpg',
     // اتركه فارغاً لاستخدام نافذة الاقتراح المدمجة في الموقع، أو ضع رابط Google Form / Tally خارجي
     suggestFormUrl: '',
+    scheduleLabel: 'السبت والثلاثاء | 6:00 مساءً بتوقيت القاهرة',
     copyrightYear: '2026'
   },
 
@@ -110,7 +111,7 @@ window.SHOW_DATA = {
       question: 'شخصية حسام غالي هي اللي صنعت أسطورته بـ 14 بطولة وتيفو بعد 21 سنة.. ولا هي اللي ضيّعت عليه العالمية وكأس العالم؟',
       defaultName: 'مشاهد من كورة في الأوت',
       handleWatermark: '@korafielout',
-      siteUrl: 'korafielout.github.io',
+      siteUrl: 'korafielout.pages.dev',
       downloadFilename: 'korafielout-opinion.png',
       choices: [
         {
@@ -125,6 +126,19 @@ window.SHOW_DATA = {
         }
       ]
     }
+  },
+  nextEpisodeVote: {
+    enabled: true,
+    pollId: 'next-ep-sat-2026-12-19',
+    sectionKicker: 'اختيار الجمهور',
+    sectionTitle: 'صوّت للحلقة الجاية',
+    scheduleBadge: 'مواعيد الحلقات: السبت والثلاثاء 6:00 مساءً',
+    subtitle: 'اختار الموضوع اللي عايزنا نفككه بالأرقام في الحلقة الجاية:',
+    options: [
+      { id: 'salah-trabzon', label: 'تأثير محمد صلاح مع طرابزون' },
+      { id: 'sami-qomsan-ahly', label: 'سامي قمصان وتدريب النادي الأهلي' },
+      { id: 'pyramids-historic', label: 'بيراميدز والموسم التاريخي' }
+    ]
   },
   episodes: [
     {
