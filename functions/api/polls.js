@@ -4,7 +4,7 @@
  * POST /api/polls { pollId, optionId } -> increments vote count in env.VIEWS_KV
  */
 
-const SAFE_ID_RE = /^[A-Za-z0-9_-]{2,80}$/;
+const SAFE_ID_RE = /^[A-Za-z0-9_-]{1,80}$/;
 
 function jsonResponse(payload, status, cacheControl) {
   return new Response(JSON.stringify(payload), {
