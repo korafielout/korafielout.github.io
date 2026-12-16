@@ -12,8 +12,8 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=11" />
-    <script src="data.js?v=11" defer></script>
+    <link rel="stylesheet" href="styles.css?v=12" />
+    <script src="data.js?v=12" defer></script>
     <style>
       .admin-shell {
         max-width: 960px;
@@ -187,6 +187,62 @@
         </div>
 
         <p id="admin-status" class="admin-status" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="comic-card admin-auth-card" aria-label="تعديل سؤال محكمة الأوت ومواضيع الحلقة الجاية">
+        <div class="admin-ep-head">
+          <div>
+            <span class="comic-stamp comic-stamp--gold">تحديث بدون كود</span>
+            <h2 style="margin: 8px 0 0; font-size: 1.15rem;">سؤال محكمة الأوت وتصويت الحلقة الجاية</h2>
+          </div>
+          <button id="admin-save-config" type="button" class="comic-btn comic-btn--gold">
+            حفظ السؤال والمواضيع
+          </button>
+        </div>
+
+        <div class="admin-inputs-grid" style="grid-template-columns: 1fr; gap: 12px;">
+          <div class="admin-platform-field">
+            <label for="cfg-debate-question">سؤال محكمة الأوت للحلقة الحالية</label>
+            <input id="cfg-debate-question" type="text" class="form-input" style="direction: rtl; text-align: right;" />
+          </div>
+          <div class="admin-inputs-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+            <div class="admin-platform-field">
+              <label for="cfg-debate-c1">الخيار الأول (الذهبي)</label>
+              <input id="cfg-debate-c1" type="text" class="form-input" style="direction: rtl; text-align: right;" />
+            </div>
+            <div class="admin-platform-field">
+              <label for="cfg-debate-c2">الخيار الثاني (الأحمر)</label>
+              <input id="cfg-debate-c2" type="text" class="form-input" style="direction: rtl; text-align: right;" />
+            </div>
+          </div>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); cursor: pointer;">
+            <input id="cfg-debate-reset" type="checkbox" />
+            <span>بدء تصويت جديد لمحكمة الأوت (تصفير أصوات السؤال القديم)</span>
+          </label>
+
+          <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.12); width: 100%; margin: 4px 0;" />
+
+          <div class="admin-inputs-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+            <div class="admin-platform-field">
+              <label for="cfg-next-1">موضوع الحلقة الجاية (1)</label>
+              <input id="cfg-next-1" type="text" class="form-input" style="direction: rtl; text-align: right;" />
+            </div>
+            <div class="admin-platform-field">
+              <label for="cfg-next-2">موضوع الحلقة الجاية (2)</label>
+              <input id="cfg-next-2" type="text" class="form-input" style="direction: rtl; text-align: right;" />
+            </div>
+            <div class="admin-platform-field">
+              <label for="cfg-next-3">موضوع الحلقة الجاية (3)</label>
+              <input id="cfg-next-3" type="text" class="form-input" style="direction: rtl; text-align: right;" />
+            </div>
+          </div>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); cursor: pointer;">
+            <input id="cfg-next-reset" type="checkbox" />
+            <span>بدء جولة تصويت جديدة للحلقة الجاية (تصفير أصوات الجولة السابقة)</span>
+          </label>
+        </div>
+
+        <p id="admin-config-status" class="admin-status" role="status" aria-live="polite" hidden></p>
       </section>
 
       <section id="admin-episodes-list" class="admin-episodes-list" aria-label="قائمة الحلقات"></section>
@@ -428,6 +484,145 @@
           saveButtons.forEach(function (btn) {
             btn.addEventListener('click', saveAll);
           });
+
+          const cfgQuestionEl = document.getElementById('cfg-debate-question');
+          const cfgC1El = document.getElementById('cfg-debate-c1');
+          const cfgC2El = document.getElementById('cfg-debate-c2');
+          const cfgDebateResetEl = document.getElementById('cfg-debate-reset');
+          const cfgNext1El = document.getElementById('cfg-next-1');
+          const cfgNext2El = document.getElementById('cfg-next-2');
+          const cfgNext3El = document.getElementById('cfg-next-3');
+          const cfgNextResetEl = document.getElementById('cfg-next-reset');
+          const saveConfigBtn = document.getElementById('admin-save-config');
+          const cfgStatusEl = document.getElementById('admin-config-status');
+
+          const showData = window.SHOW_DATA || {};
+          const defaultDebate = (showData.featuredEpisode && showData.featuredEpisode.debate) || {};
+          const defaultNext = showData.nextEpisodeVote || {};
+          let currentDebatePollId =
+            defaultDebate.pollId ||
+            (showData.featuredEpisode ? 'debate-' + showData.featuredEpisode.id : 'debate-live');
+          let currentNextPollId = defaultNext.pollId || 'next-ep-live';
+
+          function fillConfigInputs(cfg) {
+            const d = (cfg && cfg.debate) || {};
+            const nv = (cfg && cfg.nextEpisodeVote) || {};
+
+            if (d.pollId) currentDebatePollId = d.pollId;
+            if (nv.pollId) currentNextPollId = nv.pollId;
+
+            if (cfgQuestionEl) cfgQuestionEl.value = d.question || defaultDebate.question || '';
+            if (cfgC1El) {
+              cfgC1El.value =
+                d.choice1 ||
+                (defaultDebate.choices && defaultDebate.choices[0] && defaultDebate.choices[0].label) ||
+                '';
+            }
+            if (cfgC2El) {
+              cfgC2El.value =
+                d.choice2 ||
+                (defaultDebate.choices && defaultDebate.choices[1] && defaultDebate.choices[1].label) ||
+                '';
+            }
+
+            const opts = Array.isArray(nv.options) && nv.options.length ? nv.options : defaultNext.options || [];
+            if (cfgNext1El) cfgNext1El.value = (opts[0] && opts[0].label) || '';
+            if (cfgNext2El) cfgNext2El.value = (opts[1] && opts[1].label) || '';
+            if (cfgNext3El) cfgNext3El.value = (opts[2] && opts[2].label) || '';
+          }
+
+          let remoteConfig = null;
+          try {
+            const cfgRes = await fetch('/api/config?fresh=1', {
+              headers: { Accept: 'application/json' }
+            });
+            if (cfgRes.ok) {
+              const cfgPayload = await cfgRes.json();
+              if (cfgPayload && cfgPayload.config) {
+                remoteConfig = cfgPayload.config;
+              }
+            }
+          } catch (_) {}
+          fillConfigInputs(remoteConfig);
+
+          if (saveConfigBtn && cfgStatusEl) {
+            saveConfigBtn.addEventListener('click', async function () {
+              const password = (passInput.value || '').trim();
+              if (!password) {
+                cfgStatusEl.textContent = 'اكتب كلمة المرور فوق أولاً للحفظ.';
+                cfgStatusEl.className = 'admin-status is-error';
+                cfgStatusEl.hidden = false;
+                passInput.focus();
+                return;
+              }
+              try {
+                sessionStorage.setItem(STORAGE_KEY, password);
+              } catch (_) {}
+
+              const nextDebatePollId =
+                cfgDebateResetEl && cfgDebateResetEl.checked
+                  ? 'debate-' + Date.now().toString(36)
+                  : currentDebatePollId;
+              const nextRoundPollId =
+                cfgNextResetEl && cfgNextResetEl.checked
+                  ? 'next-ep-' + Date.now().toString(36)
+                  : currentNextPollId;
+
+              const payloadBody = {
+                debate: {
+                  pollId: nextDebatePollId,
+                  question: (cfgQuestionEl.value || '').trim(),
+                  choice1: (cfgC1El.value || '').trim(),
+                  choice2: (cfgC2El.value || '').trim()
+                },
+                nextEpisodeVote: {
+                  pollId: nextRoundPollId,
+                  options: [
+                    { id: 'opt-1', label: (cfgNext1El.value || '').trim() },
+                    { id: 'opt-2', label: (cfgNext2El.value || '').trim() },
+                    { id: 'opt-3', label: (cfgNext3El.value || '').trim() }
+                  ].filter(function (o) {
+                    return Boolean(o.label);
+                  })
+                }
+              };
+
+              saveConfigBtn.disabled = true;
+              cfgStatusEl.textContent = 'جاري حفظ السؤال ومواضيع التصويت...';
+              cfgStatusEl.className = 'admin-status';
+              cfgStatusEl.hidden = false;
+
+              try {
+                const res = await fetch('/api/config', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: 'Bearer ' + password
+                  },
+                  body: JSON.stringify(payloadBody)
+                });
+                const result = await res.json().catch(function () {
+                  return {};
+                });
+                if (!res.ok || !result.ok) {
+                  cfgStatusEl.textContent = result.error || 'تعذر الحفظ.';
+                  cfgStatusEl.className = 'admin-status is-error';
+                  return;
+                }
+                currentDebatePollId = nextDebatePollId;
+                currentNextPollId = nextRoundPollId;
+                if (cfgDebateResetEl) cfgDebateResetEl.checked = false;
+                if (cfgNextResetEl) cfgNextResetEl.checked = false;
+                cfgStatusEl.textContent = 'تم حفظ السؤال ومواضيع التصويت بنجاح وسيظهر التغيير على الموقع فوراً!';
+                cfgStatusEl.className = 'admin-status is-ok';
+              } catch (_) {
+                cfgStatusEl.textContent = 'تعذر الاتصال بالخادم.';
+                cfgStatusEl.className = 'admin-status is-error';
+              } finally {
+                saveConfigBtn.disabled = false;
+              }
+            });
+          }
 
           const loadSuggestionsBtn = document.getElementById('admin-load-suggestions');
           const suggestionsListEl = document.getElementById('admin-suggestions-list');

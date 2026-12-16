@@ -1169,6 +1169,20 @@
 
     renderChoiceButtons();
     drawOpinionCard();
+
+    return function refreshOpinionConfig() {
+      if (kickerEl && debate.sectionKicker) kickerEl.textContent = debate.sectionKicker;
+      if (titleEl && debate.sectionTitle) titleEl.textContent = debate.sectionTitle;
+      if (questionEl && debate.question) questionEl.textContent = debate.question;
+      if (Array.isArray(debate.choices) && debate.choices.length > 0) {
+        const match = debate.choices.find(function (c) {
+          return c.id === selectedChoice.id;
+        });
+        selectedChoice = match || debate.choices[0];
+      }
+      renderChoiceButtons();
+      drawOpinionCard();
+    };
   }
 
   /* ==========================================================================
@@ -1879,7 +1893,8 @@
   function setupLivePolls(data) {
     const featured = data.featuredEpisode;
     const debate = featured && featured.debate;
-    const debatePollId = featured && debate ? 'debate-' + featured.id : '';
+    const debatePollId =
+      featured && debate ? debate.pollId || 'debate-' + featured.id : '';
     const nextVote = data.nextEpisodeVote;
     const nextPollId = nextVote && nextVote.enabled && nextVote.pollId ? nextVote.pollId : '';
 
@@ -2074,14 +2089,14 @@
     }
 
     if (debateVoteBtn && debatePollId) {
-      debateVoteBtn.addEventListener('click', function () {
+      debateVoteBtn.onclick = function () {
         const activeBtn = document.querySelector('#opinion-choices .opinion-choice-btn[aria-checked="true"]');
         const optionId =
           (activeBtn && activeBtn.getAttribute('data-choice-id')) ||
           (debate.choices && debate.choices[0] && debate.choices[0].id) ||
           '1';
         submitVote(debatePollId, optionId, debateFeedbackEl, renderDebatePoll);
-      });
+      };
     }
 
     renderDebatePoll();
@@ -2107,6 +2122,56 @@
       .catch(function () {});
   }
 
+  function applyRemoteConfig(data, remoteConfig, refreshOpinionFn) {
+    if (!remoteConfig || typeof remoteConfig !== 'object') return;
+    let changed = false;
+
+    if (
+      remoteConfig.debate &&
+      data.featuredEpisode &&
+      data.featuredEpisode.debate
+    ) {
+      const targetDebate = data.featuredEpisode.debate;
+      const src = remoteConfig.debate;
+      if (src.question) {
+        targetDebate.question = src.question;
+        changed = true;
+      }
+      if (src.pollId) {
+        targetDebate.pollId = src.pollId;
+        changed = true;
+      }
+      if (Array.isArray(targetDebate.choices) && targetDebate.choices.length >= 2) {
+        if (src.choice1) {
+          targetDebate.choices[0].label = src.choice1;
+          changed = true;
+        }
+        if (src.choice2) {
+          targetDebate.choices[1].label = src.choice2;
+          changed = true;
+        }
+      }
+    }
+
+    if (
+      remoteConfig.nextEpisodeVote &&
+      data.nextEpisodeVote &&
+      Array.isArray(remoteConfig.nextEpisodeVote.options) &&
+      remoteConfig.nextEpisodeVote.options.length >= 2
+    ) {
+      if (remoteConfig.nextEpisodeVote.pollId) {
+        data.nextEpisodeVote.pollId = remoteConfig.nextEpisodeVote.pollId;
+      }
+      data.nextEpisodeVote.options = remoteConfig.nextEpisodeVote.options;
+      changed = true;
+    }
+
+    if (changed) {
+      if (typeof refreshOpinionFn === 'function') refreshOpinionFn();
+      setupLivePolls(data);
+    }
+  }
+
   function init() {
     const data = window.SHOW_DATA;
     if (!data) return;
@@ -2115,7 +2180,7 @@
     renderBrand(data.brand);
     renderUpcomingTrailer(data.upcomingTrailer);
     renderFeaturedEpisode(data.featuredEpisode);
-    setupOpinionGenerator(data.featuredEpisode, data.brand);
+    const refreshOpinionFn = setupOpinionGenerator(data.featuredEpisode, data.brand);
     renderPlatforms(data.platforms);
     renderEpisodes(data.episodes, data.featuredEpisode);
     renderHallOfFame(data.hallOfFame, data.brand, data.episodes, data.featuredEpisode);
@@ -2124,6 +2189,21 @@
     setupThemePlayer(data.themeAudio);
     setupLiveViewsCounter(data);
     setupLivePolls(data);
+
+    if (window.fetch) {
+      fetch('/api/config', { headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (!res.ok) return null;
+          const ct = res.headers.get('content-type') || '';
+          return ct.indexOf('application/json') !== -1 ? res.json() : null;
+        })
+        .then(function (payload) {
+          if (payload && payload.config) {
+            applyRemoteConfig(data, payload.config, refreshOpinionFn);
+          }
+        })
+        .catch(function () {});
+    }
   }
 
   if (document.readyState === 'loading') {
