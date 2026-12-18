@@ -93,7 +93,7 @@ window.SHOW_DATA = {
       facebook: 'https://www.facebook.com/share/v/1FxUyZbYuU/',
       x: ''
     },
-    views: { youtube: 66000, tiktok: 83600, instagram: 44000, facebook: 448000, x: 0 },
+    views: { youtube: 105000, tiktok: 86000, instagram: 44800, facebook: 451000, x: 0 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
@@ -153,7 +153,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1FxUyZbYuU/',
         x: ''
       },
-      views: { youtube: 66000, tiktok: 83600, instagram: 44000, facebook: 448000, x: 0 },
+      views: { youtube: 105000, tiktok: 86000, instagram: 44800, facebook: 451000, x: 0 },
       sources: [
         'The Overlap / Stick to Football Podcast: شهادة رود خوليت الكاملة حول تدريب حسام غالي في فاينورد وتجربة كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات',
         'Transfermarkt & Premier League Stats: السجل الإجمالي لحسام غالي (464 مباراة مع 6 أندية، 71 مساهمة تهديفية، 31 أسيست مع الأهلي) وأرقام ديربي كاونتي وتوتنهام',
@@ -174,7 +174,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/19zCkyLoCt/',
         x: 'https://x.com/korafielout/status/2131784769575006353?a=z_NcCcWVQy4fltVLPw8&s=20'
       },
-      views: { youtube: 1300, tiktok: 1373, instagram: 2509, facebook: 45000, x: 0 },
+      views: { youtube: 1300, tiktok: 1379, instagram: 2519, facebook: 45000, x: 0 },
       sources: [
         'الموقع الرسمي للنادي الأهلي ورابطة الأندية المصرية المحترفة - بيان الإقالة الرسمي فجر 24 نوفمبر 2026 وسجل المباريات الـ 14 الرسمية (11 فوزاً، تعادلان، خسارة واحدة، 30 هدفاً له و9 عليه)',
         '365Scores & Scorehubio - الإحصائيات المتقدمة للجولات التسع بالدوري المصري (هبوط الاستحواذ من 61.20% إلى 48.75% وتراجع الأهداف المتوقعة بنسبة 41% من 1.56 إلى 0.92 و0 فرص خطيرة أمام بيراميدز)',
@@ -195,7 +195,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1V6ZmRBCVw/',
         x: 'https://x.com/korafielout/status/2131058703101034612'
       },
-      views: { youtube: 1500, tiktok: 635, instagram: 2635, facebook: 16000, x: 0 },
+      views: { youtube: 1500, tiktok: 644, instagram: 2642, facebook: 16000, x: 0 },
       sources: [
         'FBref & Premier League Official: إحصائيات الدقائق والأهداف والتمريرات الحاسمة لميدو ومحمد زيدان في الدوريات الأوروبية الخمسة الكبرى والدوري الهولندي والدنماركي',
         'DFB Datencenter & Borussia Dortmund Official: سجل مشاركات وأهداف محمد زيدان في البوندسليجا والمسابقات الألمانية',
@@ -216,7 +216,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1A56by6UEQ/',
         x: 'https://x.com/korafielout/status/2129974550851125337'
       },
-      views: { youtube: 1600, tiktok: 1156, instagram: 1539, facebook: 671, x: 0 },
+      views: { youtube: 1600, tiktok: 1158, instagram: 1541, facebook: 671, x: 0 },
       sources: [
         'FotMob & 365Scores: إحصائيات مباراتي الزمالك أمام الإفريقي التونسي ومولودية الجزائر بدوري أبطال أفريقيا 2026-2027 (الاستحواذ، دقة التمرير، العرضيات، والتشتيتات)',
         'Sofascore: بيانات الأهداف المتوقعة (xG) وتقييمات اللاعبين',
@@ -237,7 +237,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/191qmRg6gh/',
         x: 'https://x.com/korafielout/status/2129251971752415261'
       },
-      views: { youtube: 1200, tiktok: 906, instagram: 1840, facebook: 5700, x: 0 },
+      views: { youtube: 1300, tiktok: 927, instagram: 1843, facebook: 5700, x: 0 },
       sources: [
         'أرشيف الإحصائيات الدولية RSSSF (سجل مباريات وأهداف محمود الخطيب الدولية)',
         'قاعدة بيانات الكرة المصرية (د. طارق سعيد)',
@@ -257,7 +257,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1700, tiktok: 648, instagram: 2038, facebook: 5400, x: 0 },
+      views: { youtube: 1700, tiktok: 653, instagram: 2039, facebook: 5400, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -272,7 +272,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1400, tiktok: 893, instagram: 0, facebook: 0, x: 0 },
+      views: { youtube: 1400, tiktok: 898, instagram: 0, facebook: 0, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -287,7 +287,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1400, tiktok: 130200, instagram: 1687, facebook: 0, x: 0 },
+      views: { youtube: 1400, tiktok: 130700, instagram: 1689, facebook: 0, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -302,7 +302,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1300, tiktok: 0, instagram: 1328, facebook: 0, x: 0 },
+      views: { youtube: 1300, tiktok: 0, instagram: 1329, facebook: 0, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -317,7 +317,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1100, tiktok: 928, instagram: 1471, facebook: 0, x: 0 },
+      views: { youtube: 1100, tiktok: 930, instagram: 1473, facebook: 0, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     }
   ],
