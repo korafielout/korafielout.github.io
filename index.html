@@ -55,13 +55,14 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <link rel="stylesheet" href="styles.css?v=14" />
     <script src="data.js?v=13" defer></script>
     <script src="app.js?v=13" defer></script>
   </head>
   <body>
     <div class="stadium-bg" aria-hidden="true">
       <div class="stadium-floodlight"></div>
+      <div class="pitch-lines-overlay"></div>
       <div class="halftone-overlay"></div>
     </div>
 
@@ -93,6 +94,7 @@
         </div>
 
         <div id="brand-badge" class="comic-stamp comic-stamp--gold hero-badge">
+          <span class="badge-football" aria-hidden="true">⚽</span>
           برنامج مستقل بالأرقام والكوميكس
         </div>
 
@@ -101,6 +103,26 @@
         <p id="brand-subtagline" class="hero-subtagline">صفقات، كواليس، وحقائق خارج الخطوط</p>
       </div>
     </header>
+
+    <!-- Live Sports Ticker Tape -->
+    <div class="sports-ticker" aria-label="أخبار وأرقام عاجلة">
+      <span class="sports-ticker-label">
+        <span class="ticker-live-dot" aria-hidden="true"></span>
+        عاجل
+      </span>
+      <div class="sports-ticker-viewport">
+        <div class="sports-ticker-track">
+          <span class="ticker-item">⚽ حلقة جديدة كل سبت وثلاثاء الساعة 6:00 مساءً بتوقيت القاهرة</span>
+          <span class="ticker-item">🥊 الحلقة الثامنة متاحة الآن: اختبار محمد صلاح (4-0 بالقاضية بالأرقام)</span>
+          <span class="ticker-item">🔥 حلقة حسام غالي ورود خوليت تتخطى 686K+ مشاهدة عبر المنصات</span>
+          <span class="ticker-item">📊 كل الأرقام موثقة بمصادرها الرسمية داخل الموقع</span>
+          <span class="ticker-item">⚽ حلقة جديدة كل سبت وثلاثاء الساعة 6:00 مساءً بتوقيت القاهرة</span>
+          <span class="ticker-item">🥊 الحلقة الثامنة متاحة الآن: اختبار محمد صلاح (4-0 بالقاضية بالأرقام)</span>
+          <span class="ticker-item">🔥 حلقة حسام غالي ورود خوليت تتخطى 686K+ مشاهدة عبر المنصات</span>
+          <span class="ticker-item">📊 كل الأرقام موثقة بمصادرها الرسمية داخل الموقع</span>
+        </div>
+      </div>
+    </div>
 
     <main class="container main-flow">
       <!-- 1.2 Program Total Stats Strip -->

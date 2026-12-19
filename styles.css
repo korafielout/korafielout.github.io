@@ -2254,7 +2254,10 @@ textarea {
   .hero-badge,
   #featured-watch-btn::after,
   #download-opinion-btn::after,
-  .is-just-voted {
+  .is-just-voted,
+  .sports-ticker-track,
+  .badge-football,
+  .ticker-live-dot {
     animation: none !important;
   }
 
@@ -2263,4 +2266,125 @@ textarea {
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* ==========================================================================
+   Football Stadium Atmosphere: Pitch Lines, Sports Ticker & Scoreboard
+   ========================================================================== */
+
+.pitch-lines-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  background-image:
+    radial-gradient(circle at 50% 42%, transparent 0 118px, #ffffff 118px 120px, transparent 120px),
+    radial-gradient(circle at 50% 42%, #ffffff 0 5px, transparent 5px),
+    linear-gradient(to bottom, transparent calc(42% - 1px), #ffffff calc(42% - 1px) calc(42% + 1px), transparent calc(42% + 1px)),
+    linear-gradient(to right, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 96px 100%;
+  background-position: center;
+  pointer-events: none;
+}
+
+.badge-football {
+  display: inline-block;
+  margin-inline-end: 6px;
+  animation: footballSpin 9s linear infinite;
+}
+
+@keyframes footballSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Live Sports Ticker Tape */
+.sports-ticker {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: #0d0a18;
+  border-top: 2.5px solid var(--gold);
+  border-bottom: 2.5px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  min-height: 40px;
+}
+
+.sports-ticker-label {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: var(--crimson);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 900;
+  border-left: 2.5px solid var(--ink);
+  z-index: 2;
+}
+
+.ticker-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: viewsPulse 1.4s ease-in-out infinite;
+}
+
+.sports-ticker-viewport {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.sports-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  padding-inline: 18px;
+  animation: tickerScroll 26s linear infinite;
+}
+
+.sports-ticker:hover .sports-ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  direction: rtl;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Scoreboard polish on program-stats-bar */
+.program-stats-bar .stat-tile {
+  position: relative;
+  overflow: hidden;
+}
+
+.program-stats-bar .stat-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold-bright));
 }
