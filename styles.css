@@ -15,7 +15,7 @@
   --cream-dark: #eadbc3;
   --white: #ffffff;
   --ink: #000000;
-  --text-muted: #d2c7de;
+  --text-muted: #e5dded;
 
   --border-comic: 2.5px solid var(--ink);
   --shadow-ink: 4px 4px 0px var(--ink);
@@ -2411,8 +2411,8 @@ textarea {
   background:
     repeating-linear-gradient(
       to bottom,
-      #1a6b37 0 64px,
-      #155a2e 64px 128px
+      #144d2c 0 64px,
+      #104024 64px 128px
     );
   box-shadow: 6px 6px 0 var(--ink), inset 0 0 80px rgba(0, 0, 0, 0.45);
   overflow: hidden;
@@ -2499,9 +2499,9 @@ textarea {
   z-index: 3;
   padding: 2px 7px;
   border-radius: 6px;
-  border: 1.5px solid var(--ink);
-  background: var(--gold-bright);
-  color: var(--ink);
+  border: 1.5px solid rgba(247, 239, 226, 0.45);
+  background: rgba(11, 9, 20, 0.88);
+  color: var(--cream);
   font-size: 0.65rem;
   font-weight: 900;
   line-height: 1.3;
