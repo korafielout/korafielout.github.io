@@ -2461,7 +2461,8 @@ textarea {
 
 .pitch-row--fwd {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 460px;
+  max-width: 480px;
+  gap: 32px;
   width: 100%;
   margin: 0 auto;
 }
@@ -2469,16 +2470,18 @@ textarea {
 .pitch-row--mid,
 .pitch-row--def {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .pitch-row--gk {
-  grid-template-columns: minmax(0, 200px);
+  grid-template-columns: minmax(0, 185px);
   justify-content: center;
 }
 
 .pitch-player-card {
   position: relative;
   width: 100%;
+  max-width: 178px;
   padding: 8px;
   background: rgba(15, 11, 26, 0.95);
   display: flex;
@@ -2632,30 +2635,32 @@ textarea {
 
 @media (max-width: 759px) {
   .tactical-pitch {
-    padding: 14px 8px 18px;
-    gap: 14px;
+    padding: 18px 10px 24px;
+    gap: 22px;
   }
 
   .pitch-row {
-    gap: 6px;
+    gap: 10px;
   }
 
   .pitch-row--fwd {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 190px;
+    max-width: 220px;
+    gap: 26px;
   }
 
   .pitch-row--mid,
   .pitch-row--def {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .pitch-row--gk {
-    grid-template-columns: minmax(0, 96px);
+    grid-template-columns: minmax(0, 88px);
   }
 
   .pitch-player-card {
-    padding: 4px;
+    padding: 3px;
     gap: 4px;
     border-width: 2px;
     box-shadow: 2px 2px 0 var(--ink);
@@ -2703,11 +2708,12 @@ textarea {
   .pitch-row--mid,
   .pitch-row--def {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
   }
 
   .tactical-pitch {
-    padding: 20px 18px 26px;
-    gap: 22px;
+    padding: 28px 26px 34px;
+    gap: 40px;
   }
 }
 
