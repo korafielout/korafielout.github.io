@@ -93,7 +93,7 @@ window.SHOW_DATA = {
       facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
       x: 'https://x.com/korafielout/status/2134324090550849884'
     },
-    views: { youtube: 3100, tiktok: 6201, instagram: 4761, facebook: 12000, x: 0 },
+    views: { youtube: 3500, tiktok: 10900, instagram: 4761, facebook: 26000, x: 0 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
@@ -153,7 +153,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
         x: 'https://x.com/korafielout/status/2134324090550849884'
       },
-      views: { youtube: 3100, tiktok: 6201, instagram: 4761, facebook: 12000, x: 0 },
+      views: { youtube: 3500, tiktok: 10900, instagram: 4761, facebook: 26000, x: 0 },
       sources: [
         'تصريح واين روني المصوّر حول تراجع محمد صلاح بدنيّاً',
         'إحصائيات الدوري الإنجليزي الممتاز (Premier League & FBref): مقارنة مساهمات ومعدلات محمد صلاح وبوكايو ساكا، وأرقام أجنحة ليفربول الأربعة (باركولا، جاكبو، فيكتور مونيوز، نجوموها) ومباراة برينتفورد',
@@ -216,7 +216,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1V6ZmRBCVw/',
         x: 'https://x.com/korafielout/status/2131058703101034612'
       },
-      views: { youtube: 1500, tiktok: 654, instagram: 2645, facebook: 16000, x: 0 },
+      views: { youtube: 1600, tiktok: 659, instagram: 2645, facebook: 16000, x: 0 },
       sources: [
         'FBref & Premier League Official: إحصائيات الدقائق والأهداف والتمريرات الحاسمة لميدو ومحمد زيدان في الدوريات الأوروبية الخمسة الكبرى والدوري الهولندي والدنماركي',
         'DFB Datencenter & Borussia Dortmund Official: سجل مشاركات وأهداف محمد زيدان في البوندسليجا والمسابقات الألمانية',
@@ -237,7 +237,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1A56by6UEQ/',
         x: 'https://x.com/korafielout/status/2129974550851125337'
       },
-      views: { youtube: 1600, tiktok: 1165, instagram: 1542, facebook: 680, x: 0 },
+      views: { youtube: 1600, tiktok: 1165, instagram: 1542, facebook: 684, x: 0 },
       sources: [
         'FotMob & 365Scores: إحصائيات مباراتي الزمالك أمام الإفريقي التونسي ومولودية الجزائر بدوري أبطال أفريقيا 2026-2027 (الاستحواذ، دقة التمرير، العرضيات، والتشتيتات)',
         'Sofascore: بيانات الأهداف المتوقعة (xG) وتقييمات اللاعبين',
@@ -278,7 +278,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1800, tiktok: 659, instagram: 2040, facebook: 5500, x: 0 },
+      views: { youtube: 1800, tiktok: 660, instagram: 2040, facebook: 5500, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -308,7 +308,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1400, tiktok: 131000, instagram: 1689, facebook: 0, x: 0 },
+      views: { youtube: 1400, tiktok: 131100, instagram: 1689, facebook: 0, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
