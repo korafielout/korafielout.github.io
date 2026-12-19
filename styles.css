@@ -2543,14 +2543,17 @@ textarea {
 .pitch-player-actions {
   margin-top: auto;
   display: flex;
-  gap: 6px;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
 }
 
 .pitch-action-btn {
-  flex: 1;
+  width: 100%;
+  min-width: 0;
   padding: 6px 8px;
-  font-size: 0.7rem;
-  min-height: 32px;
+  font-size: 0.72rem;
+  min-height: 30px;
 }
 
 .tactical-sideline {
@@ -2641,7 +2644,23 @@ textarea {
 
 @media (min-width: 1020px) {
   .tactical-arena {
-    grid-template-columns: 1fr 250px;
+    grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .tactical-sideline {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .pitch-player-actions {
+    flex-direction: row;
+  }
+
+  .pitch-action-btn {
+    flex: 1;
+    width: auto;
   }
 }
