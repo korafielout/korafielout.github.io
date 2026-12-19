@@ -2738,3 +2738,165 @@ textarea {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Fun Interactive Pitch Upgrades:
+   Formation Switcher, MOTM Crown, Roulette Spotlight, Heat Badges & Whistle
+   ========================================================================== */
+
+.pitch-controls-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.formation-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(11, 9, 20, 0.78);
+  padding: 4px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+}
+
+.formation-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--cream);
+  font-size: 0.76rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.formation-btn.is-active {
+  background: var(--gold-bright);
+  color: var(--ink);
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+.pitch-roulette-btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  min-height: 34px;
+  width: auto;
+}
+
+.whistle-mute-btn {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 5px 9px;
+  background: rgba(11, 9, 20, 0.85);
+  color: var(--cream);
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Extra formation row layouts */
+.pitch-row--fwd-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 680px;
+  gap: 22px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pitch-row--mid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 680px;
+  gap: 22px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pitch-row--mid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pitch-row--def-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 680px;
+  gap: 22px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 759px) {
+  .pitch-row--fwd-3,
+  .pitch-row--mid-3,
+  .pitch-row--def-3 {
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .pitch-row--mid-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+/* MOTM Golden Crown card */
+.pitch-player-card--motm {
+  border-color: var(--gold-bright) !important;
+  box-shadow: 0 0 18px rgba(255, 190, 11, 0.52), 4px 4px 0 var(--ink) !important;
+}
+
+.motm-chip {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  z-index: 3;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  background: linear-gradient(135deg, #ffbe0b, #f59e0b);
+  color: var(--ink);
+  font-size: 0.62rem;
+  font-weight: 900;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+.heat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  align-self: flex-start;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(217, 30, 54, 0.25);
+  border: 1px solid rgba(255, 190, 11, 0.45);
+  color: #fde68a;
+  font-size: 0.62rem;
+  font-weight: 900;
+}
+
+@media (max-width: 759px) {
+  .motm-chip {
+    top: -9px;
+    inset-inline-end: 50%;
+    transform: translateX(50%);
+    font-size: 0.5rem;
+    padding: 1px 5px;
+    white-space: nowrap;
+  }
+
+  .heat-chip {
+    display: none;
+  }
+}
+
+/* Roulette highlight */
+.pitch-player-card.is-roulette-active {
+  border-color: #ffffff !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 0 24px rgba(255, 190, 11, 0.95), 0 0 0 3px var(--gold-bright) !important;
+  z-index: 5;
+}

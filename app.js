@@ -274,14 +274,71 @@
     );
   }
 
-  function buildPitchEpisodeCard(ep, posLabel, featuredEpisode, isFeaturedReleased) {
+  const FORMATIONS = {
+    '4-4-2': { label: '4-4-2', fwd: 2, mid: 4, def: 4, gk: 1 },
+    '4-3-3': { label: '4-3-3', fwd: 3, mid: 3, def: 4, gk: 1 },
+    '3-5-2': { label: '3-5-2', fwd: 2, mid: 5, def: 3, gk: 1 }
+  };
+  let activeFormation = '4-4-2';
+
+  function isWhistleMuted() {
+    try {
+      return localStorage.getItem('korafielout_whistle_muted') === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function playRefereeWhistle() {
+    if (isWhistleMuted()) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(2650, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(2880, ctx.currentTime + 0.08);
+      osc.frequency.exponentialRampToValueAtTime(2520, ctx.currentTime + 0.24);
+
+      lfo.frequency.value = 34;
+      lfoGain.gain.value = 90;
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.075, ctx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      lfo.start();
+      osc.stop(ctx.currentTime + 0.27);
+      lfo.stop(ctx.currentTime + 0.27);
+    } catch (_) {}
+  }
+
+  function buildPitchEpisodeCard(ep, posLabel, featuredEpisode, isFeaturedReleased, isMotm) {
     const card = document.createElement('article');
-    card.className = 'comic-card pitch-player-card';
+    card.className = 'comic-card pitch-player-card' + (isMotm ? ' pitch-player-card--motm' : '');
+    card.setAttribute('data-ep-id', ep.id);
 
     const posChip = document.createElement('span');
     posChip.className = 'pos-chip';
     posChip.textContent = posLabel;
     card.appendChild(posChip);
+
+    if (isMotm) {
+      const motmChip = document.createElement('span');
+      motmChip.className = 'motm-chip';
+      motmChip.textContent = '⭐ رجل المباراة';
+      card.appendChild(motmChip);
+    }
 
     const posterBtn = document.createElement('button');
     posterBtn.type = 'button';
@@ -324,6 +381,18 @@
     title.className = 'pitch-player-title';
     title.textContent = ep.title;
 
+    const totalEpViews = getEpisodeTotalViews(ep);
+    let heatChip = null;
+    if (totalEpViews >= 100000) {
+      heatChip = document.createElement('span');
+      heatChip.className = 'heat-chip';
+      heatChip.textContent = '🔥 مولّعة';
+    } else if (totalEpViews >= 20000) {
+      heatChip = document.createElement('span');
+      heatChip.className = 'heat-chip';
+      heatChip.textContent = '⚡ ترند';
+    }
+
     const viewsPill = document.createElement('span');
     viewsPill.className = 'views-counter-pill views-counter-pill--compact pitch-views-pill';
     viewsPill.setAttribute('data-episode-views', ep.id);
@@ -354,6 +423,7 @@
     actions.appendChild(sourcesBtn);
 
     body.appendChild(title);
+    if (heatChip) body.appendChild(heatChip);
     body.appendChild(viewsPill);
     body.appendChild(actions);
 
@@ -391,26 +461,120 @@
 
     const startingXI = sorted.slice(0, 11);
     const bench = sorted.slice(11);
+    const fmt = FORMATIONS[activeFormation] || FORMATIONS['4-4-2'];
+
+    const fwdEnd = fmt.fwd;
+    const midEnd = fwdEnd + fmt.mid;
+    const defEnd = midEnd + fmt.def;
 
     const rows = [
-      { key: 'fwd', label: 'الهجوم • الأكثر مشاهدة', items: startingXI.slice(0, 2), pos: 'مهاجم' },
-      { key: 'mid', label: 'خط الوسط', items: startingXI.slice(2, 6), pos: 'وسط' },
-      { key: 'def', label: 'خط الدفاع', items: startingXI.slice(6, 10), pos: 'دفاع' },
-      { key: 'gk', label: 'حراسة المرمى', items: startingXI.slice(10, 11), pos: 'حارس' }
+      { key: 'fwd', cssMod: fmt.fwd === 3 ? ' pitch-row--fwd-3' : '', items: startingXI.slice(0, fwdEnd), pos: 'مهاجم' },
+      { key: 'mid', cssMod: fmt.mid === 3 ? ' pitch-row--mid-3' : fmt.mid === 5 ? ' pitch-row--mid-5' : '', items: startingXI.slice(fwdEnd, midEnd), pos: 'وسط' },
+      { key: 'def', cssMod: fmt.def === 3 ? ' pitch-row--def-3' : '', items: startingXI.slice(midEnd, defEnd), pos: 'دفاع' },
+      { key: 'gk', cssMod: '', items: startingXI.slice(defEnd, defEnd + fmt.gk), pos: 'حارس' }
     ];
 
     grid.innerHTML = '';
     grid.className = 'tactical-arena';
 
-    // Pitch Column (4-4-2)
+    // Pitch Column (interactive formation)
     const pitch = document.createElement('div');
     pitch.className = 'tactical-pitch';
 
     const pitchHeader = document.createElement('div');
     pitchHeader.className = 'tactical-pitch-header';
-    pitchHeader.innerHTML =
-      '<span class="comic-stamp comic-stamp--gold">تشكيل 4-4-2</span>' +
-      '<span class="tactical-pitch-subtitle">التشكيل الأساسي مرتب حسب الأكثر مشاهدة</span>';
+
+    const titleSide = document.createElement('div');
+    titleSide.style.display = 'flex';
+    titleSide.style.flexWrap = 'wrap';
+    titleSide.style.alignItems = 'center';
+    titleSide.style.gap = '8px';
+    titleSide.innerHTML =
+      '<span class="comic-stamp comic-stamp--gold">تشكيل ' + fmt.label + '</span>' +
+      '<span class="tactical-pitch-subtitle">مرتب حسب الأكثر مشاهدة</span>';
+
+    const controlsBar = document.createElement('div');
+    controlsBar.className = 'pitch-controls-bar';
+
+    const switcher = document.createElement('div');
+    switcher.className = 'formation-switcher';
+    switcher.setAttribute('role', 'group');
+    switcher.setAttribute('aria-label', 'تبديل خطة الملعب');
+
+    Object.keys(FORMATIONS).forEach(function (fKey) {
+      const fBtn = document.createElement('button');
+      fBtn.type = 'button';
+      fBtn.className = 'formation-btn' + (activeFormation === fKey ? ' is-active' : '');
+      fBtn.textContent = fKey;
+      fBtn.addEventListener('click', function () {
+        if (activeFormation === fKey) return;
+        activeFormation = fKey;
+        playRefereeWhistle();
+        renderEpisodes(episodes, featuredEpisode);
+        setupLiveViewsCounter(window.SHOW_DATA);
+      });
+      switcher.appendChild(fBtn);
+    });
+
+    const rouletteBtn = document.createElement('button');
+    rouletteBtn.type = 'button';
+    rouletteBtn.className = 'comic-btn comic-btn--crimson pitch-roulette-btn';
+    rouletteBtn.textContent = '🎲 فاجئني بحلقة!';
+    rouletteBtn.addEventListener('click', function () {
+      const cards = Array.from(pitch.querySelectorAll('.pitch-player-card'));
+      if (!cards.length) return;
+      rouletteBtn.disabled = true;
+      let step = 0;
+      const totalSteps = 10;
+      let currentIdx = -1;
+
+      function spin() {
+        cards.forEach(function (c) {
+          c.classList.remove('is-roulette-active');
+        });
+        currentIdx = Math.floor(Math.random() * cards.length);
+        const picked = cards[currentIdx];
+        picked.classList.add('is-roulette-active');
+        picked.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        step += 1;
+        if (step < totalSteps) {
+          setTimeout(spin, 80 + step * 18);
+        } else {
+          playRefereeWhistle();
+          rouletteBtn.disabled = false;
+          const epId = picked.getAttribute('data-ep-id');
+          const pickedEp = startingXI.find(function (e) {
+            return e.id === epId;
+          });
+          setTimeout(function () {
+            picked.classList.remove('is-roulette-active');
+            if (pickedEp) openWatchModal(pickedEp);
+          }, 550);
+        }
+      }
+      spin();
+    });
+
+    const muteBtn = document.createElement('button');
+    muteBtn.type = 'button';
+    muteBtn.className = 'whistle-mute-btn';
+    muteBtn.title = 'تشغيل / كتم صفارة الحكم';
+    muteBtn.textContent = isWhistleMuted() ? '🔇' : '🔊';
+    muteBtn.addEventListener('click', function () {
+      const nextMuted = !isWhistleMuted();
+      try {
+        localStorage.setItem('korafielout_whistle_muted', nextMuted ? '1' : '0');
+      } catch (_) {}
+      muteBtn.textContent = nextMuted ? '🔇' : '🔊';
+      if (!nextMuted) playRefereeWhistle();
+    });
+
+    controlsBar.appendChild(switcher);
+    controlsBar.appendChild(rouletteBtn);
+    controlsBar.appendChild(muteBtn);
+
+    pitchHeader.appendChild(titleSide);
+    pitchHeader.appendChild(controlsBar);
     pitch.appendChild(pitchHeader);
 
     const pitchMarkings = document.createElement('div');
@@ -418,15 +582,16 @@
     pitchMarkings.setAttribute('aria-hidden', 'true');
     pitch.appendChild(pitchMarkings);
 
+    const motmId = startingXI[0] ? startingXI[0].id : '';
     rows.forEach(function (row) {
       if (!row.items.length) return;
       const rowEl = document.createElement('div');
-      rowEl.className = 'pitch-row pitch-row--' + row.key;
+      rowEl.className = 'pitch-row pitch-row--' + row.key + row.cssMod;
       row.items.forEach(function (ep, idx) {
         const posLabel =
           row.key === 'fwd' ? row.pos + ' #' + (idx + 1) : row.pos;
         rowEl.appendChild(
-          buildPitchEpisodeCard(ep, posLabel, featuredEpisode, isFeaturedReleased)
+          buildPitchEpisodeCard(ep, posLabel, featuredEpisode, isFeaturedReleased, ep.id === motmId)
         );
       });
       pitch.appendChild(rowEl);
@@ -2255,6 +2420,7 @@
         }
         pollState[pollId] = { counts: payload.counts || {}, total: payload.total || 0 };
         setSavedVote(pollId, optionId);
+        playRefereeWhistle();
         if (feedbackEl) {
           feedbackEl.textContent = 'تم تسجيل صوتك بنجاح!';
           feedbackEl.classList.remove('is-error');
