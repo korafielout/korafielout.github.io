@@ -93,7 +93,7 @@ window.SHOW_DATA = {
       facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
       x: 'https://x.com/korafielout/status/2134324090550849884'
     },
-    views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+    views: { youtube: 3100, tiktok: 6201, instagram: 4761, facebook: 12000, x: 0 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
@@ -153,7 +153,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
         x: 'https://x.com/korafielout/status/2134324090550849884'
       },
-      views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+      views: { youtube: 3100, tiktok: 6201, instagram: 4761, facebook: 12000, x: 0 },
       sources: [
         'تصريح واين روني المصوّر حول تراجع محمد صلاح بدنيّاً',
         'إحصائيات الدوري الإنجليزي الممتاز (Premier League & FBref): مقارنة مساهمات ومعدلات محمد صلاح وبوكايو ساكا، وأرقام أجنحة ليفربول الأربعة (باركولا، جاكبو، فيكتور مونيوز، نجوموها) ومباراة برينتفورد',
