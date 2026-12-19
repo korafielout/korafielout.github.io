@@ -2630,6 +2630,75 @@ textarea {
   border: 1.5px dashed rgba(245, 166, 35, 0.45);
 }
 
+@media (max-width: 759px) {
+  .tactical-pitch {
+    padding: 14px 8px 18px;
+    gap: 14px;
+  }
+
+  .pitch-row {
+    gap: 6px;
+  }
+
+  .pitch-row--fwd {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 190px;
+  }
+
+  .pitch-row--mid,
+  .pitch-row--def {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pitch-row--gk {
+    grid-template-columns: minmax(0, 96px);
+  }
+
+  .pitch-player-card {
+    padding: 4px;
+    gap: 4px;
+    border-width: 2px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .pos-chip {
+    top: 3px;
+    inset-inline-start: 3px;
+    padding: 1px 4px;
+    font-size: 0.52rem;
+    border-width: 1px;
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .pitch-badge,
+  .pitch-player-actions {
+    display: none;
+  }
+
+  .pitch-player-title {
+    font-size: 0.58rem;
+    line-height: 1.2;
+    -webkit-line-clamp: 2;
+    text-align: center;
+  }
+
+  .pitch-views-pill {
+    align-self: center;
+    font-size: 0.5rem;
+    padding: 1px 4px;
+    gap: 3px;
+  }
+
+  .pitch-views-pill .views-live-dot {
+    width: 4px;
+    height: 4px;
+  }
+
+  .pitch-views-pill .views-counter-label {
+    display: none;
+  }
+}
+
 @media (min-width: 760px) {
   .pitch-row--mid,
   .pitch-row--def {
