@@ -1858,10 +1858,10 @@
     const totalScoutsEl = document.getElementById('stat-total-scouts');
 
     if (totalEpisodesEl && Array.isArray(data.episodes)) {
-      totalEpisodesEl.textContent = String(data.episodes.length);
+      animateStatNumber(totalEpisodesEl, data.episodes.length, '');
     }
     if (totalScoutsEl && Array.isArray(data.hallOfFame)) {
-      totalScoutsEl.textContent = String(data.hallOfFame.length);
+      animateStatNumber(totalScoutsEl, data.hallOfFame.length, '');
     }
     if (totalViewsEl && viewsMap && typeof viewsMap === 'object') {
       let sum = 0;
@@ -1871,9 +1871,64 @@
         }
       });
       if (sum > 0) {
-        totalViewsEl.textContent = sum.toLocaleString('en-US') + '+';
+        animateStatNumber(totalViewsEl, sum, '+');
       }
     }
+  }
+
+  function animateStatNumber(el, targetValue, suffix) {
+    if (!el) return;
+    const prevValue = Number(el.dataset.currentCount || 0);
+    el.dataset.currentCount = String(targetValue);
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || prevValue === targetValue) {
+      el.textContent = targetValue.toLocaleString('en-US') + (suffix || '');
+      return;
+    }
+    const startTime = performance.now();
+    const duration = 720;
+    function tick(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(prevValue + (targetValue - prevValue) * eased);
+      el.textContent = current.toLocaleString('en-US') + (suffix || '');
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function setupScrollReveal() {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll(
+      '.stat-tile, .section-header, .featured-card, .opinion-card, .next-vote-card, .platform-card, .episode-card, .hof-card'
+    );
+    if (!targets.length || prefersReduced || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    targets.forEach(function (el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        el.classList.add('is-visible');
+        return;
+      }
+      el.classList.add('reveal-item');
+      observer.observe(el);
+    });
   }
 
   function getSavedVote(pollId) {
@@ -2189,6 +2244,7 @@
     setupThemePlayer(data.themeAudio);
     setupLiveViewsCounter(data);
     setupLivePolls(data);
+    setupScrollReveal();
 
     if (window.fetch) {
       fetch('/api/config', { headers: { Accept: 'application/json' } })

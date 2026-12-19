@@ -2122,3 +2122,145 @@ textarea {
     gap: 14px;
   }
 }
+
+/* ==========================================================================
+   Snappy Comic-Book Animations (GPU-only: transform & opacity)
+   ========================================================================== */
+
+@keyframes logoPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.22) rotate(-4deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-1.5deg);
+  }
+}
+
+@keyframes comicShineSweep {
+  0%,
+  72% {
+    transform: translateX(130%) skewX(-22deg);
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.45;
+  }
+  92% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes voteConfirmFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 190, 11, 0.7), 3px 3px 0 var(--ink);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(255, 190, 11, 0), 3px 3px 0 var(--ink);
+  }
+}
+
+.brand-logo {
+  animation: logoPopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-badge {
+  animation: stampSlam 0.32s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#featured-watch-btn,
+#download-opinion-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+#featured-watch-btn::after,
+#download-opinion-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: comicShineSweep 4.2s ease-in-out infinite;
+}
+
+.comic-btn,
+.platform-card,
+.episode-card {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.14s ease;
+}
+
+.comic-btn:active {
+  transform: translate(2px, 2px) scale(0.985) !important;
+  box-shadow: 1px 1px 0 var(--ink) !important;
+}
+
+.platform-card:hover,
+.episode-card:hover {
+  transform: translate(-2px, -3px);
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.28s ease-out, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.is-just-voted {
+  animation: voteConfirmFlash 0.55s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo,
+  .hero-badge,
+  #featured-watch-btn::after,
+  #download-opinion-btn::after,
+  .is-just-voted {
+    animation: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
