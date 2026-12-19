@@ -2404,31 +2404,27 @@ textarea {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 18px 12px 22px;
+  gap: 56px;
+  padding: 36px 28px 46px;
   border: 3px solid var(--ink);
   border-radius: 18px;
   background:
     repeating-linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.035) 0 56px,
-      rgba(0, 0, 0, 0.06) 56px 112px
-    ),
-    linear-gradient(180deg, #123c24 0%, #0f321e 50%, #0b2617 100%);
-  box-shadow: 6px 6px 0 var(--ink);
+      #1a6b37 0 64px,
+      #155a2e 64px 128px
+    );
+  box-shadow: 6px 6px 0 var(--ink), inset 0 0 80px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
 
 .tactical-pitch-markings {
   position: absolute;
-  inset: 12px;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  border-radius: 12px;
+  inset: 14px;
   pointer-events: none;
-  background-image:
-    radial-gradient(circle at 50% 50%, transparent 0 58px, rgba(255, 255, 255, 0.28) 58px 60px, transparent 60px),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0 4px, transparent 4px),
-    linear-gradient(to bottom, transparent calc(50% - 1px), rgba(255, 255, 255, 0.28) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 1050' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.62' stroke-width='4'%3E%3Crect x='4' y='4' width='672' height='1042' rx='8'/%3E%3Cline x1='4' y1='525' x2='676' y2='525'/%3E%3Ccircle cx='340' cy='525' r='92'/%3E%3Ccircle cx='340' cy='525' r='6' fill='%23ffffff' fill-opacity='0.8'/%3E%3Crect x='138' y='4' width='404' height='165'/%3E%3Crect x='248' y='4' width='184' height='58'/%3E%3Ccircle cx='340' cy='112' r='5' fill='%23ffffff' fill-opacity='0.8'/%3E%3Cpath d='M256 169 A92 92 0 0 0 424 169'/%3E%3Crect x='138' y='881' width='404' height='165'/%3E%3Crect x='248' y='988' width='184' height='58'/%3E%3Ccircle cx='340' cy='938' r='5' fill='%23ffffff' fill-opacity='0.8'/%3E%3Cpath d='M256 881 A92 92 0 0 1 424 881'/%3E%3Cpath d='M4 28 A24 24 0 0 0 28 4'/%3E%3Cpath d='M652 4 A24 24 0 0 0 676 28'/%3E%3Cpath d='M4 1022 A24 24 0 0 1 28 1046'/%3E%3Cpath d='M652 1046 A24 24 0 0 1 676 1022'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .tactical-pitch-header {
@@ -2481,8 +2477,8 @@ textarea {
 .pitch-player-card {
   position: relative;
   width: 100%;
-  max-width: 178px;
-  padding: 8px;
+  max-width: 156px;
+  padding: 7px;
   background: rgba(15, 11, 26, 0.95);
   display: flex;
   flex-direction: column;
@@ -2635,28 +2631,32 @@ textarea {
 
 @media (max-width: 759px) {
   .tactical-pitch {
-    padding: 18px 10px 24px;
-    gap: 22px;
+    padding: 24px 12px 32px;
+    gap: 32px;
+  }
+
+  .tactical-pitch-markings {
+    inset: 8px;
   }
 
   .pitch-row {
-    gap: 10px;
+    gap: 12px;
   }
 
   .pitch-row--fwd {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 220px;
-    gap: 26px;
+    max-width: 230px;
+    gap: 36px;
   }
 
   .pitch-row--mid,
   .pitch-row--def {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   .pitch-row--gk {
-    grid-template-columns: minmax(0, 88px);
+    grid-template-columns: minmax(0, 82px);
   }
 
   .pitch-player-card {
@@ -2708,12 +2708,12 @@ textarea {
   .pitch-row--mid,
   .pitch-row--def {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
+    gap: 30px;
   }
 
   .tactical-pitch {
-    padding: 28px 26px 34px;
-    gap: 40px;
+    padding: 36px 32px 48px;
+    gap: 56px;
   }
 }
 
