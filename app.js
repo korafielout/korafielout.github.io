@@ -2164,6 +2164,12 @@
       });
       if (sum > 0) {
         animateStatNumber(totalViewsEl, sum, '+');
+        const tileEl = document.getElementById('stat-views-tile');
+        const chipEl = document.getElementById('stat-milestone-chip');
+        if (sum >= 1000000) {
+          if (tileEl) tileEl.classList.add('is-million');
+          if (chipEl) chipEl.hidden = false;
+        }
       }
     }
   }

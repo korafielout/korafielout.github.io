@@ -55,9 +55,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=22" />
+    <link rel="stylesheet" href="styles.css?v=23" />
     <script src="data.js?v=13" defer></script>
-    <script src="app.js?v=15" defer></script>
+    <script src="app.js?v=16" defer></script>
   </head>
   <body>
     <div class="stadium-bg" aria-hidden="true">
@@ -112,14 +112,14 @@
       </span>
       <div class="sports-ticker-viewport">
         <div class="sports-ticker-track">
+          <span class="ticker-item">🏆 كورة في الأوت يتخطى المليون مشاهدة عبر المنصات — شكراً يا كشّافين!</span>
           <span class="ticker-item">⚽ حلقة جديدة كل سبت وثلاثاء الساعة 6:00 مساءً بتوقيت القاهرة</span>
           <span class="ticker-item">🥊 الحلقة الثامنة متاحة الآن: اختبار محمد صلاح (4-0 بالقاضية بالأرقام)</span>
           <span class="ticker-item">🔥 حلقة حسام غالي ورود خوليت تتخطى 686K+ مشاهدة عبر المنصات</span>
-          <span class="ticker-item">📊 كل الأرقام موثقة بمصادرها الرسمية داخل الموقع</span>
+          <span class="ticker-item">🏆 كورة في الأوت يتخطى المليون مشاهدة عبر المنصات — شكراً يا كشّافين!</span>
           <span class="ticker-item">⚽ حلقة جديدة كل سبت وثلاثاء الساعة 6:00 مساءً بتوقيت القاهرة</span>
           <span class="ticker-item">🥊 الحلقة الثامنة متاحة الآن: اختبار محمد صلاح (4-0 بالقاضية بالأرقام)</span>
           <span class="ticker-item">🔥 حلقة حسام غالي ورود خوليت تتخطى 686K+ مشاهدة عبر المنصات</span>
-          <span class="ticker-item">📊 كل الأرقام موثقة بمصادرها الرسمية داخل الموقع</span>
         </div>
       </div>
     </div>
@@ -127,7 +127,8 @@
     <main class="container main-flow">
       <!-- 1.2 Program Total Stats Strip -->
       <section id="program-stats-bar" class="program-stats-bar" aria-label="أرقام البرنامج الإجمالية">
-        <div class="stat-tile">
+        <div id="stat-views-tile" class="stat-tile stat-tile--milestone">
+          <span id="stat-milestone-chip" class="milestone-chip" hidden>🏆 نادي المليون</span>
           <span class="stat-label">إجمالي المشاهدات</span>
           <strong id="stat-total-views" class="stat-value" dir="ltr">—</strong>
         </div>
