@@ -121,7 +121,12 @@
         bannerEl.style.display = 'none';
       });
     }
-    if (badgeEl && brand.badge) badgeEl.textContent = brand.badge;
+    if (badgeEl && brand.badge) {
+      badgeEl.innerHTML =
+        '<span class="badge-football" aria-hidden="true">⚽</span>';
+      const badgeText = document.createTextNode(' ' + brand.badge);
+      badgeEl.appendChild(badgeText);
+    }
     if (nameEl && brand.name) nameEl.textContent = brand.name;
     if (taglineEl && brand.tagline) taglineEl.textContent = brand.tagline;
     if (subTaglineEl && brand.subTagline) subTaglineEl.textContent = brand.subTagline;
@@ -257,6 +262,106 @@
     });
   }
 
+  function getEpisodeTotalViews(ep) {
+    if (!ep || !ep.views || typeof ep.views !== 'object') return 0;
+    const v = ep.views;
+    return (
+      Math.max(0, Number(v.youtube) || 0) +
+      Math.max(0, Number(v.tiktok) || 0) +
+      Math.max(0, Number(v.instagram) || 0) +
+      Math.max(0, Number(v.facebook) || 0) +
+      Math.max(0, Number(v.x) || 0)
+    );
+  }
+
+  function buildPitchEpisodeCard(ep, posLabel, featuredEpisode, isFeaturedReleased) {
+    const card = document.createElement('article');
+    card.className = 'comic-card pitch-player-card';
+
+    const posChip = document.createElement('span');
+    posChip.className = 'pos-chip';
+    posChip.textContent = posLabel;
+    card.appendChild(posChip);
+
+    const posterBtn = document.createElement('button');
+    posterBtn.type = 'button';
+    posterBtn.className = 'episode-poster-wrap pitch-poster-wrap';
+    posterBtn.setAttribute('aria-label', 'اختر منصة مشاهدة: ' + ep.title);
+    posterBtn.addEventListener('click', function () {
+      openWatchModal(ep);
+    });
+
+    const frame = document.createElement('div');
+    frame.className = 'poster-frame';
+    frame.dataset.fallbackTitle = ep.title;
+
+    const img = document.createElement('img');
+    img.src = ep.cover;
+    img.alt = 'غلاف حلقة: ' + ep.title;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    applyImageFallback(img, ep.title);
+
+    frame.appendChild(img);
+    posterBtn.appendChild(frame);
+
+    const body = document.createElement('div');
+    body.className = 'pitch-player-body';
+
+    if (ep.badge) {
+      const badge = document.createElement('span');
+      badge.className = 'comic-stamp comic-stamp--crimson episode-card-badge pitch-badge';
+      badge.setAttribute('data-episode-badge', ep.id);
+      if (featuredEpisode && ep.id === featuredEpisode.id && isFeaturedReleased) {
+        badge.textContent = featuredEpisode.badgeAfterRelease || 'متاحة الآن';
+      } else {
+        badge.textContent = ep.badge;
+      }
+      body.appendChild(badge);
+    }
+
+    const title = document.createElement('h3');
+    title.className = 'pitch-player-title';
+    title.textContent = ep.title;
+
+    const viewsPill = document.createElement('span');
+    viewsPill.className = 'views-counter-pill views-counter-pill--compact pitch-views-pill';
+    viewsPill.setAttribute('data-episode-views', ep.id);
+    viewsPill.hidden = true;
+
+    const actions = document.createElement('div');
+    actions.className = 'pitch-player-actions';
+
+    const watchBtn = document.createElement('button');
+    watchBtn.type = 'button';
+    watchBtn.className = 'comic-btn comic-btn--gold pitch-action-btn';
+    watchBtn.innerHTML =
+      '<span class="btn-icon" aria-hidden="true">' + ICONS.play + '</span><span>شاهد</span>';
+    watchBtn.addEventListener('click', function () {
+      openWatchModal(ep);
+    });
+
+    const sourcesBtn = document.createElement('button');
+    sourcesBtn.type = 'button';
+    sourcesBtn.className = 'comic-btn comic-btn--cream pitch-action-btn';
+    sourcesBtn.innerHTML =
+      '<span class="btn-icon" aria-hidden="true">' + ICONS.archive + '</span><span>المصادر</span>';
+    sourcesBtn.addEventListener('click', function () {
+      openSourcesModal(ep.title, ep.sources || []);
+    });
+
+    actions.appendChild(watchBtn);
+    actions.appendChild(sourcesBtn);
+
+    body.appendChild(title);
+    body.appendChild(viewsPill);
+    body.appendChild(actions);
+
+    card.appendChild(posterBtn);
+    card.appendChild(body);
+    return card;
+  }
+
   function renderEpisodes(episodes, featuredEpisode) {
     const grid = document.getElementById('episodes-grid');
     if (!grid || !Array.isArray(episodes)) return;
@@ -264,89 +369,111 @@
     const targetMs = featuredEpisode ? Date.parse(featuredEpisode.releaseIso) : 0;
     const isFeaturedReleased = !Number.isFinite(targetMs) || Date.now() >= targetMs;
 
-    grid.innerHTML = '';
-    episodes.forEach(function (ep) {
-      const card = document.createElement('article');
-      card.className = 'comic-card episode-card';
-
-      const posterBtn = document.createElement('button');
-      posterBtn.type = 'button';
-      posterBtn.className = 'episode-poster-wrap';
-      posterBtn.setAttribute('aria-label', 'اختر منصة مشاهدة: ' + ep.title);
-      posterBtn.addEventListener('click', function () {
-        openWatchModal(ep);
-      });
-
-      const frame = document.createElement('div');
-      frame.className = 'poster-frame';
-      frame.dataset.fallbackTitle = ep.title;
-
-      const img = document.createElement('img');
-      img.src = ep.cover;
-      img.alt = 'غلاف حلقة: ' + ep.title;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      applyImageFallback(img, ep.title);
-
-      frame.appendChild(img);
-      posterBtn.appendChild(frame);
-
-      const body = document.createElement('div');
-      body.className = 'episode-card-body';
-
-      if (ep.badge) {
-        const badge = document.createElement('span');
-        badge.className = 'comic-stamp comic-stamp--crimson episode-card-badge';
-        badge.setAttribute('data-episode-badge', ep.id);
-        if (featuredEpisode && ep.id === featuredEpisode.id && isFeaturedReleased) {
-          badge.textContent = featuredEpisode.badgeAfterRelease || 'متاحة الآن';
-        } else {
-          badge.textContent = ep.badge;
-        }
-        body.appendChild(badge);
-      }
-
-      const title = document.createElement('h3');
-      title.className = 'episode-card-title';
-      title.textContent = ep.title;
-
-      const viewsPill = document.createElement('span');
-      viewsPill.className = 'views-counter-pill views-counter-pill--compact';
-      viewsPill.setAttribute('data-episode-views', ep.id);
-      viewsPill.hidden = true;
-
-      const actions = document.createElement('div');
-      actions.className = 'episode-card-actions';
-
-      const watchBtn = document.createElement('button');
-      watchBtn.type = 'button';
-      watchBtn.className = 'comic-btn comic-btn--gold';
-      watchBtn.innerHTML =
-        '<span class="btn-icon" aria-hidden="true">' + ICONS.play + '</span><span>شاهد الحلقة</span>';
-      watchBtn.addEventListener('click', function () {
-        openWatchModal(ep);
-      });
-
-      const sourcesBtn = document.createElement('button');
-      sourcesBtn.type = 'button';
-      sourcesBtn.className = 'comic-btn comic-btn--cream';
-      sourcesBtn.innerHTML =
-        '<span class="btn-icon" aria-hidden="true">' + ICONS.archive + '</span><span>المصادر</span>';
-      sourcesBtn.addEventListener('click', function () {
-        openSourcesModal(ep.title, ep.sources || []);
-      });
-
-      actions.appendChild(watchBtn);
-      actions.appendChild(sourcesBtn);
-
-      body.appendChild(title);
-      body.appendChild(viewsPill);
-      body.appendChild(actions);
-
-      card.appendChild(posterBtn);
-      card.appendChild(body);
-      grid.appendChild(card);
+    // Sort by views descending for the 4-4-2 Starting XI; latest featured stays in the XI
+    const sorted = episodes.slice().sort(function (a, b) {
+      const diff = getEpisodeTotalViews(b) - getEpisodeTotalViews(a);
+      if (diff !== 0) return diff;
+      if (featuredEpisode && a.id === featuredEpisode.id) return -1;
+      if (featuredEpisode && b.id === featuredEpisode.id) return 1;
+      return 0;
     });
+
+    // If featured episode fell outside top 11 because it's brand new (0 views), swap it in for slot 11
+    if (featuredEpisode && sorted.length > 11) {
+      const featIdx = sorted.findIndex(function (e) {
+        return e.id === featuredEpisode.id;
+      });
+      if (featIdx >= 11) {
+        const featItem = sorted.splice(featIdx, 1)[0];
+        sorted.splice(10, 0, featItem);
+      }
+    }
+
+    const startingXI = sorted.slice(0, 11);
+    const bench = sorted.slice(11);
+
+    const rows = [
+      { key: 'fwd', label: 'الهجوم • الأكثر مشاهدة', items: startingXI.slice(0, 2), pos: 'مهاجم' },
+      { key: 'mid', label: 'خط الوسط', items: startingXI.slice(2, 6), pos: 'وسط' },
+      { key: 'def', label: 'خط الدفاع', items: startingXI.slice(6, 10), pos: 'دفاع' },
+      { key: 'gk', label: 'حراسة المرمى', items: startingXI.slice(10, 11), pos: 'حارس' }
+    ];
+
+    grid.innerHTML = '';
+    grid.className = 'tactical-arena';
+
+    // Pitch Column (4-4-2)
+    const pitch = document.createElement('div');
+    pitch.className = 'tactical-pitch';
+
+    const pitchHeader = document.createElement('div');
+    pitchHeader.className = 'tactical-pitch-header';
+    pitchHeader.innerHTML =
+      '<span class="comic-stamp comic-stamp--gold">تشكيل 4-4-2</span>' +
+      '<span class="tactical-pitch-subtitle">التشكيل الأساسي مرتب حسب الأكثر مشاهدة</span>';
+    pitch.appendChild(pitchHeader);
+
+    const pitchMarkings = document.createElement('div');
+    pitchMarkings.className = 'tactical-pitch-markings';
+    pitchMarkings.setAttribute('aria-hidden', 'true');
+    pitch.appendChild(pitchMarkings);
+
+    rows.forEach(function (row) {
+      if (!row.items.length) return;
+      const rowEl = document.createElement('div');
+      rowEl.className = 'pitch-row pitch-row--' + row.key;
+      row.items.forEach(function (ep, idx) {
+        const posLabel =
+          row.key === 'fwd' ? row.pos + ' #' + (idx + 1) : row.pos;
+        rowEl.appendChild(
+          buildPitchEpisodeCard(ep, posLabel, featuredEpisode, isFeaturedReleased)
+        );
+      });
+      pitch.appendChild(rowEl);
+    });
+
+    // Sideline Column: Coach + Bench
+    const sideline = document.createElement('aside');
+    sideline.className = 'tactical-sideline';
+
+    const coachCard = document.createElement('div');
+    coachCard.className = 'comic-card coach-card';
+    coachCard.innerHTML =
+      '<span class="comic-stamp comic-stamp--crimson coach-stamp">المدير الفني</span>' +
+      '<img src="assets/logo.png" alt="المدير الفني كورة في الأوت" class="coach-avatar" />' +
+      '<h3 class="coach-name">كورة في الأوت</h3>' +
+      '<p class="coach-note">التشكيل بيتحدد بالأرقام والمشاهدات.. وكل حلقة جديدة بتدخل تنافس على مكان أساسي!</p>';
+    sideline.appendChild(coachCard);
+
+    const benchCard = document.createElement('div');
+    benchCard.className = 'comic-card bench-card';
+    const benchTitle = document.createElement('div');
+    benchTitle.className = 'bench-header';
+    benchTitle.innerHTML =
+      '<span class="comic-stamp comic-stamp--gold">دكة البدلاء</span>' +
+      '<span class="bench-count">' + bench.length + ' حلقات</span>';
+    benchCard.appendChild(benchTitle);
+
+    if (bench.length > 0) {
+      const benchList = document.createElement('div');
+      benchList.className = 'bench-list';
+      bench.forEach(function (ep) {
+        benchList.appendChild(
+          buildPitchEpisodeCard(ep, 'بديل', featuredEpisode, isFeaturedReleased)
+        );
+      });
+      benchCard.appendChild(benchList);
+    } else {
+      const emptyBench = document.createElement('p');
+      emptyBench.className = 'bench-empty';
+      emptyBench.textContent =
+        'الدكة جاهزة! مع نشر الحلقة الـ 12 وما بعدها، الحلقات الأقل مشاهدة بتتحول أوتوماتيك هنا على دكة البدلاء.';
+      benchCard.appendChild(emptyBench);
+    }
+
+    sideline.appendChild(benchCard);
+    grid.appendChild(pitch);
+    grid.appendChild(sideline);
   }
 
   /* ==========================================================================
