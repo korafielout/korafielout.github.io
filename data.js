@@ -79,36 +79,36 @@ window.SHOW_DATA = {
   ],
 
   featuredEpisode: {
-    id: 'ep7-ghaly-gullit',
-    title: 'رود خوليت عن حسام غالي: "أكبر فشل في مسيرتي!" | عنده كل حاجة إلا العقلية؟',
+    id: 'ep8-salah-knockout',
+    title: 'اختبار من 4 جولات لصلاح المنتهي: النتيجة 4-0 بالقاضية! | حلبة القاضية بالأرقام',
     badgeBeforeRelease: 'الحلقة الجديدة',
     badgeAfterRelease: 'متاحة الآن',
-    // توقيت القاهرة (+02:00): الثلاثاء 15 ديسمبر 2026 الساعة 10:00 مساءً
-    releaseIso: '2026-12-15T22:00:00+02:00',
-    cover: 'assets/ep7_cover.jpg',
+    // توقيت القاهرة (+02:00): السبت 19 ديسمبر 2026 الساعة 6:00 مساءً
+    releaseIso: '2026-12-19T18:00:00+02:00',
+    cover: 'assets/ep8_cover.jpg',
     links: {
-      youtube: 'https://www.youtube.com/shorts/UThCXtm4WWc',
-      tiktok: 'https://www.tiktok.com/@korafielout/video/7719415105540181300',
-      instagram: 'https://www.instagram.com/p/Dg-aF2Ox42J/',
-      facebook: 'https://www.facebook.com/share/v/1FxUyZbYuU/',
-      x: ''
+      youtube: 'https://www.youtube.com/shorts/nkY0PgOu-dM',
+      tiktok: 'https://www.tiktok.com/@korafielout/video/7720759942147230997',
+      instagram: 'https://www.instagram.com/p/DhItNZNxFdn/',
+      facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
+      x: 'https://x.com/korafielout/status/2134324090550849884'
     },
-    views: { youtube: 105000, tiktok: 86000, instagram: 44800, facebook: 451000, x: 0 },
+    views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
-      'تفكيك شهادة أسطورة البالون دور رود خوليت عن حسام غالي: من أرقام الكابيتانو (464 مباراة مع 6 أندية، 71 مساهمة تهديفية، و64% مراوغات ناجحة في البريميرليج) وتيفو جماهير فاينورد بعد 21 سنة وبراءة معمل كولن الألماني، إلى كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات.',
+      'بعد تصريح واين روني إن صلاح رجله انتهت، دخلناه حلبة اختبار من 4 جولات بالأرقام: مقارنته مع بوكايو ساكا (14 مقابل 12 بمعدل 0.59 مقابل 0.49)، سقوط ليفربول في الجدول بدونه إلى المركز 6 (56 نقطة) ثم المركز 13 (49 نقطة) وأسيست برينتفورد قبل إقالة سلوت، أرقام أجنحة ليفربول الأربعة مكانه (2,669 دقيقة و6 أهداف فقط و0 أمام الكبار)، وصولاً إلى 21 مساهمة في 22 مباراة مع طرابزون سبور.',
     sources: [
-      'The Overlap / Stick to Football Podcast: شهادة رود خوليت الكاملة حول تدريب حسام غالي في فاينورد وتجربة كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات',
-      'Transfermarkt & Premier League Stats: السجل الإجمالي لحسام غالي (464 مباراة مع 6 أندية، 71 مساهمة تهديفية، 31 أسيست مع الأهلي) وأرقام ديربي كاونتي وتوتنهام',
-      'Feyenoord Rotterdam Archives: توثيق تيفو جماهير فاينورد "Geen Genade" (بلا رحمة) بعد 21 عاماً من رحيله',
-      'WADA & DSHS Cologne / USM Penang Lab: ملف فحص عينة المنشطات عام 2010 وبراءة حسام غالي في المعمل الألماني وإيقاف اعتماد المعمل الماليزي',
-      'BBC Sport & Al Ahly Official Archives: وقائع توتنهام وبرمنجهام وأزمة 2009 وشارة القيادة 2015 واستبعاده قبل أمم أفريقيا 2017 وكأس العالم 2018'
+      'تصريح واين روني المصوّر حول تراجع محمد صلاح بدنيّاً',
+      'إحصائيات الدوري الإنجليزي الممتاز (Premier League & FBref): مقارنة مساهمات ومعدلات محمد صلاح وبوكايو ساكا، وأرقام أجنحة ليفربول الأربعة (باركولا، جاكبو، فيكتور مونيوز، نجوموها) ومباراة برينتفورد',
+      'جدول الدوري الإنجليزي الممتاز: حساب تأثير أهداف ومساهمات محمد صلاح على رصيد وترتيب ليفربول',
+      'إحصائيات الدوري التركي الممتاز (Süper Lig & Transfermarkt): سجل محمد صلاح مع طرابزون سبور (21 مساهمة في 22 مباراة أمام جالاتا سراي وبشكتاش وفنربخشة)',
+      'Opta Power Rankings: مقارنة تصنيف الدوري الإنجليزي الممتاز (المركز 1) بالدوري التركي الممتاز (المركز 14)'
     ],
     debate: {
       sectionKicker: 'محكمة الأوت',
       sectionTitle: 'صمّم كارت رأيك للستوري',
-      question: 'شخصية حسام غالي هي اللي صنعت أسطورته بـ 14 بطولة وتيفو بعد 21 سنة.. ولا هي اللي ضيّعت عليه العالمية وكأس العالم؟',
+      question: 'بعد 4 جولات اختبار بالأرقام.. صلاح فعلاً خلّص كورة ولا ليفربول اللي خسره؟',
       defaultName: 'مشاهد من كورة في الأوت',
       handleWatermark: '@korafielout',
       siteUrl: 'korafielout.pages.dev',
@@ -117,12 +117,12 @@ window.SHOW_DATA = {
         {
           id: '1',
           accent: 'gold',
-          label: '1 | صنعت أسطورته (14 بطولة + تيفو)'
+          label: '1 | 4-0 بالقاضية.. ليفربول اللي خسره'
         },
         {
           id: '2',
           accent: 'crimson',
-          label: '2 | ضيّعت العالمية وكأس العالم'
+          label: '2 | الدوري التركي أضعف وفعلاً انتهى'
         }
       ]
     }
@@ -142,10 +142,31 @@ window.SHOW_DATA = {
   },
   episodes: [
     {
+      id: 'ep8-salah-knockout',
+      title: 'اختبار من 4 جولات لصلاح المنتهي: النتيجة 4-0 بالقاضية! | حلبة القاضية بالأرقام',
+      cover: 'assets/ep8_cover.jpg',
+      badge: 'الحلقة الجديدة',
+      links: {
+        youtube: 'https://www.youtube.com/shorts/nkY0PgOu-dM',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7720759942147230997',
+        instagram: 'https://www.instagram.com/p/DhItNZNxFdn/',
+        facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
+        x: 'https://x.com/korafielout/status/2134324090550849884'
+      },
+      views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+      sources: [
+        'تصريح واين روني المصوّر حول تراجع محمد صلاح بدنيّاً',
+        'إحصائيات الدوري الإنجليزي الممتاز (Premier League & FBref): مقارنة مساهمات ومعدلات محمد صلاح وبوكايو ساكا، وأرقام أجنحة ليفربول الأربعة (باركولا، جاكبو، فيكتور مونيوز، نجوموها) ومباراة برينتفورد',
+        'جدول الدوري الإنجليزي الممتاز: حساب تأثير أهداف ومساهمات محمد صلاح على رصيد وترتيب ليفربول',
+        'إحصائيات الدوري التركي الممتاز (Süper Lig & Transfermarkt): سجل محمد صلاح مع طرابزون سبور (21 مساهمة في 22 مباراة أمام جالاتا سراي وبشكتاش وفنربخشة)',
+        'Opta Power Rankings: مقارنة تصنيف الدوري الإنجليزي الممتاز (المركز 1) بالدوري التركي الممتاز (المركز 14)'
+      ]
+    },
+    {
       id: 'ep7-ghaly-gullit',
       title: 'رود خوليت عن حسام غالي: "أكبر فشل في مسيرتي!" | عنده كل حاجة إلا العقلية؟',
       cover: 'assets/ep7_cover.jpg',
-      badge: 'الحلقة الجديدة',
+      badge: 'الأكثر مشاهدة',
       links: {
         youtube: 'https://www.youtube.com/shorts/UThCXtm4WWc',
         tiktok: 'https://www.tiktok.com/@korafielout/video/7719415105540181300',
