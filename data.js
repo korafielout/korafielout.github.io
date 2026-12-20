@@ -93,7 +93,7 @@ window.SHOW_DATA = {
       facebook: 'https://www.facebook.com/share/p/1A2t6hHpfr/',
       x: 'https://x.com/korafielout/status/2134685045373751470'
     },
-    views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+    views: { youtube: 130, tiktok: 36, instagram: 683, facebook: 1400, x: 0 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
@@ -153,7 +153,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/p/1A2t6hHpfr/',
         x: 'https://x.com/korafielout/status/2134685045373751470'
       },
-      views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+      views: { youtube: 130, tiktok: 36, instagram: 683, facebook: 1400, x: 0 },
       sources: [
         'إحصائيات Opta وTransfermarkt: أرقام رافينيا تحت تشافي (20 هدفاً في 87 مباراة) مقابل هانزي فليك (84 هدفاً في 112 مباراة) وكفاءة التسديد',
         'الدوري الإسباني ونادي برشلونة: مباراة برشلونة 3-0 ريال سوسيداد (19 ديسمبر 2026)، هدف الثانية 33 ومعادلة 68 هدفاً لنيمار بالليجا',
@@ -174,7 +174,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
         x: 'https://x.com/korafielout/status/2134324090550849884'
       },
-      views: { youtube: 3500, tiktok: 10900, instagram: 4761, facebook: 26000, x: 0 },
+      views: { youtube: 63000, tiktok: 41900, instagram: 4761, facebook: 130000, x: 0 },
       sources: [
         'تصريح واين روني المصوّر حول تراجع محمد صلاح بدنيّاً',
         'إحصائيات الدوري الإنجليزي الممتاز (Premier League & FBref): مقارنة مساهمات ومعدلات محمد صلاح وبوكايو ساكا، وأرقام أجنحة ليفربول الأربعة (باركولا، جاكبو، فيكتور مونيوز، نجوموها) ومباراة برينتفورد',
@@ -195,7 +195,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1FxUyZbYuU/',
         x: ''
       },
-      views: { youtube: 138000, tiktok: 86700, instagram: 45900, facebook: 452000, x: 0 },
+      views: { youtube: 154000, tiktok: 87100, instagram: 45900, facebook: 453000, x: 0 },
       sources: [
         'The Overlap / Stick to Football Podcast: شهادة رود خوليت الكاملة حول تدريب حسام غالي في فاينورد وتجربة كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات',
         'Transfermarkt & Premier League Stats: السجل الإجمالي لحسام غالي (464 مباراة مع 6 أندية، 71 مساهمة تهديفية، 31 أسيست مع الأهلي) وأرقام ديربي كاونتي وتوتنهام',
@@ -216,7 +216,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/19zCkyLoCt/',
         x: 'https://x.com/korafielout/status/2131784769575006353?a=z_NcCcWVQy4fltVLPw8&s=20'
       },
-      views: { youtube: 1300, tiktok: 1385, instagram: 2526, facebook: 45000, x: 0 },
+      views: { youtube: 1400, tiktok: 1411, instagram: 2526, facebook: 45000, x: 0 },
       sources: [
         'الموقع الرسمي للنادي الأهلي ورابطة الأندية المصرية المحترفة - بيان الإقالة الرسمي فجر 24 نوفمبر 2026 وسجل المباريات الـ 14 الرسمية (11 فوزاً، تعادلان، خسارة واحدة، 30 هدفاً له و9 عليه)',
         '365Scores & Scorehubio - الإحصائيات المتقدمة للجولات التسع بالدوري المصري (هبوط الاستحواذ من 61.20% إلى 48.75% وتراجع الأهداف المتوقعة بنسبة 41% من 1.56 إلى 0.92 و0 فرص خطيرة أمام بيراميدز)',
@@ -237,7 +237,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1V6ZmRBCVw/',
         x: 'https://x.com/korafielout/status/2131058703101034612'
       },
-      views: { youtube: 1600, tiktok: 659, instagram: 2645, facebook: 16000, x: 0 },
+      views: { youtube: 1600, tiktok: 677, instagram: 2645, facebook: 16000, x: 0 },
       sources: [
         'FBref & Premier League Official: إحصائيات الدقائق والأهداف والتمريرات الحاسمة لميدو ومحمد زيدان في الدوريات الأوروبية الخمسة الكبرى والدوري الهولندي والدنماركي',
         'DFB Datencenter & Borussia Dortmund Official: سجل مشاركات وأهداف محمد زيدان في البوندسليجا والمسابقات الألمانية',
@@ -258,7 +258,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1A56by6UEQ/',
         x: 'https://x.com/korafielout/status/2129974550851125337'
       },
-      views: { youtube: 1600, tiktok: 1165, instagram: 1542, facebook: 684, x: 0 },
+      views: { youtube: 1700, tiktok: 1181, instagram: 1542, facebook: 722, x: 0 },
       sources: [
         'FotMob & 365Scores: إحصائيات مباراتي الزمالك أمام الإفريقي التونسي ومولودية الجزائر بدوري أبطال أفريقيا 2026-2027 (الاستحواذ، دقة التمرير، العرضيات، والتشتيتات)',
         'Sofascore: بيانات الأهداف المتوقعة (xG) وتقييمات اللاعبين',
@@ -279,7 +279,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/191qmRg6gh/',
         x: 'https://x.com/korafielout/status/2129251971752415261'
       },
-      views: { youtube: 1300, tiktok: 947, instagram: 1844, facebook: 5700, x: 0 },
+      views: { youtube: 1300, tiktok: 965, instagram: 1844, facebook: 5700, x: 0 },
       sources: [
         'أرشيف الإحصائيات الدولية RSSSF (سجل مباريات وأهداف محمود الخطيب الدولية)',
         'قاعدة بيانات الكرة المصرية (د. طارق سعيد)',
@@ -299,7 +299,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1800, tiktok: 660, instagram: 2040, facebook: 5500, x: 0 },
+      views: { youtube: 1800, tiktok: 669, instagram: 2040, facebook: 5500, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -314,7 +314,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1400, tiktok: 898, instagram: 0, facebook: 0, x: 0 },
+      views: { youtube: 1400, tiktok: 902, instagram: 0, facebook: 0, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -329,7 +329,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1400, tiktok: 131100, instagram: 1689, facebook: 0, x: 0 },
+      views: { youtube: 1400, tiktok: 131300, instagram: 1689, facebook: 0, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -344,7 +344,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1300, tiktok: 0, instagram: 1329, facebook: 0, x: 0 },
+      views: { youtube: 1400, tiktok: 0, instagram: 1329, facebook: 0, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -359,7 +359,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1100, tiktok: 931, instagram: 1474, facebook: 0, x: 0 },
+      views: { youtube: 1100, tiktok: 936, instagram: 1474, facebook: 0, x: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     }
   ],
