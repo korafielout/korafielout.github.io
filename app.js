@@ -296,9 +296,9 @@
           countdownTimer.textContent = formatDuration(remainingMs);
           return false;
         }
-        badgeEl.textContent = ep.badgeAfterRelease || 'متاحة الآن';
+        badgeEl.textContent = ep.badgeBeforeRelease || ep.badgeAfterRelease || 'حلقة استثنائية';
         if (ctaTextEl) ctaTextEl.textContent = ep.ctaAfterRelease || 'شاهد الحلقة الآن';
-        livePillEl.hidden = true;
+        livePillEl.hidden = false;
         countdownBox.hidden = true;
         if (timerHandle) {
           clearInterval(timerHandle);

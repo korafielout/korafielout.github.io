@@ -3070,11 +3070,27 @@ textarea {
 }
 
 .featured-episodes-grid .featured-card--dual {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   height: 100%;
   padding: 16px;
   gap: 14px;
+  border: 2.5px solid rgba(255, 190, 11, 0.72);
+  background:
+    radial-gradient(circle at 80% 0%, rgba(255, 190, 11, 0.16), transparent 55%),
+    linear-gradient(160deg, rgba(33, 22, 52, 0.98) 0%, rgba(12, 9, 20, 0.98) 100%);
+  box-shadow: 0 0 22px rgba(255, 190, 11, 0.18), 5px 5px 0 var(--crimson);
+}
+
+.featured-episodes-grid .featured-card--dual::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold-bright), #fff2b2, var(--crimson));
 }
 
 .featured-episodes-grid .featured-poster-col {
@@ -3105,11 +3121,14 @@ textarea {
   margin-top: auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .featured-episodes-grid .featured-actions .comic-btn {
-  flex: 1 1 160px;
+  flex: 1 1 130px;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  min-height: 38px;
 }
 
 .featured-watch-btn {

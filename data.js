@@ -87,11 +87,11 @@ window.SHOW_DATA = {
     releaseIso: '2026-12-21T00:30:00+02:00',
     cover: 'assets/ep10_cover.jpg',
     links: {
-      youtube: '',
-      tiktok: '',
-      instagram: '',
-      facebook: '',
-      x: ''
+      youtube: 'https://www.youtube.com/shorts/nDObDZSrua4',
+      tiktok: 'https://www.tiktok.com/@korafielout/video/7721514102056635654',
+      instagram: 'https://www.instagram.com/p/DhL9v6FBGqo/',
+      facebook: 'https://www.facebook.com/share/v/1FcDaDfJGF/',
+      x: 'https://x.com/korafielout/status/2134781808503882082'
     },
     views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
@@ -136,11 +136,11 @@ window.SHOW_DATA = {
       releaseIso: '2026-12-21T00:30:00+02:00',
       cover: 'assets/ep10_cover.jpg',
       links: {
-        youtube: '',
-        tiktok: '',
-        instagram: '',
-        facebook: '',
-        x: ''
+        youtube: 'https://www.youtube.com/shorts/nDObDZSrua4',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7721514102056635654',
+        instagram: 'https://www.instagram.com/p/DhL9v6FBGqo/',
+        facebook: 'https://www.facebook.com/share/v/1FcDaDfJGF/',
+        x: 'https://x.com/korafielout/status/2134781808503882082'
       },
       views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
       ctaBeforeRelease: 'اختر المنصة وتابع العرض',
@@ -203,11 +203,11 @@ window.SHOW_DATA = {
       cover: 'assets/ep10_cover.jpg',
       badge: 'حلقة استثنائية',
       links: {
-        youtube: '',
-        tiktok: '',
-        instagram: '',
-        facebook: '',
-        x: ''
+        youtube: 'https://www.youtube.com/shorts/nDObDZSrua4',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7721514102056635654',
+        instagram: 'https://www.instagram.com/p/DhL9v6FBGqo/',
+        facebook: 'https://www.facebook.com/share/v/1FcDaDfJGF/',
+        x: 'https://x.com/korafielout/status/2134781808503882082'
       },
       views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
       sources: [
