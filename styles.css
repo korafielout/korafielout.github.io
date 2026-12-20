@@ -3057,3 +3057,73 @@ textarea {
 .hof-cta-desc {
   color: var(--text-muted) !important;
 }
+
+/* ==========================================================================
+   Dual Featured Episodes Grid (Side-by-side RTL on desktop, stacked mobile)
+   ========================================================================== */
+
+.featured-episodes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.featured-episodes-grid .featured-card--dual {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  gap: 14px;
+}
+
+.featured-episodes-grid .featured-poster-col {
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.featured-episodes-grid .featured-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+}
+
+.featured-episodes-grid .featured-title {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.featured-episodes-grid .featured-summary {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.featured-episodes-grid .featured-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.featured-episodes-grid .featured-actions .comic-btn {
+  flex: 1 1 160px;
+}
+
+.featured-watch-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .featured-episodes-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .featured-episodes-grid .featured-poster-col {
+    max-width: 220px;
+  }
+}

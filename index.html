@@ -32,7 +32,7 @@
       property="og:description"
       content="صفقات، كواليس، وحقائق خارج الخطوط: شاهد أحدث حلقات كورة في الأوت وتابع مصادر الأرقام الموثقة."
     />
-    <meta property="og:image" content="https://korafielout.pages.dev/assets/ep9_cover.jpg" />
+    <meta property="og:image" content="https://korafielout.pages.dev/assets/ep10_cover.jpg" />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="678" />
     <meta property="og:image:alt" content="كورة في الأوت | برنامج تحليل كورة ساخر بالأرقام والكوميكس" />
@@ -45,7 +45,7 @@
       name="twitter:description"
       content="صفقات، كواليس، وحقائق خارج الخطوط: شاهد أحدث حلقات كورة في الأوت وتابع مصادر الأرقام الموثقة."
     />
-    <meta name="twitter:image" content="https://korafielout.pages.dev/assets/ep9_cover.jpg" />
+    <meta name="twitter:image" content="https://korafielout.pages.dev/assets/ep10_cover.jpg" />
 
     <!-- Google Fonts: Cairo (700, 800, 900) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,9 +55,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=26" />
-    <script src="data.js?v=15" defer></script>
-    <script src="app.js?v=17" defer></script>
+    <link rel="stylesheet" href="styles.css?v=27" />
+    <script src="data.js?v=16" defer></script>
+    <script src="app.js?v=18" defer></script>
   </head>
   <body>
     <div class="stadium-bg" aria-hidden="true">
@@ -250,70 +250,14 @@
         </article>
       </section>
 
-      <!-- 2. Featured Episode Card + Smart Countdown -->
+      <!-- 2. Featured Episodes Grid -->
       <section class="section" aria-labelledby="featured-section-title">
         <div class="section-header">
           <span class="section-kicker">الأرشيف الرئيسي</span>
-          <h2 id="featured-section-title" class="section-title">الحلقة المميزة</h2>
+          <h2 id="featured-section-title" class="section-title">الحلقات المميزة</h2>
         </div>
 
-        <article class="comic-card featured-card">
-          <div class="featured-poster-col">
-            <div class="poster-frame poster-frame--featured" data-fallback-title="الحلقة الجديدة">
-              <img
-                id="featured-cover"
-                src="assets/ep9_cover.jpg"
-                alt="غلاف الحلقة التاسعة: رافينيا"
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </div>
-          </div>
-
-          <div class="featured-body">
-            <div class="featured-meta-row">
-              <span id="featured-badge" class="comic-stamp comic-stamp--crimson">الحلقة الجديدة</span>
-              <span id="featured-live-pill" class="live-status-pill" hidden>مباشر الآن</span>
-            </div>
-
-            <h3 id="featured-title" class="featured-title">
-              أسطورة الأهلي.. بس؟! | أرقام الخطيب الحقيقية مع المنتخب
-            </h3>
-
-            <p id="featured-summary" class="featured-summary">
-              الخطيب سجل 24 هدف مع منتخب مصر؟ فصلنا مباريات الأولمبياد عن الفئة الأولى للفيفا، ورجعنا لأرشيف هدف تونس 1977 المنسي.
-            </p>
-
-            <div id="countdown-box" class="countdown-box" aria-live="polite">
-              <span class="countdown-icon" id="countdown-icon" aria-hidden="true"></span>
-              <div class="countdown-copy">
-                <span class="countdown-label">متبقي على عرض الحلقة:</span>
-                <span id="countdown-timer" class="countdown-timer" dir="ltr">00:00:00</span>
-              </div>
-            </div>
-
-            <div class="featured-actions">
-              <button
-                id="featured-watch-btn"
-                type="button"
-                class="comic-btn comic-btn--primary"
-              >
-                <span class="btn-icon" id="featured-play-icon" aria-hidden="true"></span>
-                <span id="featured-cta-text">اختر المنصة وتابع العرض</span>
-              </button>
-
-              <button
-                id="featured-sources-btn"
-                type="button"
-                class="comic-btn comic-btn--cream"
-              >
-                <span class="btn-icon" id="featured-sources-icon" aria-hidden="true"></span>
-                <span>مصادر الأرقام</span>
-              </button>
-            </div>
-          </div>
-        </article>
+        <div id="featured-episodes-grid" class="featured-episodes-grid"></div>
       </section>
 
       <!-- 3. Official Platforms Hub -->

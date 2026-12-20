@@ -147,76 +147,170 @@
     }
   }
 
-  function renderFeaturedEpisode(ep) {
-    if (!ep) return;
+  function renderFeaturedEpisodes(featuredEpisodes, fallbackEpisode) {
+    const grid = document.getElementById('featured-episodes-grid');
+    if (!grid) return;
 
-    const coverEl = document.getElementById('featured-cover');
-    const titleEl = document.getElementById('featured-title');
-    const summaryEl = document.getElementById('featured-summary');
-    const watchBtn = document.getElementById('featured-watch-btn');
-    const sourcesBtn = document.getElementById('featured-sources-btn');
-    const badgeEl = document.getElementById('featured-badge');
-    const livePillEl = document.getElementById('featured-live-pill');
-    const countdownBox = document.getElementById('countdown-box');
-    const countdownTimer = document.getElementById('countdown-timer');
-    const ctaText = document.getElementById('featured-cta-text');
+    const list =
+      Array.isArray(featuredEpisodes) && featuredEpisodes.length > 0
+        ? featuredEpisodes
+        : fallbackEpisode
+          ? [fallbackEpisode]
+          : [];
+    if (list.length === 0) return;
 
-    if (coverEl) {
-      coverEl.src = ep.cover;
-      coverEl.alt = 'غلاف: ' + ep.title;
-      applyImageFallback(coverEl, ep.title);
-    }
-    if (titleEl) titleEl.textContent = ep.title;
-    if (summaryEl) summaryEl.textContent = ep.summary;
+    grid.innerHTML = '';
 
-    if (watchBtn) {
+    list.forEach(function (ep, index) {
+      if (!ep) return;
+
+      const card = document.createElement('article');
+      card.className = 'comic-card featured-card featured-card--dual';
+      card.setAttribute('data-episode-id', ep.id);
+
+      const posterCol = document.createElement('div');
+      posterCol.className = 'featured-poster-col';
+
+      const frame = document.createElement('div');
+      frame.className = 'poster-frame poster-frame--featured';
+      frame.dataset.fallbackTitle = ep.title;
+
+      const img = document.createElement('img');
+      img.src = ep.cover;
+      img.alt = 'غلاف: ' + ep.title;
+      img.loading = 'eager';
+      img.decoding = 'async';
+      if (index === 0) img.setAttribute('fetchpriority', 'high');
+      applyImageFallback(img, ep.title);
+
+      frame.appendChild(img);
+      posterCol.appendChild(frame);
+
+      const body = document.createElement('div');
+      body.className = 'featured-body';
+
+      const metaRow = document.createElement('div');
+      metaRow.className = 'featured-meta-row';
+
+      const badgeEl = document.createElement('span');
+      badgeEl.className = 'comic-stamp comic-stamp--crimson';
+      badgeEl.textContent = ep.badgeBeforeRelease || 'حلقة استثنائية';
+
+      const livePillEl = document.createElement('span');
+      livePillEl.className = 'live-status-pill';
+      livePillEl.textContent = 'متاحة الآن';
+      livePillEl.hidden = true;
+
+      const viewsPillEl = document.createElement('span');
+      viewsPillEl.className = 'views-counter-pill';
+      viewsPillEl.setAttribute('data-featured-views', ep.id);
+      viewsPillEl.hidden = true;
+
+      metaRow.appendChild(badgeEl);
+      metaRow.appendChild(livePillEl);
+      metaRow.appendChild(viewsPillEl);
+
+      const titleEl = document.createElement('h3');
+      titleEl.className = 'featured-title';
+      titleEl.textContent = ep.title;
+
+      const summaryEl = document.createElement('p');
+      summaryEl.className = 'featured-summary';
+      summaryEl.textContent = ep.summary || '';
+
+      const countdownBox = document.createElement('div');
+      countdownBox.className = 'countdown-box';
+      countdownBox.setAttribute('aria-live', 'polite');
+
+      const countdownIcon = document.createElement('span');
+      countdownIcon.className = 'countdown-icon';
+      countdownIcon.setAttribute('aria-hidden', 'true');
+      countdownIcon.innerHTML = ICONS.clock;
+
+      const countdownCopy = document.createElement('div');
+      countdownCopy.className = 'countdown-copy';
+
+      const countdownLabel = document.createElement('span');
+      countdownLabel.className = 'countdown-label';
+      countdownLabel.textContent = 'متبقي على عرض الحلقة:';
+
+      const countdownTimer = document.createElement('span');
+      countdownTimer.className = 'countdown-timer';
+      countdownTimer.dir = 'ltr';
+      countdownTimer.textContent = '00:00:00';
+
+      countdownCopy.appendChild(countdownLabel);
+      countdownCopy.appendChild(countdownTimer);
+      countdownBox.appendChild(countdownIcon);
+      countdownBox.appendChild(countdownCopy);
+
+      const actions = document.createElement('div');
+      actions.className = 'featured-actions';
+
+      const watchBtn = document.createElement('button');
+      watchBtn.type = 'button';
+      watchBtn.className = 'comic-btn comic-btn--primary featured-watch-btn';
+      watchBtn.innerHTML =
+        '<span class="btn-icon" aria-hidden="true">' +
+        ICONS.play +
+        '</span><span class="featured-cta-text">' +
+        (ep.ctaBeforeRelease || 'اختر المنصة وتابع العرض') +
+        '</span>';
       watchBtn.addEventListener('click', function () {
         openWatchModal(ep);
       });
-    }
 
-    if (sourcesBtn) {
+      const sourcesBtn = document.createElement('button');
+      sourcesBtn.type = 'button';
+      sourcesBtn.className = 'comic-btn comic-btn--cream';
+      sourcesBtn.innerHTML =
+        '<span class="btn-icon" aria-hidden="true">' + ICONS.archive + '</span><span>مصادر الأرقام</span>';
       sourcesBtn.addEventListener('click', function () {
         openSourcesModal(ep.title, ep.sources || []);
       });
-    }
 
-    const targetMs = Date.parse(ep.releaseIso);
+      actions.appendChild(watchBtn);
+      actions.appendChild(sourcesBtn);
 
-    function updateCountdownState() {
-      const nowMs = Date.now();
-      const remainingMs = Number.isFinite(targetMs) ? targetMs - nowMs : 0;
+      body.appendChild(metaRow);
+      body.appendChild(titleEl);
+      body.appendChild(summaryEl);
+      body.appendChild(countdownBox);
+      body.appendChild(actions);
 
-      if (remainingMs > 0) {
-        if (badgeEl) badgeEl.textContent = ep.badgeBeforeRelease || 'الحلقة الجديدة';
-        if (ctaText) ctaText.textContent = ep.ctaBeforeRelease || 'اختر المنصة وتابع العرض';
-        if (livePillEl) livePillEl.hidden = true;
-        if (countdownBox) countdownBox.hidden = false;
-        if (countdownTimer) countdownTimer.textContent = formatDuration(remainingMs);
-        return false;
+      card.appendChild(posterCol);
+      card.appendChild(body);
+      grid.appendChild(card);
+
+      const ctaTextEl = watchBtn.querySelector('.featured-cta-text');
+      const targetMs = Date.parse(ep.releaseIso);
+      let timerHandle = null;
+
+      function updateState() {
+        const remainingMs = Number.isFinite(targetMs) ? targetMs - Date.now() : 0;
+        if (remainingMs > 0) {
+          badgeEl.textContent = ep.badgeBeforeRelease || 'حلقة استثنائية';
+          if (ctaTextEl) ctaTextEl.textContent = ep.ctaBeforeRelease || 'اختر المنصة وتابع العرض';
+          livePillEl.hidden = true;
+          countdownBox.hidden = false;
+          countdownTimer.textContent = formatDuration(remainingMs);
+          return false;
+        }
+        badgeEl.textContent = ep.badgeAfterRelease || 'متاحة الآن';
+        if (ctaTextEl) ctaTextEl.textContent = ep.ctaAfterRelease || 'شاهد الحلقة الآن';
+        livePillEl.hidden = true;
+        countdownBox.hidden = true;
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+        return true;
       }
 
-      if (badgeEl) badgeEl.textContent = ep.badgeAfterRelease || 'متاحة الآن';
-      if (ctaText) ctaText.textContent = ep.ctaAfterRelease || 'شاهد الحلقة الآن';
-      if (livePillEl) livePillEl.hidden = false;
-      if (countdownBox) countdownBox.hidden = true;
-
-      const archiveFeaturedBadge = document.querySelector('[data-episode-badge="' + ep.id + '"]');
-      if (archiveFeaturedBadge) {
-        archiveFeaturedBadge.textContent = ep.badgeAfterRelease || 'متاحة الآن';
+      if (!updateState()) {
+        timerHandle = setInterval(updateState, 1000);
       }
-
-      if (countdownInterval) {
-        clearInterval(countdownInterval);
-        countdownInterval = null;
-      }
-      return true;
-    }
-
-    const isReleased = updateCountdownState();
-    if (!isReleased) {
-      countdownInterval = setInterval(updateCountdownState, 1000);
-    }
+    });
   }
 
   function renderPlatforms(platforms) {
@@ -2045,22 +2139,11 @@
   function applyEpisodeViewsMap(viewsMap, featuredEpisode) {
     if (!viewsMap || typeof viewsMap !== 'object') return;
 
-    if (featuredEpisode && featuredEpisode.id && viewsMap[featuredEpisode.id]) {
-      const featuredMeta = document.querySelector('.featured-meta-row');
-      if (featuredMeta) {
-        let featuredPill = document.getElementById('featured-views-pill');
-        if (!featuredPill) {
-          featuredPill = document.createElement('span');
-          featuredPill.id = 'featured-views-pill';
-          featuredPill.className = 'views-counter-pill';
-          featuredPill.hidden = true;
-          featuredMeta.appendChild(featuredPill);
-        }
-        updateViewsPillElement(featuredPill, viewsMap[featuredEpisode.id]);
-      }
-    }
-
     Object.keys(viewsMap).forEach(function (epId) {
+      const featuredPill = document.querySelector('[data-featured-views="' + epId + '"]');
+      if (featuredPill) {
+        updateViewsPillElement(featuredPill, viewsMap[epId]);
+      }
       const archivePill = document.querySelector('[data-episode-views="' + epId + '"]');
       if (archivePill) {
         updateViewsPillElement(archivePill, viewsMap[epId]);
@@ -2533,7 +2616,7 @@
     initStaticIcons();
     renderBrand(data.brand);
     renderUpcomingTrailer(data.upcomingTrailer);
-    renderFeaturedEpisode(data.featuredEpisode);
+    renderFeaturedEpisodes(data.featuredEpisodes, data.featuredEpisode);
     const refreshOpinionFn = setupOpinionGenerator(data.featuredEpisode, data.brand);
     renderPlatforms(data.platforms);
     renderEpisodes(data.episodes, data.featuredEpisode);
