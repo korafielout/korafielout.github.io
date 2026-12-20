@@ -312,78 +312,6 @@
         </article>
       </section>
 
-      <!-- 2.5 Interactive Story Opinion Card Generator -->
-      <section id="opinion-section" class="section" aria-labelledby="opinion-section-title">
-        <div class="section-header">
-          <span id="opinion-kicker" class="section-kicker">محكمة الأوت</span>
-          <h2 id="opinion-section-title" class="section-title">صمّم كارت رأيك للستوري</h2>
-        </div>
-
-        <div class="comic-card opinion-card">
-          <div class="opinion-controls">
-            <span class="comic-stamp comic-stamp--gold">اختر موقفك</span>
-            <h3 id="opinion-question" class="opinion-question">
-              رأيك بصراحة في أرقام الخطيب مع المنتخب؟
-            </h3>
-
-            <div
-              id="opinion-choices"
-              class="opinion-choices"
-              role="radiogroup"
-              aria-labelledby="opinion-question"
-            ></div>
-
-            <div id="debate-live-poll" class="live-poll-box" hidden>
-              <div class="live-poll-head">
-                <button id="debate-vote-btn" type="button" class="comic-btn comic-btn--gold live-vote-btn">
-                  سجّل صوتك في محكمة الأوت
-                </button>
-                <span id="debate-total-votes" class="live-poll-total"></span>
-              </div>
-              <div id="debate-poll-bars" class="live-poll-bars"></div>
-              <p id="debate-vote-feedback" class="opinion-feedback" role="status" aria-live="polite" hidden></p>
-            </div>
-
-            <div class="form-field opinion-name-field">
-              <label for="opinion-name-input" class="opinion-label">اسمك أو لقبك على الكارت (اختياري)</label>
-              <input
-                id="opinion-name-input"
-                type="text"
-                class="form-input"
-                maxlength="36"
-                placeholder="اكتب اسمك أو لقبك (مثال: أحمد)"
-              />
-            </div>
-
-            <div class="opinion-actions">
-              <button id="download-opinion-btn" type="button" class="comic-btn comic-btn--primary">
-                <span class="btn-icon" id="opinion-download-icon" aria-hidden="true"></span>
-                <span>تحميل الكارت للستوري (PNG)</span>
-              </button>
-
-              <button id="share-opinion-btn" type="button" class="comic-btn comic-btn--cream">
-                <span class="btn-icon" id="opinion-share-icon" aria-hidden="true"></span>
-                <span id="share-opinion-label">نسخ رابط الموقع</span>
-              </button>
-            </div>
-
-            <p id="opinion-feedback" class="opinion-feedback" role="status" aria-live="polite" hidden></p>
-          </div>
-
-          <div class="opinion-preview-col">
-            <div class="opinion-preview-frame">
-              <canvas
-                id="opinion-canvas"
-                width="1080"
-                height="1920"
-                aria-label="معاينة كارت رأيك للستوري"
-              ></canvas>
-            </div>
-            <span class="opinion-preview-caption">معاينة حية بمقاس الستوري 1080x1920</span>
-          </div>
-        </div>
-      </section>
-
       <!-- 3. Official Platforms Hub -->
       <section class="section" aria-labelledby="platforms-section-title">
         <div class="section-header">
@@ -402,6 +330,17 @@
         </div>
 
         <div id="episodes-grid" class="episodes-grid"></div>
+      </section>
+
+      <!-- 4.5 Hall of Fame Section (with integrated Suggest Episode CTA) -->
+      <section id="hall-of-fame-section" class="section" aria-labelledby="hof-section-title">
+        <div class="section-header">
+          <span class="section-kicker">فريق الإعداد من الجمهور</span>
+          <h2 id="hof-section-title" class="section-title">لوحة شرف الكشّافين</h2>
+          <p class="section-subtitle">أبطال اقترحوا علينا مواضيع واتحولت لحلقات رسمية في البرنامج</p>
+        </div>
+
+        <div id="hall-of-fame-grid" class="hof-grid"></div>
       </section>
     </main>
 
