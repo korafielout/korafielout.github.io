@@ -87,11 +87,11 @@ window.SHOW_DATA = {
     releaseIso: '2026-12-20T18:00:00+02:00',
     cover: 'assets/ep9_cover.jpg',
     links: {
-      youtube: '',
-      tiktok: '',
-      instagram: '',
-      facebook: '',
-      x: ''
+      youtube: 'https://www.youtube.com/shorts/LL32cH1HoEw',
+      tiktok: 'https://www.tiktok.com/@korafielout/video/7721304843138256148?is_from_webapp=1&sender_device=pc',
+      instagram: 'https://www.instagram.com/reel/DhLSiCxh4eF/?knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+      facebook: 'https://www.facebook.com/share/p/1A2t6hHpfr/',
+      x: 'https://x.com/korafielout/status/2134685045373751470'
     },
     views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
@@ -147,11 +147,11 @@ window.SHOW_DATA = {
       cover: 'assets/ep9_cover.jpg',
       badge: 'حلقة استثنائية',
       links: {
-        youtube: '',
-        tiktok: '',
-        instagram: '',
-        facebook: '',
-        x: ''
+        youtube: 'https://www.youtube.com/shorts/LL32cH1HoEw',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7721304843138256148?is_from_webapp=1&sender_device=pc',
+        instagram: 'https://www.instagram.com/reel/DhLSiCxh4eF/?knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+        facebook: 'https://www.facebook.com/share/p/1A2t6hHpfr/',
+        x: 'https://x.com/korafielout/status/2134685045373751470'
       },
       views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
       sources: [
