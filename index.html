@@ -55,9 +55,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=23" />
+    <link rel="stylesheet" href="styles.css?v=24" />
     <script src="data.js?v=13" defer></script>
-    <script src="app.js?v=16" defer></script>
+    <script src="app.js?v=17" defer></script>
   </head>
   <body>
     <div class="stadium-bg" aria-hidden="true">
@@ -135,10 +135,6 @@
         <div class="stat-tile">
           <span class="stat-label">عدد الحلقات</span>
           <strong id="stat-total-episodes" class="stat-value" dir="ltr">—</strong>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-label">كشّافو البرنامج</span>
-          <strong id="stat-total-scouts" class="stat-value" dir="ltr">—</strong>
         </div>
         <div class="stat-tile stat-tile--schedule">
           <span class="stat-label">مواعيد الحلقات</span>
@@ -388,24 +384,6 @@
         </div>
       </section>
 
-      <!-- 2.7 Next Episode Audience Vote -->
-      <section id="next-episode-vote-section" class="section" aria-labelledby="next-vote-title" hidden>
-        <div class="section-header">
-          <span id="next-vote-kicker" class="section-kicker">اختيار الجمهور</span>
-          <h2 id="next-vote-title" class="section-title">صوّت للحلقة الجاية</h2>
-          <p id="next-vote-subtitle" class="section-subtitle"></p>
-        </div>
-
-        <div class="comic-card next-vote-card">
-          <div class="next-vote-head">
-            <span id="next-vote-schedule-badge" class="comic-stamp comic-stamp--crimson"></span>
-            <span id="next-vote-total" class="live-poll-total"></span>
-          </div>
-          <div id="next-vote-options" class="next-vote-options"></div>
-          <p id="next-vote-feedback" class="opinion-feedback" role="status" aria-live="polite" hidden></p>
-        </div>
-      </section>
-
       <!-- 3. Official Platforms Hub -->
       <section class="section" aria-labelledby="platforms-section-title">
         <div class="section-header">
@@ -424,17 +402,6 @@
         </div>
 
         <div id="episodes-grid" class="episodes-grid"></div>
-      </section>
-
-      <!-- 4.5 Hall of Fame Section (with integrated Suggest Episode CTA) -->
-      <section id="hall-of-fame-section" class="section" aria-labelledby="hof-section-title">
-        <div class="section-header">
-          <span class="section-kicker">فريق الإعداد من الجمهور</span>
-          <h2 id="hof-section-title" class="section-title">لوحة شرف الكشّافين</h2>
-          <p class="section-subtitle">أبطال اقترحوا علينا مواضيع واتحولت لحلقات رسمية في البرنامج</p>
-        </div>
-
-        <div id="hall-of-fame-grid" class="hof-grid"></div>
       </section>
     </main>
 
@@ -456,6 +423,10 @@
           <button id="copy-email-btn" type="button" class="comic-btn comic-btn--dark">
             <span class="btn-icon" id="footer-copy-icon" aria-hidden="true"></span>
             <span id="copy-email-text" dir="ltr">korafielout@gmail.com</span>
+          </button>
+
+          <button id="footer-suggest-btn" type="button" class="comic-btn comic-btn--cream">
+            <span>اقترح موضوع الحلقة الجاية</span>
           </button>
         </div>
 

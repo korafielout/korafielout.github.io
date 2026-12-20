@@ -2540,6 +2540,12 @@
     renderHallOfFame(data.hallOfFame, data.brand, data.episodes, data.featuredEpisode);
     setupModals(data.brand);
     setupCopyEmail(data.brand);
+    const footerSuggestBtn = document.getElementById('footer-suggest-btn');
+    if (footerSuggestBtn) {
+      footerSuggestBtn.addEventListener('click', function () {
+        openSuggestFlow(data.brand);
+      });
+    }
     setupThemePlayer(data.themeAudio);
     setupLiveViewsCounter(data);
     setupLivePolls(data);
