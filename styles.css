@@ -3071,8 +3071,33 @@ textarea {
 
 .featured-episodes-grid:has(.featured-card--dual:only-child) {
   grid-template-columns: 1fr;
-  max-width: 720px;
+  max-width: 920px;
   margin: 0 auto;
+}
+
+@media (min-width: 760px) {
+  .featured-episodes-grid:has(.featured-card--dual:only-child) .featured-card--dual {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+    padding: 22px;
+  }
+
+  .featured-episodes-grid:has(.featured-card--dual:only-child) .featured-poster-col {
+    flex: 0 0 245px;
+    margin: 0;
+  }
+
+  .bench-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .hof-cta-card {
+    grid-column: 1 / -1;
+  }
 }
 
 .featured-episodes-grid .featured-card--dual {
