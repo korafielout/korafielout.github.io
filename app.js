@@ -417,15 +417,55 @@
     } catch (_) {}
   }
 
+  function computeEpisodeOvr(ep) {
+    const views = getEpisodeTotalViews(ep);
+    const stats = ep && ep.stats && typeof ep.stats === 'object' ? ep.stats : null;
+    const engagement = stats
+      ? Math.max(0, Number(stats.likes) || 0) +
+        Math.max(0, Number(stats.comments) || 0) * 2 +
+        Math.max(0, Number(stats.shares) || 0) * 3 +
+        Math.max(0, Number(stats.saves) || 0) * 3
+      : 0;
+
+    let ovr = 64;
+    if (views >= 500000) {
+      ovr = 95 + Math.min(4, Math.floor((views - 500000) / 150000));
+    } else if (views >= 200000) {
+      ovr = 90 + Math.min(4, Math.floor((views - 200000) / 75000));
+    } else if (views >= 50000) {
+      ovr = 84 + Math.min(5, Math.floor((views - 50000) / 30000));
+    } else if (views >= 10000) {
+      ovr = 78 + Math.min(5, Math.floor((views - 10000) / 8000));
+    } else if (views >= 3000) {
+      ovr = 72 + Math.min(5, Math.floor((views - 3000) / 1400));
+    } else if (views > 0) {
+      ovr = 66 + Math.min(5, Math.floor(views / 600));
+    }
+
+    if (engagement >= 5000) ovr = Math.min(99, ovr + 1);
+    const tier = ovr >= 90 ? 'icon' : ovr >= 80 ? 'gold' : ovr >= 70 ? 'silver' : 'bronze';
+    return { ovr: ovr, tier: tier };
+  }
+
   function buildPitchEpisodeCard(ep, posLabel, featuredEpisode, isFeaturedReleased, isMotm) {
+    const rating = computeEpisodeOvr(ep);
     const card = document.createElement('article');
-    card.className = 'comic-card pitch-player-card' + (isMotm ? ' pitch-player-card--motm' : '');
+    card.className =
+      'comic-card pitch-player-card pitch-card--' +
+      rating.tier +
+      (isMotm ? ' pitch-player-card--motm' : '');
     card.setAttribute('data-ep-id', ep.id);
 
-    const posChip = document.createElement('span');
-    posChip.className = 'pos-chip';
-    posChip.textContent = posLabel;
-    card.appendChild(posChip);
+    const ovrChip = document.createElement('span');
+    ovrChip.className = 'ovr-chip';
+    ovrChip.title = 'تقييم الحلقة (OVR): ' + rating.ovr + ' من 99';
+    ovrChip.innerHTML =
+      '<span class="ovr-chip-num">' +
+      rating.ovr +
+      '</span><span class="ovr-chip-pos">' +
+      posLabel +
+      '</span>';
+    card.appendChild(ovrChip);
 
     if (isMotm) {
       const motmChip = document.createElement('span');

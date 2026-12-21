@@ -3100,6 +3100,98 @@ textarea {
   }
 }
 
+/* ==========================================================================
+   FIFA-Style Episode OVR Badge & Card Tiers (Icon / Gold / Silver / Bronze)
+   ========================================================================== */
+
+.ovr-chip {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 6px;
+  z-index: 4;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 2px 5px;
+  border-radius: 7px;
+  border: 1.5px solid var(--ink);
+  font-weight: 900;
+  line-height: 1.05;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+.ovr-chip-num {
+  font-size: 0.92rem;
+  direction: ltr;
+}
+
+.ovr-chip-pos {
+  font-size: 0.5rem;
+  opacity: 0.92;
+}
+
+.pitch-card--icon {
+  border-color: #ffe58f !important;
+  box-shadow: 0 0 18px rgba(255, 224, 102, 0.45), 4px 4px 0 var(--ink) !important;
+}
+
+.pitch-card--icon .ovr-chip {
+  background: linear-gradient(135deg, #fff5c2, #ffbe0b);
+  color: #111;
+}
+
+.pitch-card--gold {
+  border-color: rgba(245, 166, 35, 0.85);
+}
+
+.pitch-card--gold .ovr-chip {
+  background: linear-gradient(135deg, #f6c453, #d99b1e);
+  color: #111;
+}
+
+.pitch-card--silver {
+  border-color: rgba(203, 213, 225, 0.72);
+}
+
+.pitch-card--silver .ovr-chip {
+  background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+  color: #0f172a;
+}
+
+.pitch-card--bronze {
+  border-color: rgba(205, 127, 50, 0.72);
+}
+
+.pitch-card--bronze .ovr-chip {
+  background: linear-gradient(135deg, #d89b6a, #9a5b2c);
+  color: #fff;
+}
+
+.pitch-player-card .pos-chip {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .ovr-chip {
+    top: 3px;
+    inset-inline-start: 3px;
+    min-width: 24px;
+    padding: 1px 3px;
+    border-radius: 5px;
+    border-width: 1px;
+  }
+
+  .ovr-chip-num {
+    font-size: 0.68rem;
+  }
+
+  .ovr-chip-pos {
+    font-size: 0.4rem;
+  }
+}
+
 .featured-episodes-grid .featured-card--dual {
   position: relative;
   overflow: hidden;
@@ -3151,15 +3243,33 @@ textarea {
 .featured-episodes-grid .featured-actions {
   margin-top: auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .featured-episodes-grid .featured-actions .comic-btn {
-  flex: 1 1 130px;
-  padding: 9px 12px;
-  font-size: 0.84rem;
-  min-height: 38px;
+  width: 100%;
+  flex: none;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  min-height: 44px;
+  border-radius: 12px;
+}
+
+.featured-episodes-grid .featured-actions .comic-btn--primary {
+  box-shadow: 0 4px 14px rgba(255, 190, 11, 0.28), 3px 3px 0 var(--ink);
+}
+
+@media (min-width: 560px) {
+  .featured-episodes-grid .featured-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .featured-episodes-grid .featured-actions .comic-btn {
+    flex: 1 1 0;
+    width: auto;
+  }
 }
 
 .featured-watch-btn {
