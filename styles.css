@@ -3169,133 +3169,8 @@ textarea {
   color: #fff;
 }
 
-/* ==========================================================================
-   True FIFA / EA FC Shield Card Silhouette on Pitch
-   ========================================================================== */
-
-.pitch-player-card {
-  position: relative;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 52px 12px 44px !important;
-  clip-path: polygon(
-    50% 0%,
-    76% 2%,
-    94% 6%,
-    100% 10%,
-    100% 88%,
-    84% 94%,
-    50% 100%,
-    16% 94%,
-    0% 88%,
-    0% 10%,
-    6% 6%,
-    24% 2%
-  );
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
-}
-
-.pitch-player-card:hover {
-  transform: translateY(-4px) scale(1.03);
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
-}
-
-.pitch-card--icon {
-  background:
-    radial-gradient(circle at 78% 18%, rgba(255, 215, 102, 0.45), transparent 50%),
-    linear-gradient(155deg, #ffffff 0%, #f7efe0 48%, #e4cfa1 100%) !important;
-  color: #3a2d12 !important;
-}
-
-.pitch-card--gold {
-  background:
-    radial-gradient(circle at 78% 18%, rgba(255, 245, 190, 0.5), transparent 50%),
-    linear-gradient(155deg, #fbe285 0%, #e7b844 52%, #b98217 100%) !important;
-  color: #241905 !important;
-}
-
-.pitch-card--silver {
-  background:
-    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.55), transparent 50%),
-    linear-gradient(155deg, #f8fafc 0%, #cbd5e1 52%, #8b9bb0 100%) !important;
-  color: #0f172a !important;
-}
-
-.pitch-card--bronze {
-  background:
-    radial-gradient(circle at 78% 18%, rgba(255, 210, 170, 0.45), transparent 50%),
-    linear-gradient(155deg, #e7b589 0%, #c17e45 55%, #7c471f 100%) !important;
-  color: #1f1106 !important;
-}
-
-.pitch-player-card .ovr-chip {
-  top: 14px;
-  inset-inline-start: 14px;
-  z-index: 6;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  color: inherit !important;
-  padding: 0 !important;
-  min-width: auto !important;
-}
-
-.pitch-player-card .ovr-chip-num {
-  font-size: 1.35rem;
-  font-weight: 900;
-  line-height: 0.95;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-.pitch-player-card .ovr-chip-pos {
-  font-size: 0.58rem;
-  font-weight: 900;
-  opacity: 0.9;
-}
-
-.pitch-player-card .pitch-poster-wrap {
-  position: relative;
-  z-index: 1;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1.5px solid rgba(0, 0, 0, 0.25);
-}
-
-.pitch-player-card .pitch-player-title {
-  color: inherit !important;
-  font-weight: 900;
-  text-align: center;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.16);
-  padding-bottom: 4px;
-}
-
-.pitch-player-card .pitch-views-pill {
-  align-self: center;
-  background: rgba(0, 0, 0, 0.14) !important;
-  border: 1px solid rgba(0, 0, 0, 0.22) !important;
-  color: inherit !important;
-  box-shadow: none !important;
-}
-
-.pitch-player-card .heat-chip {
-  align-self: center;
-  background: rgba(0, 0, 0, 0.12);
-  border-color: rgba(0, 0, 0, 0.22);
-  color: inherit;
-}
-
-.pitch-player-card .pitch-badge {
+.pitch-player-card .pos-chip {
   display: none;
-}
-
-.pitch-player-card .motm-chip {
-  top: 16px;
-  inset-inline-end: 10px;
-  z-index: 6;
-  font-size: 0.58rem;
-  padding: 2px 6px;
 }
 
 .bench-list {
@@ -3306,38 +3181,29 @@ textarea {
 }
 
 @media (max-width: 759px) {
-  .pitch-player-card {
-    padding: 32px 5px 18px !important;
+  .ovr-chip {
+    top: 3px;
+    inset-inline-start: 3px;
+    min-width: 24px;
+    padding: 1px 3px;
+    border-radius: 5px;
+    border-width: 1px;
   }
 
-  .pitch-player-card .ovr-chip {
-    top: 7px;
-    inset-inline-start: 7px;
+  .ovr-chip-num {
+    font-size: 0.68rem;
   }
 
-  .pitch-player-card .ovr-chip-num {
-    font-size: 0.85rem;
-  }
-
-  .pitch-player-card .ovr-chip-pos {
-    font-size: 0.42rem;
+  .ovr-chip-pos {
+    font-size: 0.4rem;
   }
 
   .pitch-player-card .pitch-player-title {
-    font-size: 0.56rem;
-    line-height: 1.28;
-    max-height: 2.56em;
+    font-size: 0.58rem;
+    line-height: 1.25;
+    max-height: 2.5em;
     overflow: hidden;
     -webkit-line-clamp: 2;
-    padding-bottom: 0;
-  }
-
-  .pitch-player-card .motm-chip {
-    top: 7px;
-    inset-inline-end: 6px;
-    transform: none;
-    font-size: 0.42rem;
-    padding: 1px 4px;
   }
 }
 
