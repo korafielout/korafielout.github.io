@@ -79,37 +79,37 @@ window.SHOW_DATA = {
   ],
 
   featuredEpisode: {
-    id: 'ep9-raphinha',
-    title: 'رافينيا: طردوه من الـ 30.. فرد وسابق ميسي بـ 7 أهداف!',
-    badgeBeforeRelease: 'حلقة استثنائية',
+    id: 'ep11-amr-zaki',
+    title: 'عمرو زكي: أسطورة الـ 63 يوم ولغز الـ 250 مليون',
+    badgeBeforeRelease: 'كشف حساب بالأرقام',
     badgeAfterRelease: 'متاحة الآن',
-    // توقيت القاهرة (+02:00): الأحد 20 ديسمبر 2026
-    releaseIso: '2026-12-20T18:00:00+02:00',
-    cover: 'assets/ep9_cover.jpg',
+    // توقيت القاهرة (+02:00): الثلاثاء 22 ديسمبر 2026
+    releaseIso: '2026-12-22T18:00:00+02:00',
+    cover: 'assets/ep11-amr-zaki.webp',
     links: {
-      youtube: 'https://www.youtube.com/shorts/LL32cH1HoEw',
-      tiktok: 'https://www.tiktok.com/@korafielout/video/7721304843138256148?is_from_webapp=1&sender_device=pc',
-      instagram: 'https://www.instagram.com/reel/DhLSiCxh4eF/?knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
-      facebook: 'https://www.facebook.com/share/p/1A2t6hHpfr/',
-      x: 'https://x.com/korafielout/status/2134685045373751470'
+      youtube: 'https://youtube.com/shorts/ABQRjbaP0R0',
+      tiktok: 'https://www.tiktok.com/@korafielout/video/7722153967190379796',
+      instagram: 'https://www.instagram.com/p/DhQZ-40B-XV/',
+      facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
+      x: 'https://x.com/korafielout/status/2135405709806473634'
     },
-    views: { youtube: 51000, tiktok: 981, instagram: 143000, facebook: 117000, x: 0 },
-    stats: { likes: 3200, comments: 26, shares: 11 },
+    views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
-      'من الزحف على ركبتيه للنجاة من الهبوط مع ليدز يونايتد، وواقعة طباعة اسم نيكو ويليامز على قميصه رقم 11، واستبعاده من قائمة أفضل 30 لاعباً في البالون دور 2026 بعد غيابه 24 مباراة للإصابة.. إلى تحوّله تحت قيادة هانزي فليك لقائد ومهاجم رقم 9 بـ 84 هدفاً في 112 مباراة و29 هدفاً في 22 مباراة هذا الموسم، مع لغزين قد يهددان حلمه بالكرة الذهبية 2027.',
+      'رجع قبل ماتش ليفربول بـ 24 ساعة وقال لستيف بروس "زكي محتاج إجازة"، وتاني يوم هزّ أنفيلد بثنائية! لكن بالأرقام: أهدافه من اللعب المفتوح في إنجلترا خلصت في 63 يوم، وقصة الـ 250 مليون إسترليني طلعت غلطة ترجمة ضربت الرقم في 9.',
     sources: [
-      'إحصائيات Opta وTransfermarkt: أرقام رافينيا تحت تشافي (20 هدفاً في 87 مباراة) مقابل هانزي فليك (84 هدفاً في 112 مباراة) وكفاءة التسديد',
-      'الدوري الإسباني ونادي برشلونة: مباراة برشلونة 3-0 ريال سوسيداد (19 ديسمبر 2026)، هدف الثانية 33 ومعادلة 68 هدفاً لنيمار بالليجا',
-      'مجلة فرانس فوتبول (Ballon d\'Or): المركز الخامس في 2025 بـ 620 نقطة والاستبعاد من قائمة أفضل 30 لاعباً في سبتمبر 2026',
-      'المؤتمرات الصحفية الرسمية (Diario AS وبرشلونة): تصريحات لويس جارسيا ورافينيا وهانزي فليك',
-      'أرشيف الدوري الإنجليزي الممتاز: نجاة ليدز يونايتد بالمركز 17 بفارق 3 نقاط (مايو 2022)'
+      'FBref (إحصاءات عمرو زكي الرسمية): https://fbref.com/en/players/fb1fca2e/Amr-Zaki',
+      'LFChistory (أرشيف ليفربول 3-2 ويجان، 18 أكتوبر 2008): https://www.lfchistory.net/games/5126',
+      'RSSSF (السجل الدولي لعمرو زكي مع منتخب مصر): https://www.rsssf.org/miscellaneous/amrzaki-intlg.html',
+      'بودكاست The Good, The Bad & The Football (شهادة ستيف بروس): https://www.youtube.com/watch?v=oZw44izU92I',
+      'The Guardian (تصريح ستيف بروس، 3 أبريل 2009): https://www.theguardian.com/football/2009/apr/03/steve-bruce-amr-zaki-wigan-athletic',
+      'Planet Football (تفكيك رقم الـ 250 مليون جنيه): https://www.planetfootball.com/nostalgia/amr-zaki-from-better-than-messi-to-worse-than-mido'
     ],
     debate: {
       sectionKicker: 'محكمة الأوت',
       sectionTitle: 'صمّم كارت رأيك للستوري',
-      question: 'رافينيا فعلاً أحسن لاعب في العالم والبالون دور 2027 بتاعته.. ولا الإصابات هيكون ليها رأي تاني؟',
+      question: 'محكمة الأوت: مين اللي ضيّع مسيرة عمرو زكي؟',
       defaultName: 'مشاهد من كورة في الأوت',
       handleWatermark: '@korafielout',
       siteUrl: 'korafielout.pages.dev',
@@ -118,43 +118,43 @@ window.SHOW_DATA = {
         {
           id: '1',
           accent: 'gold',
-          label: 'أحسن لاعب في العالم والبالون دور بتاعته'
+          label: 'عقليته وعدم احترافيته'
         },
         {
           id: '2',
           accent: 'crimson',
-          label: 'الإصابات هيكون ليها رأي تاني'
+          label: 'إدارة الزمالك وإصابة ركبته'
         }
       ]
     }
   },
   featuredEpisodes: [
     {
-      id: 'ep9-raphinha',
-      title: 'رافينيا: طردوه من الـ 30.. فرد وسابق ميسي بـ 7 أهداف!',
-      badgeBeforeRelease: 'حلقة استثنائية',
+      id: 'ep11-amr-zaki',
+      title: 'عمرو زكي: أسطورة الـ 63 يوم ولغز الـ 250 مليون',
+      badgeBeforeRelease: 'كشف حساب بالأرقام',
       badgeAfterRelease: 'متاحة الآن',
-      releaseIso: '2026-12-20T18:00:00+02:00',
-      cover: 'assets/ep9_cover.jpg',
+      releaseIso: '2026-12-22T18:00:00+02:00',
+      cover: 'assets/ep11-amr-zaki.webp',
       links: {
-        youtube: 'https://www.youtube.com/shorts/LL32cH1HoEw',
-        tiktok: 'https://www.tiktok.com/@korafielout/video/7721304843138256148?is_from_webapp=1&sender_device=pc',
-        instagram: 'https://www.instagram.com/reel/DhLSiCxh4eF/?knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
-        facebook: 'https://www.facebook.com/share/p/1A2t6hHpfr/',
-        x: 'https://x.com/korafielout/status/2134685045373751470'
+        youtube: 'https://youtube.com/shorts/ABQRjbaP0R0',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7722153967190379796',
+        instagram: 'https://www.instagram.com/p/DhQZ-40B-XV/',
+        facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
+        x: 'https://x.com/korafielout/status/2135405709806473634'
       },
-      views: { youtube: 51000, tiktok: 981, instagram: 143000, facebook: 117000, x: 0 },
-    stats: { likes: 3200, comments: 26, shares: 11 },
+      views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
       ctaBeforeRelease: 'اختر المنصة وتابع العرض',
       ctaAfterRelease: 'شاهد الحلقة الآن',
       summary:
-        'من الزحف على ركبتيه للنجاة من الهبوط مع ليدز يونايتد، وواقعة طباعة اسم نيكو ويليامز على قميصه رقم 11، واستبعاده من قائمة أفضل 30 لاعباً في البالون دور 2026 بعد غيابه 24 مباراة للإصابة.. إلى تحوّله تحت قيادة هانزي فليك لقائد ومهاجم رقم 9 بـ 84 هدفاً في 112 مباراة و29 هدفاً في 22 مباراة هذا الموسم، مع لغزين قد يهددان حلمه بالكرة الذهبية 2027.',
+        'رجع قبل ماتش ليفربول بـ 24 ساعة وقال لستيف بروس "زكي محتاج إجازة"، وتاني يوم هزّ أنفيلد بثنائية! لكن بالأرقام: أهدافه من اللعب المفتوح في إنجلترا خلصت في 63 يوم، وقصة الـ 250 مليون إسترليني طلعت غلطة ترجمة ضربت الرقم في 9.',
       sources: [
-        'إحصائيات Opta وTransfermarkt: أرقام رافينيا تحت تشافي (20 هدفاً في 87 مباراة) مقابل هانزي فليك (84 هدفاً في 112 مباراة) وكفاءة التسديد',
-        'الدوري الإسباني ونادي برشلونة: مباراة برشلونة 3-0 ريال سوسيداد (19 ديسمبر 2026)، هدف الثانية 33 ومعادلة 68 هدفاً لنيمار بالليجا',
-        'مجلة فرانس فوتبول (Ballon d\'Or): المركز الخامس في 2025 بـ 620 نقطة والاستبعاد من قائمة أفضل 30 لاعباً في سبتمبر 2026',
-        'المؤتمرات الصحفية الرسمية (Diario AS وبرشلونة): تصريحات لويس جارسيا ورافينيا وهانزي فليك',
-        'أرشيف الدوري الإنجليزي الممتاز: نجاة ليدز يونايتد بالمركز 17 بفارق 3 نقاط (مايو 2022)'
+        'FBref (إحصاءات عمرو زكي الرسمية): https://fbref.com/en/players/fb1fca2e/Amr-Zaki',
+        'LFChistory (أرشيف ليفربول 3-2 ويجان، 18 أكتوبر 2008): https://www.lfchistory.net/games/5126',
+        'RSSSF (السجل الدولي لعمرو زكي مع منتخب مصر): https://www.rsssf.org/miscellaneous/amrzaki-intlg.html',
+        'بودكاست The Good, The Bad & The Football (شهادة ستيف بروس): https://www.youtube.com/watch?v=oZw44izU92I',
+        'The Guardian (تصريح ستيف بروس، 3 أبريل 2009): https://www.theguardian.com/football/2009/apr/03/steve-bruce-amr-zaki-wigan-athletic',
+        'Planet Football (تفكيك رقم الـ 250 مليون جنيه): https://www.planetfootball.com/nostalgia/amr-zaki-from-better-than-messi-to-worse-than-mido'
       ]
     }
   ],
@@ -172,6 +172,28 @@ window.SHOW_DATA = {
     ]
   },
   episodes: [
+    {
+      id: 'ep11-amr-zaki',
+      title: 'عمرو زكي: أسطورة الـ 63 يوم ولغز الـ 250 مليون',
+      cover: 'assets/ep11-amr-zaki.webp',
+      badge: 'كشف حساب بالأرقام',
+      links: {
+        youtube: 'https://youtube.com/shorts/ABQRjbaP0R0',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7722153967190379796',
+        instagram: 'https://www.instagram.com/p/DhQZ-40B-XV/',
+        facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
+        x: 'https://x.com/korafielout/status/2135405709806473634'
+      },
+      views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+      sources: [
+        'FBref (إحصاءات عمرو زكي الرسمية): https://fbref.com/en/players/fb1fca2e/Amr-Zaki',
+        'LFChistory (أرشيف ليفربول 3-2 ويجان، 18 أكتوبر 2008): https://www.lfchistory.net/games/5126',
+        'RSSSF (السجل الدولي لعمرو زكي مع منتخب مصر): https://www.rsssf.org/miscellaneous/amrzaki-intlg.html',
+        'بودكاست The Good, The Bad & The Football (شهادة ستيف بروس): https://www.youtube.com/watch?v=oZw44izU92I',
+        'The Guardian (تصريح ستيف بروس، 3 أبريل 2009): https://www.theguardian.com/football/2009/apr/03/steve-bruce-amr-zaki-wigan-athletic',
+        'Planet Football (تفكيك رقم الـ 250 مليون جنيه): https://www.planetfootball.com/nostalgia/amr-zaki-from-better-than-messi-to-worse-than-mido'
+      ]
+    },
     {
       id: 'ep10-qomsan-ahly',
       title: 'سامي قمصان: 5 من 5 بـ 15 جون.. ليه لسه مدرب طوارئ؟!',
