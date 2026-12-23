@@ -93,7 +93,8 @@ window.SHOW_DATA = {
       facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
       x: 'https://x.com/korafielout/status/2135405709806473634'
     },
-    views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+    views: { youtube: 4300, tiktok: 1038, instagram: 10100, facebook: 7900, x: 0 },
+    stats: { likes: 217, comments: 3 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
@@ -143,7 +144,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
         x: 'https://x.com/korafielout/status/2135405709806473634'
       },
-      views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+      views: { youtube: 4300, tiktok: 1038, instagram: 10100, facebook: 7900, x: 0 },
+      stats: { likes: 217, comments: 3 },
       ctaBeforeRelease: 'اختر المنصة وتابع العرض',
       ctaAfterRelease: 'شاهد الحلقة الآن',
       summary:
@@ -184,7 +186,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
         x: 'https://x.com/korafielout/status/2135405709806473634'
       },
-      views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+      views: { youtube: 4300, tiktok: 1038, instagram: 10100, facebook: 7900, x: 0 },
+      stats: { likes: 217, comments: 3 },
       sources: [
         'FBref (إحصاءات عمرو زكي الرسمية): https://fbref.com/en/players/fb1fca2e/Amr-Zaki',
         'LFChistory (أرشيف ليفربول 3-2 ويجان، 18 أكتوبر 2008): https://www.lfchistory.net/games/5126',
@@ -206,8 +209,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1FcDaDfJGF/',
         x: 'https://x.com/korafielout/status/2134781808503882082'
       },
-      views: { youtube: 6700, tiktok: 1650, instagram: 14800, facebook: 7800, x: 0 },
-      stats: { likes: 346, comments: 13, shares: 2 },
+      views: { youtube: 9200, tiktok: 1753, instagram: 15000, facebook: 7900, x: 0 },
+      stats: { likes: 406, comments: 13, shares: 2 },
       sources: [
         'كأس الاتحاد الأفريقي (CAF): فوز الأهلي 3-1 على الرجاء المغربي في الجولة الثالثة (20 ديسمبر 2026) وتصدر المجموعة الأولى بالعلامة الكاملة 9 نقاط',
         'سجل سامي قمصان الرسمي مع الأهلي بعد قرار تثبيته يوم 11 ديسمبر 2026 لنهاية الموسم: 5 انتصارات متتالية، 15 هدفاً له و3 فقط في شباكه',
@@ -228,8 +231,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/p/1A2t6hHpfr/',
         x: 'https://x.com/korafielout/status/2134685045373751470'
       },
-      views: { youtube: 51000, tiktok: 981, instagram: 143000, facebook: 117000, x: 0 },
-    stats: { likes: 3200, comments: 26, shares: 11 },
+      views: { youtube: 58000, tiktok: 996, instagram: 155000, facebook: 129700, x: 0 },
+      stats: { likes: 3500, comments: 26, shares: 11 },
       sources: [
         'إحصائيات Opta وTransfermarkt: أرقام رافينيا تحت تشافي (20 هدفاً في 87 مباراة) مقابل هانزي فليك (84 هدفاً في 112 مباراة) وكفاءة التسديد',
         'الدوري الإسباني ونادي برشلونة: مباراة برشلونة 3-0 ريال سوسيداد (19 ديسمبر 2026)، هدف الثانية 33 ومعادلة 68 هدفاً لنيمار بالليجا',
@@ -250,8 +253,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
         x: 'https://x.com/korafielout/status/2134324090550849884'
       },
-      views: { youtube: 120000, tiktok: 69000, instagram: 249000, facebook: 228000, x: 0 },
-      stats: { likes: 9000, comments: 117, shares: 117 },
+      views: { youtube: 125000, tiktok: 81900, instagram: 257000, facebook: 236600, x: 0 },
+      stats: { likes: 9300, comments: 119, shares: 119 },
       sources: [
         'تصريح واين روني المصوّر حول تراجع محمد صلاح بدنيّاً',
         'إحصائيات الدوري الإنجليزي الممتاز (Premier League & FBref): مقارنة مساهمات ومعدلات محمد صلاح وبوكايو ساكا، وأرقام أجنحة ليفربول الأربعة (باركولا، جاكبو، فيكتور مونيوز، نجوموها) ومباراة برينتفورد',
@@ -272,8 +275,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1FxUyZbYuU/',
         x: ''
       },
-      views: { youtube: 213000, tiktok: 88400, instagram: 501000, facebook: 454000, x: 0 },
-      stats: { likes: 11200, comments: 479, shares: 227 },
+      views: { youtube: 224000, tiktok: 89000, instagram: 502000, facebook: 454300, x: 0 },
+      stats: { likes: 11300, comments: 479, shares: 227 },
       sources: [
         'The Overlap / Stick to Football Podcast: شهادة رود خوليت الكاملة حول تدريب حسام غالي في فاينورد وتجربة كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات',
         'Transfermarkt & Premier League Stats: السجل الإجمالي لحسام غالي (464 مباراة مع 6 أندية، 71 مساهمة تهديفية، 31 أسيست مع الأهلي) وأرقام ديربي كاونتي وتوتنهام',
@@ -294,7 +297,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/19zCkyLoCt/',
         x: 'https://x.com/korafielout/status/2131784769575006353?a=z_NcCcWVQy4fltVLPw8&s=20'
       },
-      views: { youtube: 1500, tiktok: 1439, instagram: 48200, facebook: 45000, x: 0 },
+      views: { youtube: 1500, tiktok: 1443, instagram: 48200, facebook: 45700, x: 0 },
       stats: { likes: 364, comments: 8, shares: 4 },
       sources: [
         'الموقع الرسمي للنادي الأهلي ورابطة الأندية المصرية المحترفة - بيان الإقالة الرسمي فجر 24 نوفمبر 2026 وسجل المباريات الـ 14 الرسمية (11 فوزاً، تعادلان، خسارة واحدة، 30 هدفاً له و9 عليه)',
@@ -316,7 +319,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1V6ZmRBCVw/',
         x: 'https://x.com/korafielout/status/2131058703101034612'
       },
-      views: { youtube: 1700, tiktok: 708, instagram: 19400, facebook: 16000, x: 0 },
+      views: { youtube: 1700, tiktok: 719, instagram: 19400, facebook: 16800, x: 0 },
       stats: { likes: 237, comments: 21, shares: 1 },
       sources: [
         'FBref & Premier League Official: إحصائيات الدقائق والأهداف والتمريرات الحاسمة لميدو ومحمد زيدان في الدوريات الأوروبية الخمسة الكبرى والدوري الهولندي والدنماركي',
@@ -338,7 +341,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1A56by6UEQ/',
         x: 'https://x.com/korafielout/status/2129974550851125337'
       },
-      views: { youtube: 1800, tiktok: 1190, instagram: 2325, facebook: 762, x: 0 },
+      views: { youtube: 1800, tiktok: 1193, instagram: 2334, facebook: 770, x: 0 },
       stats: { likes: 51, comments: 2, shares: 4 },
       sources: [
         'FotMob & 365Scores: إحصائيات مباراتي الزمالك أمام الإفريقي التونسي ومولودية الجزائر بدوري أبطال أفريقيا 2026-2027 (الاستحواذ، دقة التمرير، العرضيات، والتشتيتات)',
@@ -360,7 +363,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/191qmRg6gh/',
         x: 'https://x.com/korafielout/status/2129251971752415261'
       },
-      views: { youtube: 1300, tiktok: 1050, instagram: 7670, facebook: 5800, x: 0 },
+      views: { youtube: 1300, tiktok: 1060, instagram: 7680, facebook: 5800, x: 0 },
       stats: { likes: 66, comments: 4, shares: 4 },
       sources: [
         'أرشيف الإحصائيات الدولية RSSSF (سجل مباريات وأهداف محمود الخطيب الدولية)',
@@ -381,7 +384,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1800, tiktok: 676, instagram: 7632, facebook: 5500, x: 0 },
+      views: { youtube: 1800, tiktok: 679, instagram: 7638, facebook: 5600, x: 0 },
       stats: { likes: 78, comments: 6, shares: 1 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
@@ -413,7 +416,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1500, tiktok: 132100, instagram: 1805, facebook: 0, x: 0 },
+      views: { youtube: 1500, tiktok: 132500, instagram: 1805, facebook: 0, x: 0 },
       stats: { likes: 24, comments: 0 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
@@ -445,7 +448,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1200, tiktok: 947, instagram: 1531, facebook: 0, x: 0 },
+      views: { youtube: 1200, tiktok: 947, instagram: 1532, facebook: 0, x: 0 },
       stats: { likes: 15, comments: 4 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     }
