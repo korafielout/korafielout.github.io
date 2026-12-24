@@ -93,8 +93,8 @@ window.SHOW_DATA = {
       facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
       x: 'https://x.com/korafielout/status/2135405709806473634'
     },
-    views: { youtube: 13000, tiktok: 3953, instagram: 14100, facebook: 11300, x: 0 },
-    stats: { likes: 418, comments: 5 },
+    views: { youtube: 22000, tiktok: 4430, instagram: 14100, facebook: 12000, x: 0 },
+    stats: { likes: 418, comments: 14 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
@@ -144,8 +144,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
         x: 'https://x.com/korafielout/status/2135405709806473634'
       },
-      views: { youtube: 13000, tiktok: 3953, instagram: 14100, facebook: 11300, x: 0 },
-      stats: { likes: 418, comments: 5 },
+      views: { youtube: 22000, tiktok: 4430, instagram: 14100, facebook: 12000, x: 0 },
+      stats: { likes: 418, comments: 14 },
       ctaBeforeRelease: 'اختر المنصة وتابع العرض',
       ctaAfterRelease: 'شاهد الحلقة الآن',
       summary:
@@ -186,8 +186,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
         x: 'https://x.com/korafielout/status/2135405709806473634'
       },
-      views: { youtube: 13000, tiktok: 3953, instagram: 14100, facebook: 11300, x: 0 },
-      stats: { likes: 418, comments: 5 },
+      views: { youtube: 22000, tiktok: 4430, instagram: 14100, facebook: 12000, x: 0 },
+      stats: { likes: 418, comments: 14 },
       sources: [
         'FBref (إحصاءات عمرو زكي الرسمية): https://fbref.com/en/players/fb1fca2e/Amr-Zaki',
         'LFChistory (أرشيف ليفربول 3-2 ويجان، 18 أكتوبر 2008): https://www.lfchistory.net/games/5126',
@@ -209,8 +209,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1FcDaDfJGF/',
         x: 'https://x.com/korafielout/status/2134781808503882082'
       },
-      views: { youtube: 9900, tiktok: 1789, instagram: 15000, facebook: 8000, x: 0 },
-      stats: { likes: 423, comments: 13, shares: 2 },
+      views: { youtube: 10000, tiktok: 1854, instagram: 15000, facebook: 8000, x: 0 },
+      stats: { likes: 460, comments: 16, shares: 2 },
       sources: [
         'كأس الاتحاد الأفريقي (CAF): فوز الأهلي 3-1 على الرجاء المغربي في الجولة الثالثة (20 ديسمبر 2026) وتصدر المجموعة الأولى بالعلامة الكاملة 9 نقاط',
         'سجل سامي قمصان الرسمي مع الأهلي بعد قرار تثبيته يوم 11 ديسمبر 2026 لنهاية الموسم: 5 انتصارات متتالية، 15 هدفاً له و3 فقط في شباكه',
@@ -231,7 +231,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/p/1A2t6hHpfr/',
         x: 'https://x.com/korafielout/status/2134685045373751470'
       },
-      views: { youtube: 63000, tiktok: 1001, instagram: 159000, facebook: 132900, x: 0 },
+      views: { youtube: 72000, tiktok: 1011, instagram: 159000, facebook: 137000, x: 0 },
       stats: { likes: 3800, comments: 26, shares: 11 },
       sources: [
         'إحصائيات Opta وTransfermarkt: أرقام رافينيا تحت تشافي (20 هدفاً في 87 مباراة) مقابل هانزي فليك (84 هدفاً في 112 مباراة) وكفاءة التسديد',
@@ -253,7 +253,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
         x: 'https://x.com/korafielout/status/2134324090550849884'
       },
-      views: { youtube: 131000, tiktok: 83200, instagram: 260000, facebook: 239900, x: 0 },
+      views: { youtube: 138000, tiktok: 84700, instagram: 260000, facebook: 245000, x: 0 },
       stats: { likes: 9600, comments: 123, shares: 119 },
       sources: [
         'تصريح واين روني المصوّر حول تراجع محمد صلاح بدنيّاً',
@@ -275,7 +275,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1FxUyZbYuU/',
         x: ''
       },
-      views: { youtube: 229000, tiktok: 89600, instagram: 502000, facebook: 454400, x: 0 },
+      views: { youtube: 238000, tiktok: 90400, instagram: 502000, facebook: 454400, x: 0 },
       stats: { likes: 11400, comments: 479, shares: 227 },
       sources: [
         'The Overlap / Stick to Football Podcast: شهادة رود خوليت الكاملة حول تدريب حسام غالي في فاينورد وتجربة كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات',
@@ -297,7 +297,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/19zCkyLoCt/',
         x: 'https://x.com/korafielout/status/2131784769575006353?a=z_NcCcWVQy4fltVLPw8&s=20'
       },
-      views: { youtube: 1600, tiktok: 1447, instagram: 48200, facebook: 45700, x: 0 },
+      views: { youtube: 1600, tiktok: 1457, instagram: 48200, facebook: 45700, x: 0 },
       stats: { likes: 364, comments: 8, shares: 4 },
       sources: [
         'الموقع الرسمي للنادي الأهلي ورابطة الأندية المصرية المحترفة - بيان الإقالة الرسمي فجر 24 نوفمبر 2026 وسجل المباريات الـ 14 الرسمية (11 فوزاً، تعادلان، خسارة واحدة، 30 هدفاً له و9 عليه)',
@@ -319,7 +319,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1V6ZmRBCVw/',
         x: 'https://x.com/korafielout/status/2131058703101034612'
       },
-      views: { youtube: 1700, tiktok: 723, instagram: 19400, facebook: 16800, x: 0 },
+      views: { youtube: 1800, tiktok: 733, instagram: 19400, facebook: 16800, x: 0 },
       stats: { likes: 237, comments: 21, shares: 1 },
       sources: [
         'FBref & Premier League Official: إحصائيات الدقائق والأهداف والتمريرات الحاسمة لميدو ومحمد زيدان في الدوريات الأوروبية الخمسة الكبرى والدوري الهولندي والدنماركي',
@@ -341,8 +341,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1A56by6UEQ/',
         x: 'https://x.com/korafielout/status/2129974550851125337'
       },
-      views: { youtube: 1800, tiktok: 1193, instagram: 2340, facebook: 774, x: 0 },
-      stats: { likes: 51, comments: 2, shares: 4 },
+      views: { youtube: 1800, tiktok: 1196, instagram: 2340, facebook: 777, x: 0 },
+      stats: { likes: 72, comments: 3, shares: 4 },
       sources: [
         'FotMob & 365Scores: إحصائيات مباراتي الزمالك أمام الإفريقي التونسي ومولودية الجزائر بدوري أبطال أفريقيا 2026-2027 (الاستحواذ، دقة التمرير، العرضيات، والتشتيتات)',
         'Sofascore: بيانات الأهداف المتوقعة (xG) وتقييمات اللاعبين',
@@ -363,7 +363,7 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/191qmRg6gh/',
         x: 'https://x.com/korafielout/status/2129251971752415261'
       },
-      views: { youtube: 1400, tiktok: 1075, instagram: 7690, facebook: 5800, x: 0 },
+      views: { youtube: 1400, tiktok: 1089, instagram: 7690, facebook: 5800, x: 0 },
       stats: { likes: 66, comments: 4, shares: 4 },
       sources: [
         'أرشيف الإحصائيات الدولية RSSSF (سجل مباريات وأهداف محمود الخطيب الدولية)',
@@ -384,7 +384,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1900, tiktok: 685, instagram: 7644, facebook: 5600, x: 0 },
+      views: { youtube: 1900, tiktok: 687, instagram: 7644, facebook: 5600, x: 0 },
       stats: { likes: 78, comments: 6, shares: 1 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
@@ -400,7 +400,7 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1400, tiktok: 907, instagram: 0, facebook: 0, x: 0 },
+      views: { youtube: 1400, tiktok: 909, instagram: 0, facebook: 0, x: 0 },
       stats: { likes: 19, comments: 5 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
@@ -416,8 +416,8 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1500, tiktok: 132700, instagram: 1806, facebook: 0, x: 0 },
-      stats: { likes: 24, comments: 0 },
+      views: { youtube: 1500, tiktok: 133100, instagram: 1806, facebook: 0, x: 0 },
+      stats: { likes: 32, comments: 3 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -433,7 +433,7 @@ window.SHOW_DATA = {
         x: ''
       },
       views: { youtube: 1400, tiktok: 0, instagram: 1400, facebook: 0, x: 0 },
-      stats: { likes: 23, comments: 2 },
+      stats: { likes: 46, comments: 2 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -448,8 +448,8 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1200, tiktok: 947, instagram: 1533, facebook: 0, x: 0 },
-      stats: { likes: 15, comments: 4 },
+      views: { youtube: 1200, tiktok: 948, instagram: 1533, facebook: 0, x: 0 },
+      stats: { likes: 33, comments: 4 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     }
   ],
