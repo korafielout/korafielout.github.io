@@ -93,8 +93,8 @@ window.SHOW_DATA = {
       facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
       x: 'https://x.com/korafielout/status/2135405709806473634'
     },
-    views: { youtube: 22000, tiktok: 4441, instagram: 14100, facebook: 12000, x: 0 },
-    stats: { likes: 665, comments: 22, shares: 2, saves: 4 },
+    views: { youtube: 27627, tiktok: 4581, instagram: 15302, facebook: 12227, x: 0 },
+    stats: { likes: 717, comments: 25, shares: 20, saves: 18 },
     ctaBeforeRelease: 'اختر المنصة وتابع العرض',
     ctaAfterRelease: 'شاهد الحلقة الآن',
     summary:
@@ -144,8 +144,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
         x: 'https://x.com/korafielout/status/2135405709806473634'
       },
-      views: { youtube: 22000, tiktok: 4441, instagram: 14100, facebook: 12000, x: 0 },
-      stats: { likes: 665, comments: 22, shares: 2, saves: 4 },
+      views: { youtube: 27627, tiktok: 4581, instagram: 15302, facebook: 12227, x: 0 },
+      stats: { likes: 717, comments: 25, shares: 20, saves: 18 },
       ctaBeforeRelease: 'اختر المنصة وتابع العرض',
       ctaAfterRelease: 'شاهد الحلقة الآن',
       summary:
@@ -186,8 +186,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
         x: 'https://x.com/korafielout/status/2135405709806473634'
       },
-      views: { youtube: 22000, tiktok: 4441, instagram: 14100, facebook: 12000, x: 0 },
-      stats: { likes: 665, comments: 22, shares: 2, saves: 4 },
+      views: { youtube: 27627, tiktok: 4581, instagram: 15302, facebook: 12227, x: 0 },
+      stats: { likes: 717, comments: 25, shares: 20, saves: 18 },
       sources: [
         'FBref (إحصاءات عمرو زكي الرسمية): https://fbref.com/en/players/fb1fca2e/Amr-Zaki',
         'LFChistory (أرشيف ليفربول 3-2 ويجان، 18 أكتوبر 2008): https://www.lfchistory.net/games/5126',
@@ -209,8 +209,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1FcDaDfJGF/',
         x: 'https://x.com/korafielout/status/2134781808503882082'
       },
-      views: { youtube: 10000, tiktok: 1862, instagram: 15000, facebook: 8000, x: 0 },
-      stats: { likes: 821, comments: 35, shares: 5, saves: 4 },
+      views: { youtube: 11061, tiktok: 1903, instagram: 15275, facebook: 8143, x: 0 },
+      stats: { likes: 826, comments: 35, shares: 27, saves: 22 },
       sources: [
         'كأس الاتحاد الأفريقي (CAF): فوز الأهلي 3-1 على الرجاء المغربي في الجولة الثالثة (20 ديسمبر 2026) وتصدر المجموعة الأولى بالعلامة الكاملة 9 نقاط',
         'سجل سامي قمصان الرسمي مع الأهلي بعد قرار تثبيته يوم 11 ديسمبر 2026 لنهاية الموسم: 5 انتصارات متتالية، 15 هدفاً له و3 فقط في شباكه',
@@ -231,8 +231,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/p/1A2t6hHpfr/',
         x: 'https://x.com/korafielout/status/2134685045373751470'
       },
-      views: { youtube: 73000, tiktok: 1012, instagram: 159000, facebook: 137000, x: 0 },
-      stats: { likes: 5198, comments: 45, shares: 13, saves: 3 },
+      views: { youtube: 77564, tiktok: 1022, instagram: 165897, facebook: 139334, x: 0 },
+      stats: { likes: 5469, comments: 47, shares: 149, saves: 183 },
       sources: [
         'إحصائيات Opta وTransfermarkt: أرقام رافينيا تحت تشافي (20 هدفاً في 87 مباراة) مقابل هانزي فليك (84 هدفاً في 112 مباراة) وكفاءة التسديد',
         'الدوري الإسباني ونادي برشلونة: مباراة برشلونة 3-0 ريال سوسيداد (19 ديسمبر 2026)، هدف الثانية 33 ومعادلة 68 هدفاً لنيمار بالليجا',
@@ -253,8 +253,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/1Ry5LTqx1f/',
         x: 'https://x.com/korafielout/status/2134324090550849884'
       },
-      views: { youtube: 138000, tiktok: 84800, instagram: 260000, facebook: 246000, x: 0 },
-      stats: { likes: 14512, comments: 228, shares: 414, saves: 297 },
+      views: { youtube: 140169, tiktok: 85900, instagram: 271552, facebook: 250174, x: 0 },
+      stats: { likes: 14729, comments: 235, shares: 553, saves: 413 },
       sources: [
         'تصريح واين روني المصوّر حول تراجع محمد صلاح بدنيّاً',
         'إحصائيات الدوري الإنجليزي الممتاز (Premier League & FBref): مقارنة مساهمات ومعدلات محمد صلاح وبوكايو ساكا، وأرقام أجنحة ليفربول الأربعة (باركولا، جاكبو، فيكتور مونيوز، نجوموها) ومباراة برينتفورد',
@@ -275,8 +275,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1FxUyZbYuU/',
         x: ''
       },
-      views: { youtube: 238000, tiktok: 90400, instagram: 502000, facebook: 454400, x: 0 },
-      stats: { likes: 17514, comments: 594, shares: 834, saves: 571 },
+      views: { youtube: 244869, tiktok: 91300, instagram: 502857, facebook: 454564, x: 0 },
+      stats: { likes: 17733, comments: 599, shares: 2457, saves: 1161 },
       sources: [
         'The Overlap / Stick to Football Podcast: شهادة رود خوليت الكاملة حول تدريب حسام غالي في فاينورد وتجربة كاميرا الـ 90 دقيقة ولقاء لندن بعد 10 سنوات',
         'Transfermarkt & Premier League Stats: السجل الإجمالي لحسام غالي (464 مباراة مع 6 أندية، 71 مساهمة تهديفية، 31 أسيست مع الأهلي) وأرقام ديربي كاونتي وتوتنهام',
@@ -297,8 +297,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/19zCkyLoCt/',
         x: 'https://x.com/korafielout/status/2131784769575006353?a=z_NcCcWVQy4fltVLPw8&s=20'
       },
-      views: { youtube: 1600, tiktok: 1457, instagram: 48200, facebook: 45700, x: 0 },
-      stats: { likes: 462, comments: 22, shares: 4, saves: 6 },
+      views: { youtube: 1656, tiktok: 1468, instagram: 48285, facebook: 45704, x: 0 },
+      stats: { likes: 465, comments: 22, shares: 4, saves: 15 },
       sources: [
         'الموقع الرسمي للنادي الأهلي ورابطة الأندية المصرية المحترفة - بيان الإقالة الرسمي فجر 24 نوفمبر 2026 وسجل المباريات الـ 14 الرسمية (11 فوزاً، تعادلان، خسارة واحدة، 30 هدفاً له و9 عليه)',
         '365Scores & Scorehubio - الإحصائيات المتقدمة للجولات التسع بالدوري المصري (هبوط الاستحواذ من 61.20% إلى 48.75% وتراجع الأهداف المتوقعة بنسبة 41% من 1.56 إلى 0.92 و0 فرص خطيرة أمام بيراميدز)',
@@ -319,8 +319,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1V6ZmRBCVw/',
         x: 'https://x.com/korafielout/status/2131058703101034612'
       },
-      views: { youtube: 1800, tiktok: 733, instagram: 19400, facebook: 16800, x: 0 },
-      stats: { likes: 351, comments: 39, shares: 4, saves: 3 },
+      views: { youtube: 1827, tiktok: 741, instagram: 19522, facebook: 16831, x: 0 },
+      stats: { likes: 352, comments: 40, shares: 6, saves: 14 },
       sources: [
         'FBref & Premier League Official: إحصائيات الدقائق والأهداف والتمريرات الحاسمة لميدو ومحمد زيدان في الدوريات الأوروبية الخمسة الكبرى والدوري الهولندي والدنماركي',
         'DFB Datencenter & Borussia Dortmund Official: سجل مشاركات وأهداف محمد زيدان في البوندسليجا والمسابقات الألمانية',
@@ -341,8 +341,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/v/1A56by6UEQ/',
         x: 'https://x.com/korafielout/status/2129974550851125337'
       },
-      views: { youtube: 1800, tiktok: 1196, instagram: 2340, facebook: 777, x: 0 },
-      stats: { likes: 169, comments: 11, shares: 6, saves: 7 },
+      views: { youtube: 1886, tiktok: 1197, instagram: 2346, facebook: 778, x: 0 },
+      stats: { likes: 169, comments: 11, shares: 11, saves: 13 },
       sources: [
         'FotMob & 365Scores: إحصائيات مباراتي الزمالك أمام الإفريقي التونسي ومولودية الجزائر بدوري أبطال أفريقيا 2026-2027 (الاستحواذ، دقة التمرير، العرضيات، والتشتيتات)',
         'Sofascore: بيانات الأهداف المتوقعة (xG) وتقييمات اللاعبين',
@@ -363,8 +363,8 @@ window.SHOW_DATA = {
         facebook: 'https://www.facebook.com/share/r/191qmRg6gh/',
         x: 'https://x.com/korafielout/status/2129251971752415261'
       },
-      views: { youtube: 1400, tiktok: 1089, instagram: 7690, facebook: 5800, x: 0 },
-      stats: { likes: 132, comments: 9, shares: 8, saves: 3 },
+      views: { youtube: 1418, tiktok: 1102, instagram: 7696, facebook: 5829, x: 0 },
+      stats: { likes: 132, comments: 9, shares: 10, saves: 6 },
       sources: [
         'أرشيف الإحصائيات الدولية RSSSF (سجل مباريات وأهداف محمود الخطيب الدولية)',
         'قاعدة بيانات الكرة المصرية (د. طارق سعيد)',
@@ -384,8 +384,8 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1900, tiktok: 687, instagram: 7644, facebook: 5600, x: 0 },
-      stats: { likes: 111, comments: 11, shares: 7, saves: 5 },
+      views: { youtube: 1919, tiktok: 695, instagram: 7653, facebook: 5600, x: 0 },
+      stats: { likes: 147, comments: 11, shares: 10, saves: 6 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -400,8 +400,8 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1400, tiktok: 909, instagram: 0, facebook: 0, x: 0 },
-      stats: { likes: 49, comments: 15, shares: 1, saves: 3 },
+      views: { youtube: 1499, tiktok: 910, instagram: 0, facebook: 0, x: 0 },
+      stats: { likes: 49, comments: 15, shares: 2, saves: 3 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -416,8 +416,8 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1500, tiktok: 133100, instagram: 1806, facebook: 0, x: 0 },
-      stats: { likes: 5949, comments: 175, shares: 297, saves: 537 },
+      views: { youtube: 1530, tiktok: 133600, instagram: 1807, facebook: 0, x: 0 },
+      stats: { likes: 5974, comments: 178, shares: 298, saves: 540 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -432,8 +432,8 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1400, tiktok: 0, instagram: 1400, facebook: 0, x: 0 },
-      stats: { likes: 70, comments: 4 },
+      views: { youtube: 1452, tiktok: 0, instagram: 1400, facebook: 0, x: 0 },
+      stats: { likes: 74, comments: 5, shares: 1 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     },
     {
@@ -448,8 +448,8 @@ window.SHOW_DATA = {
         facebook: '',
         x: ''
       },
-      views: { youtube: 1200, tiktok: 948, instagram: 1533, facebook: 0, x: 0 },
-      stats: { likes: 67, comments: 8, shares: 1, saves: 4 },
+      views: { youtube: 1236, tiktok: 948, instagram: 1535, facebook: 0, x: 0 },
+      stats: { likes: 72, comments: 11, shares: 4, saves: 4 },
       sources: ['سيتم إضافة المصادر التفصيلية قريباً']
     }
   ],
