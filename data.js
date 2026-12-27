@@ -189,7 +189,7 @@ window.SHOW_DATA = {
         tiktok: 'https://www.tiktok.com/@korafielout/video/7724014853861510420',
         instagram: 'https://www.instagram.com/reel/DhdTr9etP8m/?lqvp=MzRlODBiNWFlZA==',
         facebook: 'https://www.facebook.com/reel/1332113825758340',
-        x: 'https://x.com/korafielout'
+        x: 'https://x.com/korafielout/status/2137223238975701342'
       },
       views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
       stats: { likes: 0, comments: 0, shares: 0, saves: 0 },
