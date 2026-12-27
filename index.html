@@ -32,9 +32,9 @@
       property="og:description"
       content="صفقات، كواليس، وحقائق خارج الخطوط: شاهد أحدث حلقات كورة في الأوت وتابع مصادر الأرقام الموثقة."
     />
-    <meta property="og:image" content="https://korafielout.pages.dev/assets/ep11-amr-zaki.webp" />
-    <meta property="og:image:width" content="1600" />
-    <meta property="og:image:height" content="678" />
+    <meta property="og:image" content="https://korafielout.pages.dev/assets/thumb_a_yt.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
     <meta property="og:image:alt" content="كورة في الأوت | برنامج تحليل كورة ساخر بالأرقام والكوميكس" />
 
     <!-- Twitter / X Card -->
@@ -45,7 +45,7 @@
       name="twitter:description"
       content="صفقات، كواليس، وحقائق خارج الخطوط: شاهد أحدث حلقات كورة في الأوت وتابع مصادر الأرقام الموثقة."
     />
-    <meta name="twitter:image" content="https://korafielout.pages.dev/assets/ep11-amr-zaki.webp" />
+    <meta name="twitter:image" content="https://korafielout.pages.dev/assets/thumb_a_yt.jpg" />
 
     <!-- Google Fonts: Cairo (700, 800, 900) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,9 +55,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=38" />
-    <script src="data.js?v=26" defer></script>
-    <script src="app.js?v=21" defer></script>
+    <link rel="stylesheet" href="styles.css?v=40" />
+    <script src="data.js?v=27" defer></script>
+    <script src="app.js?v=23" defer></script>
   </head>
   <body>
     <div class="stadium-bg" aria-hidden="true">
@@ -111,18 +111,33 @@
         عاجل
       </span>
       <div class="sports-ticker-viewport">
-        <div class="sports-ticker-track">
-          <span class="ticker-item">🏆 كورة في الأوت يتخطى المليون مشاهدة عبر المنصات — شكراً يا كشّافين!</span>
+        <div id="sports-ticker-track" class="sports-ticker-track">
+          <span class="ticker-item">🏆 كورة في الأوت يتخطى 2.84M+ مشاهدة عبر المنصات — شكراً يا كشّافين!</span>
+          <span class="ticker-item">🎬 الحلقة الطويلة الخاصة متاحة الآن: يعني إيه مينتاليتي؟ (15:12 على يوتيوب)</span>
+          <span class="ticker-item">🆕 أحدث حلقة قصيرة: مش أهم واحد! — ليه لعيب الكورة في مصر فوق القانون؟</span>
+          <span class="ticker-item">🔥 الأكثر مشاهدة: حلقة حسام غالي ورود خوليت تتخطى 1.29M+ مشاهدة عبر المنصات</span>
           <span class="ticker-item">⚽ حلقة جديدة كل سبت وثلاثاء الساعة 6:00 مساءً بتوقيت القاهرة</span>
-          <span class="ticker-item">🥊 الحلقة الثامنة متاحة الآن: اختبار محمد صلاح (4-0 بالقاضية بالأرقام)</span>
-          <span class="ticker-item">🔥 حلقة حسام غالي ورود خوليت تتخطى 686K+ مشاهدة عبر المنصات</span>
-          <span class="ticker-item">🏆 كورة في الأوت يتخطى المليون مشاهدة عبر المنصات — شكراً يا كشّافين!</span>
+          <span class="ticker-item">🏆 كورة في الأوت يتخطى 2.84M+ مشاهدة عبر المنصات — شكراً يا كشّافين!</span>
+          <span class="ticker-item">🎬 الحلقة الطويلة الخاصة متاحة الآن: يعني إيه مينتاليتي؟ (15:12 على يوتيوب)</span>
+          <span class="ticker-item">🆕 أحدث حلقة قصيرة: مش أهم واحد! — ليه لعيب الكورة في مصر فوق القانون؟</span>
+          <span class="ticker-item">🔥 الأكثر مشاهدة: حلقة حسام غالي ورود خوليت تتخطى 1.29M+ مشاهدة عبر المنصات</span>
           <span class="ticker-item">⚽ حلقة جديدة كل سبت وثلاثاء الساعة 6:00 مساءً بتوقيت القاهرة</span>
-          <span class="ticker-item">🥊 الحلقة الثامنة متاحة الآن: اختبار محمد صلاح (4-0 بالقاضية بالأرقام)</span>
-          <span class="ticker-item">🔥 حلقة حسام غالي ورود خوليت تتخطى 686K+ مشاهدة عبر المنصات</span>
         </div>
       </div>
     </div>
+
+    <!-- Sticky Quick-Jump Navigation -->
+    <nav class="quick-nav" aria-label="التنقل السريع">
+      <div class="container quick-nav-inner">
+        <a class="quick-nav-pill" href="#flagship-spotlight-section">🔥 أحدث الحلقات</a>
+        <a class="quick-nav-pill" href="#archive-section">⚽ تشكيل الأرشيف</a>
+        <a class="quick-nav-pill" href="#platforms-section">📺 تابع البرنامج</a>
+        <a class="quick-nav-pill" href="#hall-of-fame-section">🏆 لوحة الشرف</a>
+        <button id="quick-nav-suggest-btn" type="button" class="quick-nav-pill quick-nav-pill--cta" data-open-suggest>
+          💡 اقترح حلقة
+        </button>
+      </div>
+    </nav>
 
     <main class="container main-flow">
       <!-- 1.2 Program Total Stats Strip -->
@@ -254,15 +269,17 @@
       <section id="flagship-spotlight-section" class="section flagship-spotlight-section" aria-label="الحلقات المميزة">
         <div class="dual-spotlights-grid">
           <!-- Spotlight 1: Long-Form 16:9 (Episode 12) -->
-          <article id="ep12-mentality" class="flagship-spotlight" data-episode-id="ep12-mentality" data-slug="ep12-mentality">
-            <div class="flagship-spotlight-glow" aria-hidden="true"></div>
+          <article id="ep12-mentality" class="comic-card flagship-spotlight" data-episode-id="ep12-mentality" data-slug="ep12-mentality">
             <div class="flagship-spotlight-inner">
               <div class="flagship-top-bar">
-                <span class="flagship-exclusive-badge">
+                <span class="comic-stamp comic-stamp--gold flagship-exclusive-badge">
                   <span class="flagship-live-dot" aria-hidden="true"></span>
-                  الحلقة الطويلة الخاصة | يعني إيه مينتاليتي؟ • 15:12
+                  الحلقة الطويلة الخاصة • 15:12
                 </span>
-                <span class="flagship-ep-tag" dir="ltr">EP 12 • 16:9</span>
+                <div class="spotlight-top-meta">
+                  <span class="views-counter-pill views-counter-pill--compact" data-spotlight-views="ep12-mentality" hidden></span>
+                  <span class="flagship-ep-tag" dir="ltr">EP 12 • 16:9</span>
+                </div>
               </div>
 
               <div class="flagship-grid">
@@ -311,7 +328,7 @@
 
                   <div class="flagship-cta-row">
                     <a
-                      class="flagship-cta-btn"
+                      class="comic-btn comic-btn--primary flagship-cta-btn"
                       href="https://youtu.be/m_0kdfnBqOQ"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -319,8 +336,16 @@
                       <svg class="flagship-cta-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
                       </svg>
-                      <span>شاهد الحلقة كاملة على يوتيوب (15:12)</span>
+                      <span>شاهد على يوتيوب (15:12)</span>
                     </a>
+                    <button
+                      type="button"
+                      class="comic-btn comic-btn--cream spotlight-sources-btn"
+                      data-sources-ep="ep12-mentality"
+                    >
+                      <span class="btn-icon" data-icon="archive" aria-hidden="true"></span>
+                      <span>مصادر الأرقام</span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -328,23 +353,24 @@
           </article>
 
           <!-- Spotlight 2: New Short-Form 9:16 (Episode 13) -->
-          <article id="ep13-mentality-egypt" class="short-spotlight" data-episode-id="ep13-mentality-egypt" data-slug="ep13-mentality-egypt">
-            <div class="short-spotlight-glow" aria-hidden="true"></div>
+          <article id="ep13-mentality-egypt" class="comic-card short-spotlight" data-episode-id="ep13-mentality-egypt" data-slug="ep13-mentality-egypt">
             <div class="short-spotlight-inner">
               <div class="short-top-bar">
-                <span class="short-exclusive-badge">
+                <span class="comic-stamp comic-stamp--crimson short-exclusive-badge">
                   <span class="short-live-dot" aria-hidden="true"></span>
                   أحدث حلقة قصيرة
                 </span>
-                <span class="short-ep-tag" dir="ltr">EP 13 • 9:16</span>
+                <div class="spotlight-top-meta">
+                  <span class="views-counter-pill views-counter-pill--compact" data-spotlight-views="ep13-mentality-egypt" hidden></span>
+                  <span class="short-ep-tag" dir="ltr">EP 13 • 9:16</span>
+                </div>
               </div>
 
-              <a
+              <button
+                type="button"
                 class="short-thumb-link"
-                href="https://www.instagram.com/reel/DhdTr9etP8m/?lqvp=MzRlODBiNWFlZA=="
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="شاهد الحلقة 13 مش أهم واحد (02:50)"
+                data-watch-ep="ep13-mentality-egypt"
+                aria-label="اختر منصة مشاهدة الحلقة 13 مش أهم واحد (02:50)"
               >
                 <div class="short-thumb-frame">
                   <img
@@ -364,7 +390,7 @@
                   </span>
                   <span class="short-duration-pill" dir="ltr">02:50</span>
                 </div>
-              </a>
+              </button>
 
               <div class="short-content">
                 <h2 id="short-spotlight-title" class="short-title">
@@ -381,30 +407,22 @@
                 </ul>
 
                 <div class="short-cta-row">
-                  <a
-                    class="short-cta-btn short-cta-btn--ig"
-                    href="https://www.instagram.com/reel/DhdTr9etP8m/?lqvp=MzRlODBiNWFlZA=="
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    class="comic-btn comic-btn--primary short-watch-btn"
+                    data-watch-ep="ep13-mentality-egypt"
                   >
-                    <span>إنستجرام ريلز</span>
-                  </a>
-                  <a
-                    class="short-cta-btn short-cta-btn--tt"
-                    href="https://www.tiktok.com/@korafielout/video/7724014853861510420"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    <span class="btn-icon" data-icon="play" aria-hidden="true"></span>
+                    <span>شاهد الآن (5 منصات)</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="comic-btn comic-btn--cream spotlight-sources-btn"
+                    data-sources-ep="ep13-mentality-egypt"
                   >
-                    <span>تيك توك</span>
-                  </a>
-                  <a
-                    class="short-cta-btn short-cta-btn--yt"
-                    href="https://youtube.com/shorts/533KDWdWdW0"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>يوتيوب شورتس</span>
-                  </a>
+                    <span class="btn-icon" data-icon="archive" aria-hidden="true"></span>
+                    <span>مصادر الأرقام</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -412,18 +430,8 @@
         </div>
       </section>
 
-      <!-- 2. Featured Episodes Grid -->
-      <section class="section" aria-labelledby="featured-section-title">
-        <div class="section-header">
-          <span class="section-kicker">الأرشيف الرئيسي</span>
-          <h2 id="featured-section-title" class="section-title">الحلقة المميزة</h2>
-        </div>
-
-        <div id="featured-episodes-grid" class="featured-episodes-grid"></div>
-      </section>
-
-      <!-- 3. Official Platforms Hub -->
-      <section class="section" aria-labelledby="platforms-section-title">
+      <!-- 2. Official Platforms Hub -->
+      <section id="platforms-section" class="section" aria-labelledby="platforms-section-title">
         <div class="section-header">
           <span class="section-kicker">حساباتنا الرسمية</span>
           <h2 id="platforms-section-title" class="section-title">تابع البرنامج</h2>
@@ -432,13 +440,14 @@
         <div id="platforms-grid" class="platforms-grid"></div>
       </section>
 
-      <!-- 4. Episodes Archive -->
-      <section class="section" aria-labelledby="archive-section-title">
+      <!-- 3. Episodes Archive -->
+      <section id="archive-section" class="section" aria-labelledby="archive-section-title">
         <div class="section-header">
           <span class="section-kicker">ملفات التحقيق</span>
           <h2 id="archive-section-title" class="section-title">أرشيف الحلقات</h2>
         </div>
 
+        <div id="archive-toolbar" class="archive-toolbar"></div>
         <div id="episodes-grid" class="episodes-grid"></div>
       </section>
 
@@ -523,6 +532,15 @@
         </div>
 
         <div class="modal-footer">
+          <button
+            id="watch-modal-sources-btn"
+            type="button"
+            class="comic-btn comic-btn--cream"
+            hidden
+          >
+            <span class="btn-icon" id="watch-modal-sources-icon" aria-hidden="true"></span>
+            <span>مصادر الأرقام</span>
+          </button>
           <button
             type="button"
             class="comic-btn comic-btn--dark modal-dismiss-btn"
@@ -667,18 +685,30 @@
       <div class="theme-meta">
         <div class="theme-top-row">
           <span id="theme-label" class="theme-label">شغّل تتر كورة في الأوت</span>
-          <span class="eq-bars" aria-hidden="true">
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-            <span class="eq-bar"></span>
-          </span>
+          <div class="theme-top-actions">
+            <span class="eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </span>
+            <button
+              id="theme-collapse-btn"
+              type="button"
+              class="theme-collapse-btn"
+              aria-label="تصغير أو تكبير مشغل التتر"
+              title="تصغير أو تكبير المشغّل"
+            >
+              —
+            </button>
+          </div>
         </div>
 
         <div class="theme-bottom-row">
           <div
             id="theme-progress-track"
             class="theme-progress-track"
+            dir="ltr"
             role="progressbar"
             aria-label="تقدم تتر البرنامج"
             aria-valuemin="0"

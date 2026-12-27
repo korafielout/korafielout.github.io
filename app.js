@@ -49,6 +49,55 @@
   let lastFocusedElement = null;
   let countdownInterval = null;
   let trailerInterval = null;
+  let archiveViewMode = 'pitch';
+  let archiveSortMode = 'views';
+  let archiveSearchQuery = '';
+  let currentWatchEpisode = null;
+  let latestViewsMap = {};
+
+  function formatCompactViews(n) {
+    const val = Math.max(0, Number(n) || 0);
+    if (val >= 1000000) {
+      return (val / 1000000).toFixed(2).replace(/\.?0+$/, '') + 'M+';
+    }
+    if (val >= 100000) {
+      return Math.round(val / 1000) + 'K+';
+    }
+    return val.toLocaleString('en-US') + '+';
+  }
+
+  function createPosterFrame(ep, extraClass) {
+    const frame = document.createElement('div');
+    frame.className =
+      'poster-frame' +
+      (extraClass ? ' ' + extraClass : '') +
+      (ep && ep.wideCover ? ' poster-frame--wide' : '');
+    frame.dataset.fallbackTitle = (ep && ep.title) || 'كورة في الأوت';
+
+    if (ep && ep.wideCover && ep.cover) {
+      const bgImg = document.createElement('img');
+      bgImg.className = 'poster-bg-blur';
+      bgImg.src = ep.cover;
+      bgImg.alt = '';
+      bgImg.setAttribute('aria-hidden', 'true');
+      bgImg.loading = 'lazy';
+      bgImg.decoding = 'async';
+      bgImg.addEventListener('error', function () {
+        bgImg.remove();
+      });
+      frame.appendChild(bgImg);
+    }
+
+    const img = document.createElement('img');
+    img.src = (ep && ep.cover) || '';
+    img.alt = 'غلاف حلقة: ' + ((ep && ep.title) || '');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    applyImageFallback(img, ep && ep.title);
+
+    frame.appendChild(img);
+    return frame;
+  }
 
   function setIcon(el, iconKey) {
     if (el && ICONS[iconKey]) {
@@ -419,6 +468,9 @@
 
   function computeEpisodeOvr(ep) {
     const views = getEpisodeTotalViews(ep);
+    if (views <= 0) {
+      return { ovr: null, isNew: true, tier: 'new' };
+    }
     const stats = ep && ep.stats && typeof ep.stats === 'object' ? ep.stats : null;
     const engagement = stats
       ? Math.max(0, Number(stats.likes) || 0) +
@@ -438,13 +490,115 @@
       ovr = 78 + Math.min(5, Math.floor((views - 10000) / 8000));
     } else if (views >= 3000) {
       ovr = 72 + Math.min(5, Math.floor((views - 3000) / 1400));
-    } else if (views > 0) {
+    } else {
       ovr = 66 + Math.min(5, Math.floor(views / 600));
     }
 
     if (engagement >= 5000) ovr = Math.min(99, ovr + 1);
     const tier = ovr >= 90 ? 'icon' : ovr >= 80 ? 'gold' : ovr >= 70 ? 'silver' : 'bronze';
-    return { ovr: ovr, tier: tier };
+    return { ovr: ovr, isNew: false, tier: tier };
+  }
+
+  function renderSportsTicker(data, viewsMap) {
+    const track = document.getElementById('sports-ticker-track');
+    if (!track || !data) return;
+
+    const episodes = Array.isArray(data.episodes) ? data.episodes : [];
+    const map = viewsMap && typeof viewsMap === 'object' ? viewsMap : {};
+    let totalViews = 0;
+    let topEp = null;
+    let topEpViews = 0;
+
+    episodes.forEach(function (ep) {
+      if (!ep || !ep.id) return;
+      const entry = map[ep.id];
+      const v = entry && entry.total > 0 ? entry.total : getEpisodeTotalViews(ep);
+      totalViews += v;
+      if (v > topEpViews) {
+        topEpViews = v;
+        topEp = ep;
+      }
+    });
+
+    const items = [];
+    if (totalViews > 0) {
+      items.push(
+        '🏆 كورة في الأوت يتخطى ' +
+          formatCompactViews(totalViews) +
+          ' مشاهدة عبر المنصات — شكراً يا كشّافين!'
+      );
+    }
+
+    const spotlightIds = data.spotlights || {};
+    const longEp = episodes.find(function (e) {
+      return e.id === spotlightIds.longId;
+    });
+    const shortEp = episodes.find(function (e) {
+      return e.id === spotlightIds.shortId;
+    });
+
+    if (longEp) {
+      items.push(
+        '🎬 الحلقة الطويلة الخاصة متاحة الآن: ' +
+          longEp.title +
+          (longEp.duration ? ' (' + longEp.duration + ')' : '')
+      );
+    }
+    if (shortEp) {
+      items.push('🆕 أحدث حلقة قصيرة: ' + shortEp.title);
+    }
+    if (topEp && topEpViews > 0) {
+      items.push(
+        '🔥 الأكثر مشاهدة: "' +
+          topEp.title.split('|')[0].trim() +
+          '" تتخطى ' +
+          formatCompactViews(topEpViews) +
+          ' مشاهدة!'
+      );
+    }
+    items.push('⚽ حلقة جديدة كل سبت وثلاثاء الساعة 6:00 مساءً بتوقيت القاهرة');
+
+    track.innerHTML = '';
+    const doubled = items.concat(items);
+    doubled.forEach(function (text) {
+      const span = document.createElement('span');
+      span.className = 'ticker-item';
+      span.textContent = text;
+      track.appendChild(span);
+    });
+  }
+
+  function setupSpotlights(data) {
+    const episodes = (data && Array.isArray(data.episodes)) ? data.episodes : [];
+    const byId = {};
+    episodes.forEach(function (ep) {
+      if (ep && ep.id) byId[ep.id] = ep;
+    });
+
+    document.querySelectorAll('[data-icon]').forEach(function (el) {
+      const iconKey = el.getAttribute('data-icon');
+      if (iconKey && ICONS[iconKey]) {
+        el.innerHTML = ICONS[iconKey];
+      }
+    });
+
+    document.querySelectorAll('[data-watch-ep]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const epId = el.getAttribute('data-watch-ep');
+        if (epId && byId[epId]) {
+          openWatchModal(byId[epId]);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-sources-ep]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const epId = el.getAttribute('data-sources-ep');
+        if (epId && byId[epId]) {
+          openSourcesModal(byId[epId].title, byId[epId].sources || []);
+        }
+      });
+    });
   }
 
   function buildPitchEpisodeCard(ep, posLabel, featuredEpisode, isFeaturedReleased, isMotm) {
@@ -458,13 +612,19 @@
 
     const ovrChip = document.createElement('span');
     ovrChip.className = 'ovr-chip';
-    ovrChip.title = 'تقييم الحلقة (OVR): ' + rating.ovr + ' من 99';
-    ovrChip.innerHTML =
-      '<span class="ovr-chip-num">' +
-      rating.ovr +
-      '</span><span class="ovr-chip-pos">' +
-      posLabel +
-      '</span>';
+    if (rating.isNew) {
+      ovrChip.title = 'حلقة جديدة — المشاهدات قيد التحديث';
+      ovrChip.innerHTML =
+        '<span class="ovr-chip-num">🆕</span><span class="ovr-chip-pos">جديد</span>';
+    } else {
+      ovrChip.title = 'تقييم الحلقة (OVR): ' + rating.ovr + ' من 99';
+      ovrChip.innerHTML =
+        '<span class="ovr-chip-num">' +
+        rating.ovr +
+        '</span><span class="ovr-chip-pos">' +
+        posLabel +
+        '</span>';
+    }
     card.appendChild(ovrChip);
 
     if (isMotm) {
@@ -482,19 +642,7 @@
       openWatchModal(ep);
     });
 
-    const frame = document.createElement('div');
-    frame.className = 'poster-frame';
-    frame.dataset.fallbackTitle = ep.title;
-
-    const img = document.createElement('img');
-    img.src = ep.cover;
-    img.alt = 'غلاف حلقة: ' + ep.title;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    applyImageFallback(img, ep.title);
-
-    frame.appendChild(img);
-    posterBtn.appendChild(frame);
+    posterBtn.appendChild(createPosterFrame(ep, ''));
 
     const body = document.createElement('div');
     body.className = 'pitch-player-body';
@@ -530,7 +678,13 @@
     const viewsPill = document.createElement('span');
     viewsPill.className = 'views-counter-pill views-counter-pill--compact pitch-views-pill';
     viewsPill.setAttribute('data-episode-views', ep.id);
-    viewsPill.hidden = true;
+    if (totalEpViews <= 0) {
+      viewsPill.classList.add('is-new-pill');
+      viewsPill.textContent = '🆕 نازلة حالا';
+      viewsPill.hidden = false;
+    } else {
+      viewsPill.hidden = true;
+    }
 
     const actions = document.createElement('div');
     actions.className = 'pitch-player-actions';
@@ -566,6 +720,98 @@
     return card;
   }
 
+  function setupArchiveToolbar(data) {
+    const toolbar = document.getElementById('archive-toolbar');
+    if (!toolbar || !data || !Array.isArray(data.episodes)) return;
+
+    toolbar.innerHTML = '';
+
+    const searchWrap = document.createElement('div');
+    searchWrap.className = 'archive-search-wrap';
+
+    const searchInput = document.createElement('input');
+    searchInput.id = 'archive-search-input';
+    searchInput.type = 'search';
+    searchInput.className = 'form-input archive-search-input';
+    searchInput.placeholder = 'ابحث عن حلقة أو لاعب...';
+    searchInput.setAttribute('aria-label', 'بحث في أرشيف الحلقات');
+    searchInput.value = archiveSearchQuery;
+    searchInput.addEventListener('input', function () {
+      archiveSearchQuery = (searchInput.value || '').trim();
+      renderEpisodes(data.episodes, data.featuredEpisode);
+    });
+    searchWrap.appendChild(searchInput);
+
+    const controlsGroup = document.createElement('div');
+    controlsGroup.className = 'archive-toolbar-controls';
+
+    const sortGroup = document.createElement('div');
+    sortGroup.className = 'archive-segmented';
+    sortGroup.setAttribute('role', 'group');
+    sortGroup.setAttribute('aria-label', 'ترتيب الحلقات');
+
+    const viewGroup = document.createElement('div');
+    viewGroup.className = 'archive-segmented';
+    viewGroup.setAttribute('role', 'group');
+    viewGroup.setAttribute('aria-label', 'طريقة عرض الأرشيف');
+
+    function syncActiveButtons() {
+      sortGroup.querySelectorAll('button').forEach(function (btn) {
+        const active = btn.dataset.sort === archiveSortMode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      viewGroup.querySelectorAll('button').forEach(function (btn) {
+        const active = btn.dataset.view === archiveViewMode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    [
+      { id: 'views', label: 'الأكثر مشاهدة' },
+      { id: 'newest', label: 'الأحدث' }
+    ].forEach(function (item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'archive-seg-btn';
+      btn.dataset.sort = item.id;
+      btn.textContent = item.label;
+      btn.addEventListener('click', function () {
+        if (archiveSortMode === item.id) return;
+        archiveSortMode = item.id;
+        syncActiveButtons();
+        renderEpisodes(data.episodes, data.featuredEpisode);
+      });
+      sortGroup.appendChild(btn);
+    });
+
+    [
+      { id: 'pitch', label: '⚽ ملعب' },
+      { id: 'grid', label: '📋 شبكة' }
+    ].forEach(function (item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'archive-seg-btn';
+      btn.dataset.view = item.id;
+      btn.textContent = item.label;
+      btn.addEventListener('click', function () {
+        if (archiveViewMode === item.id) return;
+        archiveViewMode = item.id;
+        syncActiveButtons();
+        renderEpisodes(data.episodes, data.featuredEpisode);
+      });
+      viewGroup.appendChild(btn);
+    });
+
+    syncActiveButtons();
+    controlsGroup.appendChild(sortGroup);
+    controlsGroup.appendChild(viewGroup);
+
+    toolbar.appendChild(searchWrap);
+    toolbar.appendChild(controlsGroup);
+  }
+
   function renderEpisodes(episodes, featuredEpisode) {
     const grid = document.getElementById('episodes-grid');
     if (!grid || !Array.isArray(episodes)) return;
@@ -573,7 +819,70 @@
     const targetMs = featuredEpisode ? Date.parse(featuredEpisode.releaseIso) : 0;
     const isFeaturedReleased = !Number.isFinite(targetMs) || Date.now() >= targetMs;
 
-    // Sort by views descending for the 4-4-2 Starting XI; latest featured stays in the XI
+    const query = archiveSearchQuery.toLowerCase();
+    const filtered = query
+      ? episodes.filter(function (ep) {
+          const hay = [
+            ep.title || '',
+            ep.summary || '',
+            ep.badge || '',
+            Array.isArray(ep.pills) ? ep.pills.join(' ') : ''
+          ]
+            .join(' ')
+            .toLowerCase();
+          return hay.indexOf(query) !== -1;
+        })
+      : episodes.slice();
+
+    const useGridMode =
+      Boolean(query) || archiveViewMode === 'grid' || archiveSortMode === 'newest';
+
+    if (useGridMode) {
+      const list = filtered.slice();
+      if (archiveSortMode === 'views') {
+        list.sort(function (a, b) {
+          return getEpisodeTotalViews(b) - getEpisodeTotalViews(a);
+        });
+      }
+
+      grid.innerHTML = '';
+      grid.className = 'archive-cards-grid';
+
+      if (list.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'comic-card archive-empty-state';
+        const msg = document.createElement('p');
+        msg.textContent = 'مفيش حلقات مطابقة لبحثك "' + archiveSearchQuery + '".';
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'comic-btn comic-btn--gold';
+        resetBtn.textContent = 'مسح البحث';
+        resetBtn.addEventListener('click', function () {
+          archiveSearchQuery = '';
+          const inp = document.getElementById('archive-search-input');
+          if (inp) inp.value = '';
+          renderEpisodes(episodes, featuredEpisode);
+        });
+        empty.appendChild(msg);
+        empty.appendChild(resetBtn);
+        grid.appendChild(empty);
+        return;
+      }
+
+      list.forEach(function (ep, idx) {
+        const isMotm = archiveSortMode === 'views' && !query && idx === 0 && getEpisodeTotalViews(ep) > 0;
+        const card = buildPitchEpisodeCard(ep, 'حلقة', featuredEpisode, isFeaturedReleased, isMotm);
+        card.classList.add('archive-grid-card');
+        grid.appendChild(card);
+      });
+
+      if (Object.keys(latestViewsMap).length > 0) {
+        applyEpisodeViewsMap(latestViewsMap, featuredEpisode);
+      }
+      return;
+    }
+
+    // Sort by views descending for the Tactical Pitch Starting XI
     const sorted = episodes.slice().sort(function (a, b) {
       const diff = getEpisodeTotalViews(b) - getEpisodeTotalViews(a);
       if (diff !== 0) return diff;
@@ -582,20 +891,27 @@
       return 0;
     });
 
-    // Keep newly pinned episodes (e.g. ep13) and the featured episode inside Starting XI even before views accrue
+    // Pin up to 2 newly released episodes (pinnedInXI) inside Starting XI without duplicating or exceeding 11
     if (sorted.length > 11) {
-      const pinnedList = sorted.filter(function (e) {
-        return e.pinnedInXI || (featuredEpisode && e.id === featuredEpisode.id);
-      });
-      pinnedList.forEach(function (pinnedItem, offset) {
-        const idx = sorted.findIndex(function (e) {
-          return e.id === pinnedItem.id;
+      const pinnedIds = sorted
+        .filter(function (e) {
+          return e.pinnedInXI || (featuredEpisode && e.id === featuredEpisode.id);
+        })
+        .slice(0, 2)
+        .map(function (e) {
+          return e.id;
         });
-        if (idx >= 11) {
-          sorted.splice(idx, 1);
-          sorted.splice(Math.max(0, 10 - offset), 0, pinnedItem);
+
+      const needsMove = [];
+      for (let i = sorted.length - 1; i >= 11; i -= 1) {
+        if (pinnedIds.indexOf(sorted[i].id) !== -1) {
+          needsMove.unshift(sorted.splice(i, 1)[0]);
         }
-      });
+      }
+      if (needsMove.length > 0) {
+        const insertAt = Math.max(0, 11 - needsMove.length);
+        Array.prototype.splice.apply(sorted, [insertAt, 0].concat(needsMove));
+      }
     }
 
     const startingXI = sorted.slice(0, 11);
@@ -624,12 +940,9 @@
     pitchHeader.className = 'tactical-pitch-header';
 
     const titleSide = document.createElement('div');
-    titleSide.style.display = 'flex';
-    titleSide.style.flexWrap = 'wrap';
-    titleSide.style.alignItems = 'center';
-    titleSide.style.gap = '8px';
+    titleSide.className = 'pitch-title-side';
     titleSide.innerHTML =
-      '<span class="comic-stamp comic-stamp--gold">تشكيل ' + fmt.label + '</span>' +
+      '<span class="comic-stamp comic-stamp--gold">تشكيل <bdi dir="ltr">' + fmt.label + '</bdi></span>' +
       '<span class="tactical-pitch-subtitle">مرتب حسب الأكثر مشاهدة</span>';
 
     const controlsBar = document.createElement('div');
@@ -650,7 +963,6 @@
         activeFormation = fKey;
         playRefereeWhistle();
         renderEpisodes(episodes, featuredEpisode);
-        setupLiveViewsCounter(window.SHOW_DATA);
       });
       switcher.appendChild(fBtn);
     });
@@ -721,7 +1033,7 @@
     pitchMarkings.setAttribute('aria-hidden', 'true');
     pitch.appendChild(pitchMarkings);
 
-    const motmId = startingXI[0] ? startingXI[0].id : '';
+    const motmId = startingXI[0] && getEpisodeTotalViews(startingXI[0]) > 0 ? startingXI[0].id : '';
     rows.forEach(function (row) {
       if (!row.items.length) return;
       const rowEl = document.createElement('div');
@@ -778,6 +1090,10 @@
     sideline.appendChild(benchCard);
     grid.appendChild(pitch);
     grid.appendChild(sideline);
+
+    if (Object.keys(latestViewsMap).length > 0) {
+      applyEpisodeViewsMap(latestViewsMap, featuredEpisode);
+    }
   }
 
   /* ==========================================================================
@@ -794,21 +1110,29 @@
 
   function openWatchModal(episode) {
     if (!episode) return;
+    currentWatchEpisode = episode;
     const titleEl = document.getElementById('watch-modal-title');
     const thumbEl = document.getElementById('watch-modal-thumb');
     const listEl = document.getElementById('watch-platforms-list');
+    const sourcesBtn = document.getElementById('watch-modal-sources-btn');
     if (!titleEl || !listEl) return;
 
     titleEl.textContent = episode.title || 'اختر المنصة';
 
     if (thumbEl) {
+      thumbEl.classList.toggle('watch-modal-thumb--wide', Boolean(episode.wideCover));
+      thumbEl.removeAttribute('src');
       if (episode.cover) {
-        thumbEl.src = episode.cover;
         thumbEl.alt = episode.title || '';
+        thumbEl.src = episode.cover;
         thumbEl.hidden = false;
       } else {
         thumbEl.hidden = true;
       }
+    }
+
+    if (sourcesBtn) {
+      sourcesBtn.hidden = false;
     }
 
     listEl.innerHTML = '';
@@ -987,6 +1311,7 @@
       openSuggestFlow(brand);
     });
 
+    ctaBtn.setAttribute('data-open-suggest', '');
     ctaCard.appendChild(ctaStamp);
     ctaCard.appendChild(ctaTitle);
     ctaCard.appendChild(ctaDesc);
@@ -1014,15 +1339,37 @@
     const timeEl = document.getElementById('theme-time');
     const trackEl = document.getElementById('theme-progress-track');
     const fillEl = document.getElementById('theme-progress-fill');
+    const collapseBtn = document.getElementById('theme-collapse-btn');
 
     if (!player || !audio || !toggleBtn || !toggleIcon) return;
 
     const idleTitle = (config && config.title) || 'شغّل تتر كورة في الأوت';
+    const compactTitle = 'تتر البرنامج';
     const playingTitle = (config && config.playingTitle) || 'جاري تشغيل تتر البرنامج';
     let totalDuration = (config && config.defaultDurationSeconds) || 121;
+    const isMobileInit =
+      window.matchMedia && window.matchMedia('(max-width: 719px)').matches;
 
     if (config && config.src && audio.getAttribute('src') !== config.src) {
       audio.src = config.src;
+    }
+
+    function setCollapsedUI(collapsed) {
+      player.classList.toggle('is-collapsed', collapsed);
+      if (collapseBtn) {
+        collapseBtn.textContent = collapsed ? '▴' : '—';
+        collapseBtn.setAttribute(
+          'aria-label',
+          collapsed ? 'تكبير مشغل التتر' : 'تصغير مشغل التتر'
+        );
+      }
+      if (labelEl) {
+        if (collapsed) {
+          labelEl.textContent = audio.paused ? compactTitle : 'جاري التشغيل';
+        } else {
+          labelEl.textContent = audio.paused ? idleTitle : playingTitle;
+        }
+      }
     }
 
     function syncDurationFromMetadata() {
@@ -1047,18 +1394,41 @@
       toggleBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
       toggleBtn.setAttribute('aria-label', isPlaying ? 'إيقاف تتر كورة في الأوت' : 'تشغيل تتر كورة في الأوت');
       setIcon(toggleIcon, isPlaying ? 'pause' : 'play');
-      if (labelEl) labelEl.textContent = isPlaying ? playingTitle : idleTitle;
+      if (labelEl) {
+        if (player.classList.contains('is-collapsed')) {
+          labelEl.textContent = isPlaying ? 'جاري التشغيل' : compactTitle;
+        } else {
+          labelEl.textContent = isPlaying ? playingTitle : idleTitle;
+        }
+      }
     }
 
     setPlayingUI(false);
+    setCollapsedUI(Boolean(isMobileInit));
     if (audio.readyState >= 1) {
       syncDurationFromMetadata();
     } else {
       updateTimeAndBar();
     }
 
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', function (event) {
+        event.stopPropagation();
+        setCollapsedUI(!player.classList.contains('is-collapsed'));
+      });
+    }
+
+    player.addEventListener('click', function (event) {
+      if (!player.classList.contains('is-collapsed')) return;
+      if (event.target === toggleBtn || toggleBtn.contains(event.target)) return;
+      setCollapsedUI(false);
+    });
+
     toggleBtn.addEventListener('click', function () {
       if (audio.paused) {
+        if (player.classList.contains('is-collapsed')) {
+          setCollapsedUI(false);
+        }
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise
@@ -1653,9 +2023,43 @@
       ? sources
       : ['سيتم إضافة روابط المصادر التفصيلية قريباً'];
 
-    items.forEach(function (src) {
+    const urlRe = /(https?:\/\/[^\s)]+)/g;
+
+    items.forEach(function (rawSrc) {
+      const src = String(rawSrc || '');
       const li = document.createElement('li');
-      li.textContent = src;
+      const matches = src.match(urlRe);
+
+      if (!matches || matches.length === 0) {
+        li.textContent = src;
+        listEl.appendChild(li);
+        return;
+      }
+
+      const firstUrl = matches[0];
+      const labelPart = src
+        .replace(firstUrl, '')
+        .replace(/[:\-–—]\s*$/, '')
+        .trim();
+
+      if (labelPart) {
+        const textSpan = document.createElement('span');
+        textSpan.className = 'source-text';
+        textSpan.textContent = labelPart + ' ';
+        li.appendChild(textSpan);
+      }
+
+      const link = document.createElement('a');
+      link.className = 'source-link';
+      link.href = firstUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'فتح المصدر ↗';
+      try {
+        const host = new URL(firstUrl).hostname.replace(/^www\./, '');
+        link.title = host;
+      } catch (_) {}
+      li.appendChild(link);
       listEl.appendChild(li);
     });
 
@@ -1688,8 +2092,26 @@
       }
     });
 
+    const watchSourcesBtn = document.getElementById('watch-modal-sources-btn');
+    if (watchSourcesBtn) {
+      watchSourcesBtn.addEventListener('click', function () {
+        const ep = currentWatchEpisode;
+        const watchModal = document.getElementById('watch-modal');
+        if (watchModal) closeModal(watchModal);
+        if (ep) {
+          openSourcesModal(ep.title, ep.sources || []);
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-open-suggest]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openSuggestFlow(brand);
+      });
+    });
+
     const openSuggestBtn = document.getElementById('open-suggest-btn');
-    if (openSuggestBtn) {
+    if (openSuggestBtn && !openSuggestBtn.hasAttribute('data-open-suggest')) {
       openSuggestBtn.addEventListener('click', function () {
         openSuggestFlow(brand);
       });
@@ -1883,7 +2305,7 @@
   function downloadIcsReminder(trailer, startMs, endMs, siteUrl) {
     const summary = 'كورة في الأوت: ' + (trailer.title || 'حلقة جديدة');
     const description = (trailer.description || '') + '\n\nرابط البرنامج: ' + siteUrl;
-    const uid = 'korafielout-' + startMs + '@korafielout.github.io';
+    const uid = 'korafielout-' + startMs + '@korafielout.pages.dev';
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -2051,7 +2473,7 @@
     if (Number.isFinite(targetMs)) {
       const durationMs = (Number(trailer.durationMinutes) || 15) * 60000;
       const endMs = targetMs + durationMs;
-      const siteUrl = 'https://korafielout.github.io/';
+      const siteUrl = 'https://korafielout.pages.dev/';
 
       if (gcalBtn) {
         gcalBtn.href = buildGoogleCalendarUrl(trailer, targetMs, endMs, siteUrl);
@@ -2077,6 +2499,7 @@
     setIcon(document.getElementById('countdown-icon'), 'clock');
     setIcon(document.getElementById('featured-play-icon'), 'play');
     setIcon(document.getElementById('featured-sources-icon'), 'archive');
+    setIcon(document.getElementById('watch-modal-sources-icon'), 'archive');
     setIcon(document.getElementById('opinion-download-icon'), 'download');
     setIcon(document.getElementById('opinion-share-icon'), 'copy');
     setIcon(document.getElementById('footer-mail-icon'), 'mail');
@@ -2164,6 +2587,7 @@
 
     let numEl = pillEl.querySelector('.views-counter-num');
     if (!numEl) {
+      pillEl.classList.remove('is-new-pill');
       pillEl.innerHTML =
         '<span class="views-live-dot" aria-hidden="true"></span>' +
         '<span class="views-counter-num">0</span>' +
@@ -2183,6 +2607,19 @@
 
   function applyEpisodeViewsMap(viewsMap, featuredEpisode) {
     if (!viewsMap || typeof viewsMap !== 'object') return;
+
+    document.querySelectorAll('[data-spotlight-views]').forEach(function (pill) {
+      const epId = pill.getAttribute('data-spotlight-views');
+      if (!epId) return;
+      const entry = viewsMap[epId];
+      if (entry && entry.total > 0) {
+        updateViewsPillElement(pill, entry);
+      } else {
+        pill.classList.add('is-new-pill');
+        pill.textContent = '🆕 نازلة حالا';
+        pill.hidden = false;
+      }
+    });
 
     Object.keys(viewsMap).forEach(function (epId) {
       const featuredPill = document.querySelector('[data-featured-views="' + epId + '"]');
@@ -2221,10 +2658,10 @@
       data.episodes.forEach(collectEpisode);
     }
 
-    if (Object.keys(localViews).length > 0) {
-      applyEpisodeViewsMap(localViews, data.featuredEpisode);
-    }
-    renderProgramStats(data, localViews);
+    latestViewsMap = Object.assign({}, localViews);
+    applyEpisodeViewsMap(latestViewsMap, data.featuredEpisode);
+    renderProgramStats(data, latestViewsMap);
+    renderSportsTicker(data, latestViewsMap);
 
     if (!window.fetch) return;
 
@@ -2239,6 +2676,8 @@
       .then(function (payload) {
         if (!payload || !payload.episodes || typeof payload.episodes !== 'object') return;
         const merged = Object.assign({}, localViews);
+        let didIncrease = false;
+
         Object.keys(payload.episodes).forEach(function (epId) {
           const remoteEntry = normalizeViewsEntry(payload.episodes[epId]);
           const localEntry = localViews[epId];
@@ -2252,15 +2691,34 @@
             };
             combined.total =
               combined.youtube + combined.tiktok + combined.instagram + combined.facebook + combined.x;
+            if (combined.total > localEntry.total) didIncrease = true;
             if (combined.total > 0) merged[epId] = combined;
           } else if (remoteEntry) {
+            didIncrease = true;
             merged[epId] = remoteEntry;
           }
         });
 
         if (Object.keys(merged).length > 0) {
-          applyEpisodeViewsMap(merged, data.featuredEpisode);
+          latestViewsMap = merged;
+          if (didIncrease && Array.isArray(data.episodes)) {
+            data.episodes.forEach(function (ep) {
+              if (ep && ep.id && merged[ep.id]) {
+                ep.views = {
+                  youtube: merged[ep.id].youtube,
+                  tiktok: merged[ep.id].tiktok,
+                  instagram: merged[ep.id].instagram,
+                  facebook: merged[ep.id].facebook,
+                  x: merged[ep.id].x
+                };
+              }
+            });
+            renderEpisodes(data.episodes, data.featuredEpisode);
+          } else {
+            applyEpisodeViewsMap(merged, data.featuredEpisode);
+          }
           renderProgramStats(data, merged);
+          renderSportsTicker(data, merged);
         }
       })
       .catch(function () {
@@ -2330,7 +2788,7 @@
     const prefersReduced =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const targets = document.querySelectorAll(
-      '.stat-tile, .section-header, .featured-card, .opinion-card, .next-vote-card, .platform-card, .episode-card, .hof-card'
+      '.stat-tile, .platform-card, .hof-card'
     );
     if (!targets.length || prefersReduced || !('IntersectionObserver' in window)) return;
 
@@ -2343,12 +2801,12 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
     );
 
     targets.forEach(function (el) {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.96) {
+      if (rect.top < window.innerHeight * 0.98) {
         el.classList.add('is-visible');
         return;
       }
@@ -2661,9 +3119,15 @@
     initStaticIcons();
     renderBrand(data.brand);
     renderUpcomingTrailer(data.upcomingTrailer);
+    setupSpotlights(data);
     renderFeaturedEpisodes(data.featuredEpisodes, data.featuredEpisode);
-    const refreshOpinionFn = setupOpinionGenerator(data.featuredEpisode, data.brand);
+    const hasOpinionSection = Boolean(document.getElementById('opinion-section'));
+    const hasNextVoteSection = Boolean(document.getElementById('next-episode-vote-section'));
+    const refreshOpinionFn = hasOpinionSection
+      ? setupOpinionGenerator(data.featuredEpisode, data.brand)
+      : null;
     renderPlatforms(data.platforms);
+    setupArchiveToolbar(data);
     renderEpisodes(data.episodes, data.featuredEpisode);
     renderHallOfFame(data.hallOfFame, data.brand, data.episodes, data.featuredEpisode);
     setupModals(data.brand);
@@ -2676,23 +3140,24 @@
     }
     setupThemePlayer(data.themeAudio);
     setupLiveViewsCounter(data);
-    setupLivePolls(data);
-    setupScrollReveal();
-
-    if (window.fetch) {
-      fetch('/api/config', { headers: { Accept: 'application/json' } })
-        .then(function (res) {
-          if (!res.ok) return null;
-          const ct = res.headers.get('content-type') || '';
-          return ct.indexOf('application/json') !== -1 ? res.json() : null;
-        })
-        .then(function (payload) {
-          if (payload && payload.config) {
-            applyRemoteConfig(data, payload.config, refreshOpinionFn);
-          }
-        })
-        .catch(function () {});
+    if (hasOpinionSection || hasNextVoteSection) {
+      setupLivePolls(data);
+      if (window.fetch) {
+        fetch('/api/config', { headers: { Accept: 'application/json' } })
+          .then(function (res) {
+            if (!res.ok) return null;
+            const ct = res.headers.get('content-type') || '';
+            return ct.indexOf('application/json') !== -1 ? res.json() : null;
+          })
+          .then(function (payload) {
+            if (payload && payload.config) {
+              applyRemoteConfig(data, payload.config, refreshOpinionFn);
+            }
+          })
+          .catch(function () {});
+      }
     }
+    setupScrollReveal();
   }
 
   if (document.readyState === 'loading') {

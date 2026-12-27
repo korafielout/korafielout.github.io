@@ -78,90 +78,16 @@ window.SHOW_DATA = {
     }
   ],
 
-  featuredEpisode: {
-    id: 'ep11-amr-zaki',
-    title: 'عمرو زكي: أسطورة الـ 63 يوم ولغز الـ 250 مليون',
-    badgeBeforeRelease: 'كشف حساب بالأرقام',
-    badgeAfterRelease: 'متاحة الآن',
-    // توقيت القاهرة (+02:00): الثلاثاء 22 ديسمبر 2026
-    releaseIso: '2026-12-22T18:00:00+02:00',
-    cover: 'assets/ep11-amr-zaki.webp',
-    links: {
-      youtube: 'https://youtube.com/shorts/ABQRjbaP0R0',
-      tiktok: 'https://www.tiktok.com/@korafielout/video/7722153967190379796',
-      instagram: 'https://www.instagram.com/p/DhQZ-40B-XV/',
-      facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
-      x: 'https://x.com/korafielout/status/2135405709806473634'
-    },
-    views: { youtube: 27627, tiktok: 4581, instagram: 15302, facebook: 12227, x: 0 },
-    stats: { likes: 717, comments: 25, shares: 20, saves: 18 },
-    ctaBeforeRelease: 'اختر المنصة وتابع العرض',
-    ctaAfterRelease: 'شاهد الحلقة الآن',
-    summary:
-      'رجع قبل ماتش ليفربول بـ 24 ساعة وقال لستيف بروس "زكي محتاج إجازة"، وتاني يوم هزّ أنفيلد بثنائية! لكن بالأرقام: أهدافه من اللعب المفتوح في إنجلترا خلصت في 63 يوم، وقصة الـ 250 مليون إسترليني طلعت غلطة ترجمة ضربت الرقم في 9.',
-    sources: [
-      'FBref (إحصاءات عمرو زكي الرسمية): https://fbref.com/en/players/fb1fca2e/Amr-Zaki',
-      'LFChistory (أرشيف ليفربول 3-2 ويجان، 18 أكتوبر 2008): https://www.lfchistory.net/games/5126',
-      'RSSSF (السجل الدولي لعمرو زكي مع منتخب مصر): https://www.rsssf.org/miscellaneous/amrzaki-intlg.html',
-      'بودكاست The Good, The Bad & The Football (شهادة ستيف بروس): https://www.youtube.com/watch?v=oZw44izU92I',
-      'The Guardian (تصريح ستيف بروس، 3 أبريل 2009): https://www.theguardian.com/football/2009/apr/03/steve-bruce-amr-zaki-wigan-athletic',
-      'Planet Football (تفكيك رقم الـ 250 مليون جنيه): https://www.planetfootball.com/nostalgia/amr-zaki-from-better-than-messi-to-worse-than-mido'
-    ],
-    debate: {
-      sectionKicker: 'محكمة الأوت',
-      sectionTitle: 'صمّم كارت رأيك للستوري',
-      question: 'محكمة الأوت: مين اللي ضيّع مسيرة عمرو زكي؟',
-      defaultName: 'مشاهد من كورة في الأوت',
-      handleWatermark: '@korafielout',
-      siteUrl: 'korafielout.pages.dev',
-      downloadFilename: 'korafielout-opinion.png',
-      choices: [
-        {
-          id: '1',
-          accent: 'gold',
-          label: 'عقليته وعدم احترافيته'
-        },
-        {
-          id: '2',
-          accent: 'crimson',
-          label: 'إدارة الزمالك وإصابة ركبته'
-        }
-      ]
-    }
+  featuredEpisode: null,
+  featuredEpisodes: [],
+
+  spotlights: {
+    longId: 'ep12-mentality',
+    shortId: 'ep13-mentality-egypt'
   },
-  featuredEpisodes: [
-    {
-      id: 'ep11-amr-zaki',
-      title: 'عمرو زكي: أسطورة الـ 63 يوم ولغز الـ 250 مليون',
-      badgeBeforeRelease: 'كشف حساب بالأرقام',
-      badgeAfterRelease: 'متاحة الآن',
-      releaseIso: '2026-12-22T18:00:00+02:00',
-      cover: 'assets/ep11-amr-zaki.webp',
-      links: {
-        youtube: 'https://youtube.com/shorts/ABQRjbaP0R0',
-        tiktok: 'https://www.tiktok.com/@korafielout/video/7722153967190379796',
-        instagram: 'https://www.instagram.com/p/DhQZ-40B-XV/',
-        facebook: 'https://www.facebook.com/share/v/153uNvaGejP/',
-        x: 'https://x.com/korafielout/status/2135405709806473634'
-      },
-      views: { youtube: 27627, tiktok: 4581, instagram: 15302, facebook: 12227, x: 0 },
-      stats: { likes: 717, comments: 25, shares: 20, saves: 18 },
-      ctaBeforeRelease: 'اختر المنصة وتابع العرض',
-      ctaAfterRelease: 'شاهد الحلقة الآن',
-      summary:
-        'رجع قبل ماتش ليفربول بـ 24 ساعة وقال لستيف بروس "زكي محتاج إجازة"، وتاني يوم هزّ أنفيلد بثنائية! لكن بالأرقام: أهدافه من اللعب المفتوح في إنجلترا خلصت في 63 يوم، وقصة الـ 250 مليون إسترليني طلعت غلطة ترجمة ضربت الرقم في 9.',
-      sources: [
-        'FBref (إحصاءات عمرو زكي الرسمية): https://fbref.com/en/players/fb1fca2e/Amr-Zaki',
-        'LFChistory (أرشيف ليفربول 3-2 ويجان، 18 أكتوبر 2008): https://www.lfchistory.net/games/5126',
-        'RSSSF (السجل الدولي لعمرو زكي مع منتخب مصر): https://www.rsssf.org/miscellaneous/amrzaki-intlg.html',
-        'بودكاست The Good, The Bad & The Football (شهادة ستيف بروس): https://www.youtube.com/watch?v=oZw44izU92I',
-        'The Guardian (تصريح ستيف بروس، 3 أبريل 2009): https://www.theguardian.com/football/2009/apr/03/steve-bruce-amr-zaki-wigan-athletic',
-        'Planet Football (تفكيك رقم الـ 250 مليون جنيه): https://www.planetfootball.com/nostalgia/amr-zaki-from-better-than-messi-to-worse-than-mido'
-      ]
-    }
-  ],
+
   nextEpisodeVote: {
-    enabled: true,
+    enabled: false,
     pollId: 'next-ep-sat-2026-12-19',
     sectionKicker: 'اختيار الجمهور',
     sectionTitle: 'صوّت للحلقة الجاية',
@@ -177,11 +103,13 @@ window.SHOW_DATA = {
     {
       id: 'ep13-mentality-egypt',
       slug: 'ep13-mentality-egypt',
+      format: 'short',
       title: 'مش أهم واحد! - ليه لعيب الكورة في مصر فوق القانون؟',
       cover: 'assets/ep13_cover.webp',
       duration: '02:50',
       badge: 'أحدث حلقة قصيرة',
       pinnedInXI: true,
+      pills: ['13 ساعة شغل', '110 ضعف', '02:50'],
       summary:
         'الشحات اتعاقب بـ 20 ألف جنيه، يعني أجر 13 ساعة ونص شغل. ولاعب في الدرجة التالتة خد 8 ماتشات فورا من غير تظلمات. وفي أوروبا نفس الغلطة بتكلفك أسبوعين مرتب إجباري، يعني أكتر من 110 ضعف غرامة الدوري المصري.',
       links: {
@@ -200,7 +128,37 @@ window.SHOW_DATA = {
       ]
     },
     {
+      id: 'ep12-mentality',
+      slug: 'ep12-mentality',
+      format: 'long',
+      wideCover: true,
+      pinnedInXI: true,
+      title: 'يعني إيه مينتاليتي؟ ليه الموهبة وحدها فشلت في أوروبا',
+      cover: 'assets/thumb_a_yt.jpg',
+      duration: '15:12',
+      badge: 'حلقة طويلة خاصة',
+      pills: ['ميزان لندن', 'تذكرة 160 يورو', 'اختبار الدكة', 'فجوة التأسيس', 'محكمة الأوت'],
+      summary:
+        '5 اختبارات بالأرقام والوقائع لحسم جدل عقلية اللاعب المصري في أوروبا: من تذكرة قطر رياض محرز بـ 160 يورو، لميزان عادل تعرابت، لصمود النني، لفجوة التأسيس في المغرب والجزائر.',
+      links: {
+        youtube: 'https://youtu.be/m_0kdfnBqOQ',
+        tiktok: '',
+        instagram: '',
+        facebook: '',
+        x: ''
+      },
+      views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+      stats: { likes: 0, comments: 0, shares: 0, saves: 0 },
+      sources: [
+        'اختبار تذكرة الـ 160 يورو: قصة تجربة رياض محرز في لوهافر وبداية مسيرته في فرنسا',
+        'اختبار ميزان لندن: أرشيف وتصريحات عادل تعرابت وكوينز بارك رينجرز حول اللياقة والانضباط',
+        'اختبار الدكة والاستمرارية: سجل محمد النني في الدوري الإنجليزي مع آرسنال (Transfermarkt & Premier League)',
+        'فجوة التأسيس والأكاديميات: مقارنة أعداد المحترفين في الدوريات الأوروبية الخمسة الكبرى بين مصر والمغرب والجزائر (FBref & Transfermarkt)'
+      ]
+    },
+    {
       id: 'ep11-amr-zaki',
+      wideCover: true,
       title: 'عمرو زكي: أسطورة الـ 63 يوم ولغز الـ 250 مليون',
       cover: 'assets/ep11-amr-zaki.webp',
       badge: 'كشف حساب بالأرقام',
