@@ -812,6 +812,178 @@
     toolbar.appendChild(controlsGroup);
   }
 
+  function buildLongEpisodeCard(ep) {
+    const rating = computeEpisodeOvr(ep);
+    const totalEpViews = getEpisodeTotalViews(ep);
+    const card = document.createElement('article');
+    card.className = 'comic-card long-archive-card pitch-card--' + rating.tier;
+    card.setAttribute('data-ep-id', ep.id);
+
+    const thumbBtn = document.createElement('button');
+    thumbBtn.type = 'button';
+    thumbBtn.className = 'long-archive-thumb-btn';
+    thumbBtn.setAttribute('aria-label', 'اختر منصة مشاهدة: ' + ep.title);
+    thumbBtn.addEventListener('click', function () {
+      openWatchModal(ep);
+    });
+
+    const thumbFrame = document.createElement('div');
+    thumbFrame.className = 'long-archive-thumb-frame';
+
+    const img = document.createElement('img');
+    img.className = 'long-archive-thumb-img';
+    img.src = ep.cover || '';
+    img.alt = 'غلاف حلقة: ' + (ep.title || '');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    thumbFrame.appendChild(img);
+
+    const scrim = document.createElement('div');
+    scrim.className = 'long-archive-thumb-scrim';
+    scrim.setAttribute('aria-hidden', 'true');
+    thumbFrame.appendChild(scrim);
+
+    const playOverlay = document.createElement('span');
+    playOverlay.className = 'long-archive-play-btn';
+    playOverlay.setAttribute('aria-hidden', 'true');
+    playOverlay.innerHTML = ICONS.play;
+    thumbFrame.appendChild(playOverlay);
+
+    const ovrChip = document.createElement('span');
+    ovrChip.className = 'ovr-chip';
+    if (rating.isNew) {
+      ovrChip.title = 'حلقة طويلة جديدة — المشاهدات قيد التحديث';
+      ovrChip.innerHTML =
+        '<span class="ovr-chip-num">🆕</span><span class="ovr-chip-pos">جديد</span>';
+    } else {
+      ovrChip.title = 'تقييم الحلقة (OVR): ' + rating.ovr + ' من 99';
+      ovrChip.innerHTML =
+        '<span class="ovr-chip-num">' + rating.ovr + '</span><span class="ovr-chip-pos">طويلة</span>';
+    }
+    thumbFrame.appendChild(ovrChip);
+
+    if (ep.duration) {
+      const durPill = document.createElement('span');
+      durPill.className = 'long-archive-duration-pill';
+      durPill.dir = 'ltr';
+      durPill.textContent = ep.duration;
+      thumbFrame.appendChild(durPill);
+    }
+
+    thumbBtn.appendChild(thumbFrame);
+
+    const body = document.createElement('div');
+    body.className = 'long-archive-body';
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'long-archive-meta';
+
+    const badge = document.createElement('span');
+    badge.className = 'comic-stamp comic-stamp--gold long-archive-badge';
+    badge.textContent = ep.badge || 'حلقة طويلة خاصة';
+    metaRow.appendChild(badge);
+
+    if (totalEpViews >= 100000) {
+      const heatChip = document.createElement('span');
+      heatChip.className = 'heat-chip';
+      heatChip.textContent = '🔥 مولّعة';
+      metaRow.appendChild(heatChip);
+    } else if (totalEpViews >= 20000) {
+      const heatChip = document.createElement('span');
+      heatChip.className = 'heat-chip';
+      heatChip.textContent = '⚡ ترند';
+      metaRow.appendChild(heatChip);
+    }
+
+    const viewsPill = document.createElement('span');
+    viewsPill.className = 'views-counter-pill views-counter-pill--compact';
+    viewsPill.setAttribute('data-episode-views', ep.id);
+    if (totalEpViews <= 0) {
+      viewsPill.classList.add('is-new-pill');
+      viewsPill.textContent = '🆕 نازلة حالا';
+      viewsPill.hidden = false;
+    } else {
+      viewsPill.hidden = true;
+    }
+    metaRow.appendChild(viewsPill);
+
+    const title = document.createElement('h3');
+    title.className = 'long-archive-title';
+    title.textContent = ep.title;
+
+    body.appendChild(metaRow);
+    body.appendChild(title);
+
+    if (ep.summary) {
+      const summary = document.createElement('p');
+      summary.className = 'long-archive-summary';
+      summary.textContent = ep.summary;
+      body.appendChild(summary);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'long-archive-actions';
+
+    const watchBtn = document.createElement('button');
+    watchBtn.type = 'button';
+    watchBtn.className = 'comic-btn comic-btn--primary';
+    watchBtn.innerHTML =
+      '<span class="btn-icon" aria-hidden="true">' + ICONS.play + '</span><span>شاهد الحلقة</span>';
+    watchBtn.addEventListener('click', function () {
+      openWatchModal(ep);
+    });
+
+    const sourcesBtn = document.createElement('button');
+    sourcesBtn.type = 'button';
+    sourcesBtn.className = 'comic-btn comic-btn--cream';
+    sourcesBtn.innerHTML =
+      '<span class="btn-icon" aria-hidden="true">' + ICONS.archive + '</span><span>مصادر الأرقام</span>';
+    sourcesBtn.addEventListener('click', function () {
+      openSourcesModal(ep.title, ep.sources || []);
+    });
+
+    actions.appendChild(watchBtn);
+    actions.appendChild(sourcesBtn);
+    body.appendChild(actions);
+
+    card.appendChild(thumbBtn);
+    card.appendChild(body);
+    return card;
+  }
+
+  function buildLongArchiveSection(longEpisodes) {
+    const section = document.createElement('div');
+    section.className = 'long-archive-section';
+
+    const header = document.createElement('div');
+    header.className = 'long-archive-header';
+
+    const left = document.createElement('div');
+    left.className = 'pitch-title-side';
+    left.innerHTML =
+      '<span class="comic-stamp comic-stamp--gold">🎬 الحلقات الطويلة</span>' +
+      '<span class="tactical-pitch-subtitle">حلقات يوتيوب المطوّلة (<bdi dir="ltr">16:9</bdi>)</span>';
+
+    const count = document.createElement('span');
+    count.className = 'long-archive-count';
+    count.textContent =
+      longEpisodes.length === 1 ? 'حلقة واحدة' : longEpisodes.length + ' حلقات';
+
+    header.appendChild(left);
+    header.appendChild(count);
+    section.appendChild(header);
+
+    const gridEl = document.createElement('div');
+    gridEl.className =
+      'long-archive-grid' + (longEpisodes.length === 1 ? ' long-archive-grid--single' : '');
+    longEpisodes.forEach(function (ep) {
+      gridEl.appendChild(buildLongEpisodeCard(ep));
+    });
+    section.appendChild(gridEl);
+
+    return section;
+  }
+
   function renderEpisodes(episodes, featuredEpisode) {
     const grid = document.getElementById('episodes-grid');
     if (!grid || !Array.isArray(episodes)) return;
@@ -834,8 +1006,7 @@
         })
       : episodes.slice();
 
-    const useGridMode =
-      Boolean(query) || archiveViewMode === 'grid' || archiveSortMode === 'newest';
+    const useGridMode = Boolean(query) || archiveViewMode === 'grid';
 
     if (useGridMode) {
       const list = filtered.slice();
@@ -845,8 +1016,15 @@
         });
       }
 
+      const shortList = list.filter(function (e) {
+        return e.format !== 'long';
+      });
+      const longList = list.filter(function (e) {
+        return e.format === 'long';
+      });
+
       grid.innerHTML = '';
-      grid.className = 'archive-cards-grid';
+      grid.className = 'archive-grid-shell';
 
       if (list.length === 0) {
         const empty = document.createElement('div');
@@ -869,12 +1047,21 @@
         return;
       }
 
-      list.forEach(function (ep, idx) {
-        const isMotm = archiveSortMode === 'views' && !query && idx === 0 && getEpisodeTotalViews(ep) > 0;
-        const card = buildPitchEpisodeCard(ep, 'حلقة', featuredEpisode, isFeaturedReleased, isMotm);
-        card.classList.add('archive-grid-card');
-        grid.appendChild(card);
-      });
+      if (shortList.length > 0) {
+        const shortGrid = document.createElement('div');
+        shortGrid.className = 'archive-cards-grid';
+        shortList.forEach(function (ep, idx) {
+          const isMotm = archiveSortMode === 'views' && !query && idx === 0 && getEpisodeTotalViews(ep) > 0;
+          const card = buildPitchEpisodeCard(ep, 'حلقة', featuredEpisode, isFeaturedReleased, isMotm);
+          card.classList.add('archive-grid-card');
+          shortGrid.appendChild(card);
+        });
+        grid.appendChild(shortGrid);
+      }
+
+      if (longList.length > 0) {
+        grid.appendChild(buildLongArchiveSection(longList));
+      }
 
       if (Object.keys(latestViewsMap).length > 0) {
         applyEpisodeViewsMap(latestViewsMap, featuredEpisode);
@@ -882,36 +1069,53 @@
       return;
     }
 
-    // Sort by views descending for the Tactical Pitch Starting XI
-    const sorted = episodes.slice().sort(function (a, b) {
-      const diff = getEpisodeTotalViews(b) - getEpisodeTotalViews(a);
-      if (diff !== 0) return diff;
-      if (featuredEpisode && a.id === featuredEpisode.id) return -1;
-      if (featuredEpisode && b.id === featuredEpisode.id) return 1;
-      return 0;
+    // Separate pure 9:16 short episodes for the Tactical Pitch & 16:9 long-form episodes for the shelf
+    const shortEpisodes = episodes.filter(function (e) {
+      return e.format !== 'long';
+    });
+    const longEpisodes = episodes.filter(function (e) {
+      return e.format === 'long';
     });
 
-    // Pin up to 2 newly released episodes (pinnedInXI) inside Starting XI without duplicating or exceeding 11
-    if (sorted.length > 11) {
-      const pinnedIds = sorted
-        .filter(function (e) {
-          return e.pinnedInXI || (featuredEpisode && e.id === featuredEpisode.id);
-        })
-        .slice(0, 2)
-        .map(function (e) {
-          return e.id;
-        });
+    const sorted = shortEpisodes.slice();
+    if (archiveSortMode === 'views') {
+      sorted.sort(function (a, b) {
+        const diff = getEpisodeTotalViews(b) - getEpisodeTotalViews(a);
+        if (diff !== 0) return diff;
+        if (featuredEpisode && a.id === featuredEpisode.id) return -1;
+        if (featuredEpisode && b.id === featuredEpisode.id) return 1;
+        return 0;
+      });
 
-      const needsMove = [];
-      for (let i = sorted.length - 1; i >= 11; i -= 1) {
-        if (pinnedIds.indexOf(sorted[i].id) !== -1) {
-          needsMove.unshift(sorted.splice(i, 1)[0]);
+      // Pin up to 2 newly released short episodes (pinnedInXI) inside Starting XI without duplicating or exceeding 11
+      if (sorted.length > 11) {
+        const pinnedIds = sorted
+          .filter(function (e) {
+            return e.pinnedInXI || (featuredEpisode && e.id === featuredEpisode.id);
+          })
+          .slice(0, 2)
+          .map(function (e) {
+            return e.id;
+          });
+
+        const needsMove = [];
+        for (let i = sorted.length - 1; i >= 11; i -= 1) {
+          if (pinnedIds.indexOf(sorted[i].id) !== -1) {
+            needsMove.unshift(sorted.splice(i, 1)[0]);
+          }
+        }
+        if (needsMove.length > 0) {
+          const insertAt = Math.max(0, 11 - needsMove.length);
+          Array.prototype.splice.apply(sorted, [insertAt, 0].concat(needsMove));
         }
       }
-      if (needsMove.length > 0) {
-        const insertAt = Math.max(0, 11 - needsMove.length);
-        Array.prototype.splice.apply(sorted, [insertAt, 0].concat(needsMove));
-      }
+    }
+
+    const sortedLong = longEpisodes.slice();
+    if (archiveSortMode === 'views') {
+      sortedLong.sort(function (a, b) {
+        return getEpisodeTotalViews(b) - getEpisodeTotalViews(a);
+      });
     }
 
     const startingXI = sorted.slice(0, 11);
@@ -941,9 +1145,11 @@
 
     const titleSide = document.createElement('div');
     titleSide.className = 'pitch-title-side';
+    const sortSubtitle =
+      archiveSortMode === 'newest' ? 'مرتب حسب الأحدث' : 'مرتب حسب الأكثر مشاهدة';
     titleSide.innerHTML =
       '<span class="comic-stamp comic-stamp--gold">تشكيل <bdi dir="ltr">' + fmt.label + '</bdi></span>' +
-      '<span class="tactical-pitch-subtitle">مرتب حسب الأكثر مشاهدة</span>';
+      '<span class="tactical-pitch-subtitle">' + sortSubtitle + '</span>';
 
     const controlsBar = document.createElement('div');
     controlsBar.className = 'pitch-controls-bar';
@@ -1033,7 +1239,15 @@
     pitchMarkings.setAttribute('aria-hidden', 'true');
     pitch.appendChild(pitchMarkings);
 
-    const motmId = startingXI[0] && getEpisodeTotalViews(startingXI[0]) > 0 ? startingXI[0].id : '';
+    let motmId = '';
+    let maxShortViews = 0;
+    shortEpisodes.forEach(function (ep) {
+      const v = getEpisodeTotalViews(ep);
+      if (v > maxShortViews) {
+        maxShortViews = v;
+        motmId = ep.id;
+      }
+    });
     rows.forEach(function (row) {
       if (!row.items.length) return;
       const rowEl = document.createElement('div');
@@ -1083,13 +1297,17 @@
       const emptyBench = document.createElement('p');
       emptyBench.className = 'bench-empty';
       emptyBench.textContent =
-        'الدكة جاهزة! مع نشر الحلقة الـ 12 وما بعدها، الحلقات الأقل مشاهدة بتتحول أوتوماتيك هنا على دكة البدلاء.';
+        'الدكة جاهزة! مع نشر حلقات إضافية، الحلقات الأقل مشاهدة بتتحول أوتوماتيك هنا على دكة البدلاء.';
       benchCard.appendChild(emptyBench);
     }
 
     sideline.appendChild(benchCard);
     grid.appendChild(pitch);
     grid.appendChild(sideline);
+
+    if (sortedLong.length > 0) {
+      grid.appendChild(buildLongArchiveSection(sortedLong));
+    }
 
     if (Object.keys(latestViewsMap).length > 0) {
       applyEpisodeViewsMap(latestViewsMap, featuredEpisode);

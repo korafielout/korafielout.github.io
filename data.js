@@ -132,7 +132,6 @@ window.SHOW_DATA = {
       slug: 'ep12-mentality',
       format: 'long',
       wideCover: true,
-      pinnedInXI: true,
       title: 'يعني إيه مينتاليتي؟ ليه الموهبة وحدها فشلت في أوروبا',
       cover: 'assets/thumb_a_yt.jpg',
       duration: '15:12',
@@ -158,7 +157,6 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep11-amr-zaki',
-      wideCover: true,
       title: 'عمرو زكي: أسطورة الـ 63 يوم ولغز الـ 250 مليون',
       cover: 'assets/ep11-amr-zaki.webp',
       badge: 'كشف حساب بالأرقام',
