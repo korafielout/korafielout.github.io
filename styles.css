@@ -307,10 +307,8 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
-  opacity: 0.42;
-  /* Blurred on purpose: the photo repeats the title and the mascot, only its lights should show */
-  filter: blur(12px) saturate(1.2);
-  transform: scale(1.06);
+  opacity: 0.24;
+  filter: saturate(1.15) contrast(1.06);
 }
 
 .hero-banner-scrim {
@@ -1044,6 +1042,34 @@ textarea {
 .flagship-thumb-link:hover .flagship-play-btn,
 .short-thumb-link:hover .short-play-btn {
   transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Phones: a comic tag in the corner, so the cover art stays visible */
+@media (max-width: 759px) {
+  .flagship-play-btn,
+  .short-play-btn,
+  .flagship-thumb-link:hover .flagship-play-btn,
+  .short-thumb-link:hover .short-play-btn {
+    top: auto;
+    left: auto;
+    right: 10px;
+    bottom: 10px;
+    width: 46px;
+    height: 40px;
+    border: var(--border-comic);
+    border-radius: 10px;
+    background: var(--gold-bright);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(-4deg);
+  }
+
+  .flagship-play-btn svg,
+  .short-play-btn svg {
+    width: 24px;
+    height: 24px;
+    margin-left: 2px;
+  }
 }
 
 .flagship-duration-pill,

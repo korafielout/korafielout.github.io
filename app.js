@@ -591,11 +591,6 @@
       });
     });
 
-    // The mascot (mascot.js) asks for an episode by id
-    document.addEventListener('kora:watch', function (event) {
-      openWatchModal(byId[event.detail]);
-    });
-
     document.querySelectorAll('[data-sources-ep]').forEach(function (el) {
       el.addEventListener('click', function () {
         const epId = el.getAttribute('data-sources-ep');

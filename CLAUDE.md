@@ -38,13 +38,8 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
   - Mobile (`< 760px`) shows the real formation: every pitch line stays on one row (up to 5 across), cards shrink to cover + `shortName` + views, and the Bench is a single swipeable row. Full titles and actions are in the watch modal.
 - `fx.js` + `fx.css` — Motion layer (loaded by `index.html` only; `fx.js` must load before `app.js`):
   - Intro kick (`#kfx-overlay`, once per session via `sessionStorage`, tap to skip), pitch line-up drop-in + formation-change run, cover-flip into `#watch-modal`, and the `نادي المليون` count-up + confetti.
-  - Theme show: while `#theme-audio` plays, crowd canvas, light beams, dancing cards, logo/button bounce and drum syllables follow the 99 BPM beat grid and real drum hits in `assets/theme-beat.json` (precomputed from `assets/theme.mp3`; regenerate it if the song changes, under a new file name because `/assets/*` is cached as immutable).
+  - Theme show: while `#theme-audio` plays, a silhouette crowd (pre-painted rows that only move), light beams (in front of the content on phones), edge glow, dancing cards, logo/button bounce and drum syllables follow the 99 BPM beat grid and real drum hits in `assets/theme-beat.json` (precomputed from `assets/theme.mp3`; regenerate it if the song changes, under a new file name because `/assets/*` is cached as immutable).
   - `app.js` only calls it through `window.KFX`, which is `undefined` under `prefers-reduced-motion`; always guard calls so the page works without it.
-- `mascot.js` + `mascot.css` + `assets/kora/` — The mascot (loaded after `app.js`):
-  - Hero figure (`#kora`) + speech bubble (`#kora-bubble`), a corner peek per section, and dancing to the theme. All lines live in `LINES` / `CORNER` at the top of `mascot.js`.
-  - Full-body sprites share one `1100×1820` frame (exported at `440×728`), so poses swap in place. The idle rig is layered: `head-back` < `body` < `head` + `iris-l/r` + `lids`.
-  - Talks to the rest by events only: listens to `kfx:beat` / `kfx:drop` (from `fx.js`), sends `kora:watch` with an episode id (handled in `app.js`). Closing the corner peek is remembered in `localStorage` (`korafielout_kora_quiet`).
-  - Under reduced motion he only changes pose when tapped. New art needs new file names (`/assets/*` is immutable).
 - `admin.html` — Admin dashboard for updating KV view counts, site config, and viewing viewer suggestions (uses `styles.css` + `data.js`).
 - `functions/api/` — Cloudflare Pages Functions:
   - `views.js` — Aggregates KV / optional Sheet CSV / optional YouTube API v3 view counts (`GET`) and updates KV (`POST`, requires `ADMIN_PASSWORD`).
@@ -67,9 +62,9 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
    - Wrap numeric formation strings (`4-4-2`, `4-3-3`, `3-5-2`) in `<bdi dir="ltr">...</bdi>` inside Arabic labels so digits are never reversed.
    - Keep `#theme-progress-track` with `dir="ltr"`.
 4. **Cache Busting:**
-   - Whenever you edit `styles.css`, `data.js`, `app.js`, `fx.css`, `fx.js`, `mascot.css`, or `mascot.js`, bump its `?v=` query parameter in `index.html`.
+   - Whenever you edit `styles.css`, `data.js`, `app.js`, `fx.css`, or `fx.js`, bump its `?v=` query parameter in `index.html`.
 5. **Responsive & Visual Checks:**
    - Verify both Desktop (`1440×900`) and Mobile (`390×844`) have zero horizontal overflow (`scrollWidth <= innerWidth`), zero JS console errors, and no overlap between `.sports-ticker`, `.quick-nav`, and the `🏆 نادي المليون` `.milestone-chip`.
 6. **Git Hygiene:**
    - `assets/ep13_cover.jpg` is intentionally untracked — do not stage, commit, or delete it.
-   - Syntax-check JS after edits: `node --check data.js && node --check app.js && node --check fx.js && node --check mascot.js`.
+   - Syntax-check JS after edits: `node --check data.js && node --check app.js && node --check fx.js`.

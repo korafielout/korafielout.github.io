@@ -269,14 +269,80 @@
   will-change: transform, opacity;
 }
 
+/* Phones: the cards cover the background, so the light falls in front of them */
+.kfx-beams--front {
+  position: fixed;
+  z-index: 54;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kfx-beams--front canvas {
+  top: -9vh;
+  bottom: auto;
+  width: 50vh;
+  height: 104vh;
+  margin-left: -25vh;
+  transform-origin: 50% 0;
+}
+
+.kfx-glow {
+  position: fixed;
+  z-index: 54;
+  top: 0;
+  bottom: 0;
+  width: min(34vw, 300px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.kfx-glow--gold {
+  left: 0;
+  background: radial-gradient(ellipse 100% 62% at 0 50%, rgba(255, 190, 11, 0.6), transparent);
+}
+
+.kfx-glow--crimson {
+  right: 0;
+  background: radial-gradient(ellipse 100% 62% at 100% 50%, rgba(217, 30, 54, 0.75), transparent);
+}
+
 .kfx-crowd {
   position: fixed;
   left: 0;
+  right: 0;
   bottom: 0;
   z-index: 55;
-  width: 100%;
-  height: 110px;
+  height: 210px;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.kfx-crowd canvas {
+  position: absolute;
+  left: -40px;
+  bottom: -34px;
+  height: 170px;
+  transform: translateY(100%);
+  will-change: transform;
+}
+
+/* Stadium light behind the stands: it cuts the silhouettes out of the page */
+.kfx-backlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(0deg, rgba(217, 30, 54, 0.95) 0%, rgba(166, 17, 37, 0.72) 38%, rgba(245, 166, 35, 0.22) 68%, transparent 100%);
+  will-change: opacity;
+}
+
+.kfx-spark {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  background: #fff;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
 }
 
 /* Own layers, so moving them never repaints their shadows and filters */
@@ -288,7 +354,7 @@
 .kfx-dancer { will-change: transform, scale, rotate, translate; }
 
 /* Keeps the footer readable above the crowd */
-.kfx-live body { padding-bottom: 72px; }
+.kfx-live body { padding-bottom: 130px; }
 
 .kfx-shout {
   position: fixed;

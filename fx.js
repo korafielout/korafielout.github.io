@@ -499,26 +499,27 @@
     if (!audio || !button || !stadium) return;
 
     const halftone = stadium.querySelector('.halftone-overlay');
-    const HEIGHT = 110;
     const BEAM_ANGLES = [12, -6, 6, -12];
-    const POSES = 7; // arms down ... arms fully up
-    const CELL = { w: 92, h: 140, ox: 42, oy: 96 };
-    const LOOKS = [
-      { body: '#2b1f45', head: '#3a2b59', flag: '' },
-      { body: '#d91e36', head: '#f7efe2', flag: '' },
-      { body: '#4a3570', head: '#f7efe2', flag: '' },
-      { body: '#f5a623', head: '#f7efe2', flag: '' },
-      { body: '#4a3570', head: '#f7efe2', flag: '#ffbe0b' },
-      { body: '#f5a623', head: '#f7efe2', flag: '#d91e36' }
+    const FRONT_ANGLES = [-15, 15];
+    const phone = window.matchMedia('(max-width: 759px)');
+    // Crowd rows, far to near. Each row is painted once in 2 groups x 2 poses (arms down / up);
+    // while the song plays the browser only moves these finished pictures.
+    const ROW_HEIGHT = 170;
+    const ROWS = [
+      { gap: 27, size: 0.62, base: 64, fill: '#4a2c66', rim: '#c2602f', lift: 6 },
+      { gap: 37, size: 0.84, base: 34, fill: '#2a1740', rim: '#f5a623', lift: 11 },
+      { gap: 52, size: 1.14, base: 0, fill: '#0d0817', rim: '#ffbe0b', lift: 17 }
     ];
     const SHOUTS = ['طاخ!', 'أوووت!', 'هووبا!', 'جووول!', 'يا سلام!', 'العب!'];
     let beat = null;
     let beams = null;
-    let canvas = null;
-    let sprites = null;
-    let dpr = 1;
-    let ctx = null;
-    let fans = [];
+    let crowd = null;
+    let backlight = null;
+    let glows = [];
+    let sparks = [];
+    let sparkNo = 0;
+    let front = false; // phones: lights hang in front of the cards
+    let layers = []; // { row, group, poses: [down, up] }
     let width = 0;
     let running = false;
     let show = 0; // 0 = crowd hidden, 1 = fully up
@@ -534,7 +535,7 @@
     let nextDrop = 0;
     let shoutNo = 0;
     let dancers = [];
-    let lite = false; // weak phones: keep the crowd and the dancing, drop the full-screen lights
+    let lite = false; // weak phones: keep the crowd and the lights, stop the dancing cards
     let slowness = 0;
 
     function parse(raw) {
@@ -581,116 +582,160 @@
       nextDrop = firstAfter(beat.drops, time);
     }
 
+    function seeded(n) { return Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1; }
+
     function layoutCrowd() {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      if (!sprites) sprites = paintSprites();
       width = window.innerWidth;
-      canvas.width = width * dpr;
-      canvas.height = HEIGHT * dpr;
-      fans = [];
-      [{ gap: 34, size: 0.82, y: 16, back: true }, { gap: 42, size: 1, y: 0, back: false }].forEach(function (row) {
-        const count = Math.ceil(width / row.gap) + 1;
-        for (let i = 0; i < count; i += 1) {
-          const seed = Math.abs(Math.sin((i + 1) * (row.back ? 12.9 : 78.2)) * 43758) % 1;
-          fans.push({
-            x: i * row.gap + (row.back ? row.gap / 2 : 0) + (seed - 0.5) * 10,
-            y: row.y,
-            size: row.size * (0.92 + seed * 0.16),
-            seed: seed,
-            side: i % 2,
-            place: (i * row.gap) / width, // 0 = left edge, 1 = right edge
-            look: row.back ? 0 : i % 5 === 2 ? 4 + (i % 2) : 1 + Math.floor(seed * 2.99)
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      layers.forEach(function (layer) { layer.poses.forEach(function (pose) { pose.remove(); }); });
+      layers = [];
+      ROWS.forEach(function (row, r) {
+        [0, 1].forEach(function (group) {
+          const poses = [false, true].map(function (up) {
+            const canvas = document.createElement('canvas');
+            canvas.width = (width + 80) * dpr;
+            canvas.height = ROW_HEIGHT * dpr;
+            canvas.style.width = width + 80 + 'px';
+            const c = canvas.getContext('2d');
+            c.lineCap = 'round';
+            c.lineJoin = 'round';
+            const count = Math.ceil((width + 80) / row.gap);
+            for (let i = group; i < count; i += 2) {
+              const seed = seeded(i + 1 + r * 97);
+              const place = { x: (i + 0.5 + (seed - 0.5) * 0.35) * row.gap, y: ROW_HEIGHT - 58 - row.base - seed * 9 };
+              // Rim light first, the dark figure slightly lower on top of it
+              [row.rim, row.fill].forEach(function (color, pass) {
+                c.setTransform(dpr * row.size, 0, 0, dpr * row.size, place.x * dpr, (place.y + pass * 2.2) * dpr);
+                paintFan(c, color, i + r * 5, seed, up, pass === 1 && r > 0);
+              });
+            }
+            crowd.appendChild(canvas);
+            return canvas;
           });
-        }
+          layers.push({ row: row, group: group, poses: poses, up: null });
+        });
       });
+      sparks.forEach(function (spark) { crowd.appendChild(spark); });
     }
 
-    /** Every look in every arm pose, painted once; frames then only blit images. */
-    function paintSprites() {
-      const atlas = document.createElement('canvas');
-      atlas.width = CELL.w * POSES * dpr;
-      atlas.height = CELL.h * LOOKS.length * dpr;
-      const c = atlas.getContext('2d');
-      c.lineJoin = 'round';
-      c.lineCap = 'round';
-      LOOKS.forEach(function (look, row) {
-        for (let pose = 0; pose < POSES; pose += 1) {
-          c.setTransform(dpr, 0, 0, dpr, (pose * CELL.w + CELL.ox) * dpr, (row * CELL.h + CELL.oy) * dpr);
-          paintFan(c, look, pose / (POSES - 1));
-        }
-      });
-      return atlas;
-    }
+    /** One supporter from the back, origin at the collar. Props are painted on the last pass only. */
+    function paintFan(c, color, no, seed, up, props) {
+      c.fillStyle = color;
+      c.strokeStyle = color;
+      c.beginPath();
+      c.moveTo(-21, 150);
+      c.lineTo(-20, 12);
+      c.quadraticCurveTo(-19, -1, -6, -4);
+      c.lineTo(-5, -14);
+      c.lineTo(5, -14);
+      c.lineTo(6, -4);
+      c.quadraticCurveTo(19, -1, 20, 12);
+      c.lineTo(21, 150);
+      c.fill();
+      c.beginPath();
+      c.ellipse(0, -21, 9.5, 11.5, 0, 0, 6.29);
+      c.fill();
 
-    function paintFan(c, look, up) {
-      const handY = -18 - up * 34;
-      [-1, 1].forEach(function (dir) {
-        const hx = dir * (18 - up * 3);
+      const look = no % 6;
+      c.beginPath();
+      if (look === 1) { // curly hair
+        for (let a = 0; a < 9; a += 1) {
+          const angle = Math.PI * (0.92 + (a / 8) * 1.16);
+          c.moveTo(Math.cos(angle) * 10 + 5.5, -24 + Math.sin(angle) * 10);
+          c.arc(Math.cos(angle) * 10, -24 + Math.sin(angle) * 10, 5.5, 0, 6.29);
+        }
+        c.moveTo(11, -26);
+        c.arc(0, -26, 11, 0, 6.29);
+      } else if (look === 2) { // cap
+        c.arc(0, -25, 11, Math.PI, 0);
+        c.lineTo(20, -25);
+        c.lineTo(20, -22);
+        c.lineTo(-11, -22);
+      } else if (look === 4) { // headscarf
+        c.moveTo(-15, 2);
+        c.quadraticCurveTo(-15, -35, 0, -35);
+        c.quadraticCurveTo(15, -35, 15, 2);
+      } else if (look === 5) { // bun
+        c.arc(0, -35, 5.5, 0, 6.29);
+      }
+      c.fill();
+
+      const prop = no % 7; // 2: scarf, 4: offside flag, 6: phone light
+      const raise = up ? 1 : prop === 2 || prop === 4 ? 0.55 : 0;
+      if (!raise) return;
+      const handY = -16 - raise * 36 - seed * 6;
+      const spread = prop === 2 ? 23 : 13 + seed * 8;
+      c.lineWidth = 8.5;
+      [-1, 1].forEach(function (side) {
+        if (prop === 4 && side < 0 && !up) return;
         c.beginPath();
-        c.moveTo(dir * 9, -20);
-        c.lineTo(hx, handY);
-        c.lineWidth = 9;
-        c.strokeStyle = '#000';
+        c.moveTo(side * 15, 5);
+        c.quadraticCurveTo(side * 27, -8, side * spread, handY);
         c.stroke();
-        c.lineWidth = 4.5;
-        c.strokeStyle = look.body;
-        c.stroke();
-        if (look.flag && dir === 1) {
-          c.lineWidth = 2.5;
-          c.strokeStyle = '#000';
-          c.fillStyle = look.flag;
-          c.beginPath();
-          c.moveTo(hx, handY + 6);
-          c.lineTo(hx + 3, handY - 28);
-          c.stroke();
-          c.beginPath();
-          c.moveTo(hx + 3, handY - 28);
-          c.quadraticCurveTo(hx + 14, handY - 36, hx + 27, handY - 27);
-          c.lineTo(hx + 25, handY - 11);
-          c.quadraticCurveTo(hx + 13, handY - 19, hx + 2, handY - 12);
-          c.closePath();
-          c.fill();
-          c.stroke();
-        }
+        c.beginPath();
+        c.arc(side * spread, handY - 3, 5.5, 0, 6.29);
+        c.fill();
       });
+      if (!props) return;
 
-      c.lineWidth = 2.5;
+      c.lineWidth = 2;
       c.strokeStyle = '#000';
-      c.fillStyle = look.body;
-      c.beginPath();
-      c.moveTo(-14, 40);
-      c.lineTo(-14, -12);
-      c.quadraticCurveTo(-13, -25, 0, -25);
-      c.quadraticCurveTo(13, -25, 14, -12);
-      c.lineTo(14, 40);
-      c.fill();
-      c.stroke();
-      c.fillStyle = look.head;
-      c.beginPath();
-      c.arc(0, -34, 9.5, 0, 6.29);
-      c.fill();
-      c.stroke();
+      if (prop === 2) {
+        for (let s = 0; s < 6; s += 1) {
+          c.fillStyle = s % 2 ? '#ffbe0b' : '#d91e36';
+          c.fillRect(-27 + s * 9, handY - 11, 9, 11);
+        }
+        c.strokeRect(-27, handY - 11, 54, 11);
+      } else if (prop === 4) {
+        c.beginPath();
+        c.moveTo(spread, handY + 5);
+        c.lineTo(spread, handY - 34);
+        c.stroke();
+        [['#d91e36', 0, 0], ['#ffbe0b', 1, 0], ['#ffbe0b', 0, 1], ['#d91e36', 1, 1]].forEach(function (q) {
+          c.fillStyle = q[0];
+          c.fillRect(spread + 1 + q[1] * 12, handY - 34 + q[2] * 9, 12, 9);
+        });
+        c.strokeRect(spread + 1, handY - 34, 24, 18);
+      } else if (prop === 6) {
+        c.fillStyle = '#f7efe2';
+        c.fillRect(spread - 4, handY - 16, 8, 13);
+        c.strokeRect(spread - 4, handY - 16, 8, 13);
+      }
     }
 
-    function drawFan(fan, pos) {
-      // Everybody lands exactly on the beat. Quiet parts: neighbours take turns; loud parts: all jump.
-      const phase = pos - Math.floor(pos);
-      const turn = (Math.floor(pos) + fan.side) % 2 === 0 ? 1 : Math.min(1, Math.max(0.15, level * 1.7 - 0.5));
-      const band = bands[Math.min(2, Math.floor(fan.place * 3))];
-      const jump = Math.sin(Math.PI * phase) * turn * (3 + level * 17 + fan.seed * 3) + band * 9;
-      const pose = Math.round(Math.min(1, level * 0.45 + clap * 0.75 + band * 0.2) * (POSES - 1));
-      const sway = Math.sin(Math.PI * pos) * (0.05 + level * 0.1);
-      const kx = fan.size * dpr * (1 + kick * 0.08);
-      const ky = fan.size * dpr * (1 - kick * 0.13);
-      ctx.setTransform(
-        Math.cos(sway) * kx, Math.sin(sway) * kx, -Math.sin(sway) * ky, Math.cos(sway) * ky,
-        fan.x * dpr, (HEIGHT - fan.y - jump + (1 - show) * HEIGHT) * dpr
-      );
-      ctx.drawImage(
-        sprites,
-        pose * CELL.w * dpr, fan.look * CELL.h * dpr, CELL.w * dpr, CELL.h * dpr,
-        -CELL.ox, -CELL.oy, CELL.w, CELL.h
-      );
+    /** Neighbours take turns in quiet parts and jump together in loud ones; all land on the beat. */
+    function moveCrowd(pos) {
+      const beatNo = Math.floor(pos);
+      const hop = Math.sin(Math.PI * (pos - beatNo));
+      layers.forEach(function (layer, i) {
+        const turn = (beatNo + layer.group) % 2 === 0 ? 1 : Math.min(1, Math.max(0.12, level * 1.7 - 0.5));
+        const jump = hop * turn * layer.row.lift * (0.35 + level * 1.1) + bands[i % 3] * 5;
+        const sway = Math.sin(Math.PI * pos + layer.group) * (2 + level * 6);
+        const move =
+          'translate3d(' + sway.toFixed(1) + 'px,' + ((1 - show) * ROW_HEIGHT - jump + kick * 3).toFixed(1) + 'px,0)';
+        const up = clap > 0.3 || (level > 0.5 && turn > 0.9 && hop > 0.25);
+        layer.poses[up ? 1 : 0].style.transform = move;
+        if (up !== layer.up) {
+          layer.up = up;
+          layer.poses[1].style.visibility = up ? 'visible' : 'hidden';
+          layer.poses[0].style.visibility = up ? 'hidden' : 'visible';
+        }
+      });
+      backlight.style.opacity = (show * Math.min(1, 0.4 + level * 0.4 + kick * 0.35)).toFixed(3);
+    }
+
+    /** Camera flashes in the stands, on the claps. */
+    function flashPhones() {
+      for (let i = 0; i < 2; i += 1) {
+        const spark = sparks[sparkNo % sparks.length];
+        sparkNo += 1;
+        spark.style.left = 4 + Math.random() * 92 + '%';
+        spark.style.bottom = 34 + Math.random() * 62 + 'px';
+        spark.animate(
+          [{ opacity: 0, transform: 'scale(0.2)' }, { opacity: 1, transform: 'scale(1) rotate(20deg)', offset: 0.25 }, { opacity: 0, transform: 'scale(0.4) rotate(45deg)' }],
+          { duration: 340, easing: 'ease-out' }
+        );
+      }
     }
 
     function shout(text, isDrop) {
@@ -756,7 +801,7 @@
 
     /** One beat of dancing. Uses scale/rotate/translate, so it never fights the cards' own transforms. */
     function dance(number) {
-      if (level < 0.18 || document.querySelector('.modal-backdrop:not([hidden])')) return;
+      if (lite || level < 0.18 || document.querySelector('.modal-backdrop:not([hidden])')) return;
       const inBar = ((number % 4) + 4) % 4;
       const power = Math.min(1, level * 1.25) * (inBar === 0 ? 1.25 : 1);
       const options = { duration: beat.beatLength * 920, easing: 'ease-out' };
@@ -774,16 +819,13 @@
           options
         );
       });
-      if (halftone && !lite) halftone.animate([{ opacity: 0.14 + 0.4 * power }, { opacity: 0.14 }], options);
+      if (halftone) halftone.animate([{ opacity: 0.14 + 0.4 * power }, { opacity: 0.14 }], options);
     }
 
     function onBeat(number) {
       // Measuring once per bar is enough: scrolling is slower than the music
-      if (number % 2 === 0) findDancers();
+      if (number % 2 === 0 && !lite) findDancers();
       dance(number);
-      document.dispatchEvent(
-        new CustomEvent('kfx:beat', { detail: { number: number, level: level, length: beat.beatLength } })
-      );
       if (number % 16 === 0 && level > 0.4) {
         shout(SHOUTS[shoutNo % SHOUTS.length], false);
         shoutNo += 1;
@@ -795,13 +837,14 @@
       const dt = Math.min(0.05, gap);
       lastFrame = now;
       const playing = !audio.paused && !audio.ended;
-      // Counts up while frames are slow (under ~42 fps), down while they are fine
-      // (gaps over 0.2s are a throttled background tab, not a weak phone)
+      // Counts up while frames are really slow (under ~22 fps), down while they are fine. A battery
+      // saver caps phones at 30 fps, which is not weakness; gaps over 0.2s are a hidden tab.
       if (!lite && gap < 0.2) {
-        slowness = Math.max(0, slowness + (dt > 0.024 ? dt : -dt));
+        slowness = Math.max(0, slowness + (gap > 0.045 ? gap : -gap));
         if (slowness > 1.2) {
           lite = true;
-          beams.remove();
+          releaseDancers([]);
+          dancers = [];
         }
       }
       show += (playing ? 1 - show : -show) * Math.min(1, dt * (playing ? 5 : 8));
@@ -819,11 +862,13 @@
         }
         for (; nextClap < beat.claps.length && beat.claps[nextClap].t <= clock; nextClap += 1) {
           clap = Math.max(clap, beat.claps[nextClap].power);
-          if (clap > 0.5) syllable('تَك', true, clap);
+          if (clap > 0.5) {
+            syllable('تَك', true, clap);
+            flashPhones();
+          }
         }
         for (; nextDrop < beat.drops.length && beat.drops[nextDrop].t <= clock; nextDrop += 1) {
           shout('يلااا!', true);
-          document.dispatchEvent(new CustomEvent('kfx:drop'));
           throwConfetti(button.getBoundingClientRect());
         }
       }
@@ -841,20 +886,24 @@
         return value + ((playing ? beat.bands[i][sample] || 0 : 0) - value) * ease;
       });
 
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      fans.forEach(function (fan) { drawFan(fan, pos); });
+      moveCrowd(pos);
 
       // Beams swing to a new spot on each beat; gold and crimson pairs trade the spotlight
       const beatNo = Math.floor(pos);
       const swing = 1 - Math.pow(1 - Math.min(1, (pos - beatNo) * 1.7), 3);
       const from = beatNo % 2 ? 1 : -1;
       const reach = (6 + level * 15) * (from - 2 * from * swing);
-      if (!lite) Array.from(beams.children).forEach(function (beam, i) {
+      const angles = front ? FRONT_ANGLES : BEAM_ANGLES;
+      Array.from(beams.children).forEach(function (beam, i) {
         const lit = (i % 2 === 0) === (beatNo % 2 === 0);
         const glow = show * Math.min(1, 0.12 + level * 0.4 + (lit ? 0.45 * level + kick * 0.25 : 0));
-        beam.style.transform = 'rotate(' + (BEAM_ANGLES[i] + (i < 2 ? reach : -reach)).toFixed(2) + 'deg)';
+        beam.style.transform = 'rotate(' + (angles[i] + (i < angles.length / 2 ? reach : -reach)).toFixed(2) + 'deg)';
         beam.style.opacity = glow.toFixed(3);
+      });
+      // Both screen edges breathe with the bass; the kick lights gold and crimson in turn
+      glows.forEach(function (glow, i) {
+        const mine = (beatNo + i) % 2 === 0 ? 1 : 0.3;
+        glow.style.opacity = (show * Math.min(1, level * 0.3 + kick * 0.75 * mine)).toFixed(3);
       });
 
       button.style.transform =
@@ -870,8 +919,9 @@
       }
       running = false;
       show = kick = clap = level = 0;
-      canvas.remove();
+      crowd.remove();
       beams.remove();
+      glows.forEach(function (glow) { glow.remove(); });
       releaseDancers([]);
       dancers = [];
       button.style.transform = '';
@@ -880,11 +930,12 @@
     }
 
     /** A small bitmap stretched by CSS: far cheaper to move than a clipped gradient. */
-    function paintBeam(rgb) {
+    function paintBeam(rgb, fromTop) {
       const beam = document.createElement('canvas');
       beam.width = 92;
       beam.height = 260;
       const c = beam.getContext('2d');
+      if (fromTop) c.setTransform(1, 0, 0, -1, 0, 260);
       const light = c.createLinearGradient(0, 260, 0, 0);
       light.addColorStop(0, 'rgba(' + rgb + ',0.65)');
       light.addColorStop(0.88, 'rgba(' + rgb + ',0)');
@@ -898,28 +949,48 @@
       return beam;
     }
 
+    /** Desktop: four beams behind the page. Phones: cards hide the background, so two hang in front. */
+    function hangLights() {
+      front = phone.matches;
+      beams = document.createElement('div');
+      beams.className = 'kfx-beams' + (front ? ' kfx-beams--front' : '');
+      const spots = front
+        ? [['4%', '255,190,11'], ['96%', '217,30,54']]
+        : [['8%', '255,190,11'], ['34%', '217,30,54'], ['66%', '255,190,11'], ['92%', '217,30,54']];
+      spots.forEach(function (b) {
+        const beam = paintBeam(b[1], front);
+        beam.style.left = b[0];
+        beams.appendChild(beam);
+      });
+      (front ? document.body : stadium).appendChild(beams);
+    }
+
     function start() {
       if (!beat || running || audio.paused) return;
       running = true;
-      if (!canvas) {
-        canvas = document.createElement('canvas');
-        canvas.className = 'kfx-crowd';
-        canvas.setAttribute('aria-hidden', 'true');
-        ctx = canvas.getContext('2d');
-        beams = document.createElement('div');
-        beams.className = 'kfx-beams';
-        [['8%', '255,190,11'], ['34%', '217,30,54'], ['66%', '255,190,11'], ['92%', '217,30,54']].forEach(function (b) {
-          const beam = paintBeam(b[1]);
-          beam.style.left = b[0];
-          beams.appendChild(beam);
-        });
+      if (!crowd) {
+        const make = function (name) {
+          const el = document.createElement('div');
+          el.className = name;
+          el.setAttribute('aria-hidden', 'true');
+          return el;
+        };
+        crowd = make('kfx-crowd');
+        backlight = make('kfx-backlight');
+        crowd.appendChild(backlight);
+        glows = [make('kfx-glow kfx-glow--gold'), make('kfx-glow kfx-glow--crimson')];
+        for (let i = 0; i < 6; i += 1) sparks.push(make('kfx-spark'));
         window.addEventListener('resize', function () {
-          if (running && window.innerWidth !== width) layoutCrowd();
+          if (!running || window.innerWidth === width) return;
+          layoutCrowd();
+          beams.remove();
+          hangLights();
         });
       }
-      layoutCrowd();
-      document.body.appendChild(canvas);
-      if (!lite) stadium.appendChild(beams);
+      if (window.innerWidth !== width) layoutCrowd();
+      hangLights();
+      glows.forEach(function (glow) { document.body.appendChild(glow); });
+      document.body.appendChild(crowd);
       root.classList.add('kfx-live');
       syncTo(audio.currentTime);
       lastFrame = performance.now();
@@ -942,7 +1013,6 @@
   })();
 
   window.KFX = {
-    afterIntro: afterIntro,
     capturePitch: capturePitch,
     enterPitch: enterPitch,
     liftCover: liftCover,
