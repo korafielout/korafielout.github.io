@@ -19,6 +19,18 @@
 /app.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/fx.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fx.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/mascot.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/mascot.css
+  Cache-Control: public, max-age=0, must-revalidate
+
 /styles.css
   Cache-Control: public, max-age=0, must-revalidate
 

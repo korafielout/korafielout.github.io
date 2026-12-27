@@ -15,7 +15,7 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
   - Dual Spotlights (`#flagship-spotlight-section`): Ep 12 long-form (`16:9`) + Ep 13 latest short (`9:16`).
   - Official Platforms (`#platforms-section`).
   - Episodes Archive (`#archive-section`): search/sort/view toolbar (`#archive-toolbar`) + `#episodes-grid` (Tactical Pitch or Grid mode + dedicated `16:9` long-form shelf).
-  - Hall of Fame (`#hall-of-fame-section`), Footer, Modals (`#watch-modal`, `#sources-modal`, `#suggest-modal`), and collapsible floating Theme Player (`#theme-player`).
+  - Hall of Fame (`#hall-of-fame-section`), Footer, Modals (`#watch-modal`, `#sources-modal`, `#suggest-modal`), and compact round Theme Player (`#theme-player`).
 - `data.js` — Single source of truth (`window.SHOW_DATA`):
   - `brand`, `themeAudio`, `upcomingTrailer`, `platforms`, `spotlights` (`longId`, `shortId`), `episodes`, `hallOfFame`.
   - `featuredEpisode` is intentionally `null` and `featuredEpisodes` is `[]` (legacy featured section was removed; `ep11-amr-zaki` lives strictly in the archive).
@@ -28,13 +28,22 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
   - Pins up to 2 `pinnedInXI: true` short episodes inside the Starting XI (slots `0..10`) under default `views` sort.
   - `openWatchModal` clears `thumbEl.removeAttribute('src')` before setting the new episode cover and includes a working `"مصادر الأرقام"` button.
   - `openSourcesModal` converts URLs in source strings into clickable `<a class="source-link" target="_blank" rel="noopener noreferrer">`.
-  - Theme player starts collapsed (`.is-collapsed`) on mobile (`<= 719px`) and uses `dir="ltr"` on `#theme-progress-track`.
+  - Theme player is a single 54px round button with a progress ring; the seek bar + time appear only while `.is-playing`. Uses `dir="ltr"` on `#theme-progress-track`.
   - Skips `/api/polls` and `/api/config` fetches when `#opinion-section` and `#next-episode-vote-section` are absent.
 - `styles.css` — Mobile-first RTL **Comic-Book Sports** design system:
   - Palette: `--bg-deep: #0b0914`, `--bg-mid: #171024`, `--bg-card: #1d152e`, `--crimson: #d91e36`, `--gold-bright: #ffbe0b`, `--gold: #f5a623`, `--cream: #f7efe2`, `--ink: #000000`.
   - Font: Google Fonts `Cairo` (700, 800, 900).
   - Desktop container expands to `max-width: 1140px` at `>= 1200px`.
   - Mobile (`< 760px`) wraps pitch rows to readable 2-column cards (`calc(50% - 6px)`), keeps `.motm-chip` inside card bounds, and renders Bench as a 2-column grid.
+- `fx.js` + `fx.css` — Motion layer (loaded by `index.html` only; `fx.js` must load before `app.js`):
+  - Intro kick (`#kfx-overlay`, once per session via `sessionStorage`, tap to skip), pitch line-up drop-in + formation-change run, cover-flip into `#watch-modal`, and the `نادي المليون` count-up + confetti.
+  - Theme show: while `#theme-audio` plays, crowd canvas, light beams, dancing cards, logo/button bounce and drum syllables follow the 99 BPM beat grid and real drum hits in `assets/theme-beat.json` (precomputed from `assets/theme.mp3`; regenerate it if the song changes, under a new file name because `/assets/*` is cached as immutable).
+  - `app.js` only calls it through `window.KFX`, which is `undefined` under `prefers-reduced-motion`; always guard calls so the page works without it.
+- `mascot.js` + `mascot.css` + `assets/kora/` — The mascot (loaded after `app.js`):
+  - Hero figure (`#kora`) + speech bubble (`#kora-bubble`), a corner peek per section, and dancing to the theme. All lines live in `LINES` / `CORNER` at the top of `mascot.js`.
+  - Full-body sprites share one `1100×1820` frame (exported at `440×728`), so poses swap in place. The idle rig is layered: `head-back` < `body` < `head` + `iris-l/r` + `lids`.
+  - Talks to the rest by events only: listens to `kfx:beat` / `kfx:drop` (from `fx.js`), sends `kora:watch` with an episode id (handled in `app.js`). Closing the corner peek is remembered in `localStorage` (`korafielout_kora_quiet`).
+  - Under reduced motion he only changes pose when tapped. New art needs new file names (`/assets/*` is immutable).
 - `admin.html` — Admin dashboard for updating KV view counts, site config, and viewing viewer suggestions (uses `styles.css` + `data.js`).
 - `functions/api/` — Cloudflare Pages Functions:
   - `views.js` — Aggregates KV / optional Sheet CSV / optional YouTube API v3 view counts (`GET`) and updates KV (`POST`, requires `ADMIN_PASSWORD`).
@@ -57,9 +66,9 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
    - Wrap numeric formation strings (`4-4-2`, `4-3-3`, `3-5-2`) in `<bdi dir="ltr">...</bdi>` inside Arabic labels so digits are never reversed.
    - Keep `#theme-progress-track` with `dir="ltr"`.
 4. **Cache Busting:**
-   - Whenever you edit `styles.css`, `data.js`, or `app.js`, bump its `?v=` query parameter in `index.html`.
+   - Whenever you edit `styles.css`, `data.js`, `app.js`, `fx.css`, `fx.js`, `mascot.css`, or `mascot.js`, bump its `?v=` query parameter in `index.html`.
 5. **Responsive & Visual Checks:**
    - Verify both Desktop (`1440×900`) and Mobile (`390×844`) have zero horizontal overflow (`scrollWidth <= innerWidth`), zero JS console errors, and no overlap between `.sports-ticker`, `.quick-nav`, and the `🏆 نادي المليون` `.milestone-chip`.
 6. **Git Hygiene:**
    - `assets/ep13_cover.jpg` is intentionally untracked — do not stage, commit, or delete it.
-   - Syntax-check JS after edits: `node --check data.js && node --check app.js`.
+   - Syntax-check JS after edits: `node --check data.js && node --check app.js && node --check fx.js && node --check mascot.js`.

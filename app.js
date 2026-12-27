@@ -591,6 +591,11 @@
       });
     });
 
+    // The mascot (mascot.js) asks for an episode by id
+    document.addEventListener('kora:watch', function (event) {
+      openWatchModal(byId[event.detail]);
+    });
+
     document.querySelectorAll('[data-sources-ep]').forEach(function (el) {
       el.addEventListener('click', function () {
         const epId = el.getAttribute('data-sources-ep');
@@ -1133,6 +1138,7 @@
       { key: 'gk', cssMod: '', items: startingXI.slice(defEnd, defEnd + fmt.gk), pos: 'حارس' }
     ];
 
+    const pitchBefore = window.KFX ? window.KFX.capturePitch(grid) : null;
     grid.innerHTML = '';
     grid.className = 'tactical-arena';
 
@@ -1312,6 +1318,7 @@
     if (Object.keys(latestViewsMap).length > 0) {
       applyEpisodeViewsMap(latestViewsMap, featuredEpisode);
     }
+    if (window.KFX) window.KFX.enterPitch(grid, pitchBefore);
   }
 
   /* ==========================================================================
@@ -1386,7 +1393,9 @@
       listEl.appendChild(link);
     });
 
+    const flipCover = window.KFX ? window.KFX.liftCover(episode) : null;
     openModal('watch-modal');
+    if (flipCover) flipCover();
   }
 
   /* ==========================================================================
@@ -1553,41 +1562,17 @@
     const audio = document.getElementById('theme-audio');
     const toggleBtn = document.getElementById('theme-toggle-btn');
     const toggleIcon = document.getElementById('theme-toggle-icon');
-    const labelEl = document.getElementById('theme-label');
     const timeEl = document.getElementById('theme-time');
     const trackEl = document.getElementById('theme-progress-track');
     const fillEl = document.getElementById('theme-progress-fill');
-    const collapseBtn = document.getElementById('theme-collapse-btn');
+    const ringEl = document.getElementById('theme-ring-fill');
 
     if (!player || !audio || !toggleBtn || !toggleIcon) return;
 
-    const idleTitle = (config && config.title) || 'شغّل تتر كورة في الأوت';
-    const compactTitle = 'تتر البرنامج';
-    const playingTitle = (config && config.playingTitle) || 'جاري تشغيل تتر البرنامج';
     let totalDuration = (config && config.defaultDurationSeconds) || 121;
-    const isMobileInit =
-      window.matchMedia && window.matchMedia('(max-width: 719px)').matches;
 
     if (config && config.src && audio.getAttribute('src') !== config.src) {
       audio.src = config.src;
-    }
-
-    function setCollapsedUI(collapsed) {
-      player.classList.toggle('is-collapsed', collapsed);
-      if (collapseBtn) {
-        collapseBtn.textContent = collapsed ? '▴' : '—';
-        collapseBtn.setAttribute(
-          'aria-label',
-          collapsed ? 'تكبير مشغل التتر' : 'تصغير مشغل التتر'
-        );
-      }
-      if (labelEl) {
-        if (collapsed) {
-          labelEl.textContent = audio.paused ? compactTitle : 'جاري التشغيل';
-        } else {
-          labelEl.textContent = audio.paused ? idleTitle : playingTitle;
-        }
-      }
     }
 
     function syncDurationFromMetadata() {
@@ -1604,7 +1589,8 @@
 
       if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
       if (trackEl) trackEl.setAttribute('aria-valuenow', String(Math.round(pct)));
-      if (timeEl) timeEl.textContent = formatPlayerTime(current) + ' / ' + formatPlayerTime(duration);
+      if (ringEl) ringEl.style.strokeDashoffset = String(100 - pct);
+      if (timeEl) timeEl.textContent = formatPlayerTime(current);
     }
 
     function setPlayingUI(isPlaying) {
@@ -1612,41 +1598,17 @@
       toggleBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
       toggleBtn.setAttribute('aria-label', isPlaying ? 'إيقاف تتر كورة في الأوت' : 'تشغيل تتر كورة في الأوت');
       setIcon(toggleIcon, isPlaying ? 'pause' : 'play');
-      if (labelEl) {
-        if (player.classList.contains('is-collapsed')) {
-          labelEl.textContent = isPlaying ? 'جاري التشغيل' : compactTitle;
-        } else {
-          labelEl.textContent = isPlaying ? playingTitle : idleTitle;
-        }
-      }
     }
 
     setPlayingUI(false);
-    setCollapsedUI(Boolean(isMobileInit));
     if (audio.readyState >= 1) {
       syncDurationFromMetadata();
     } else {
       updateTimeAndBar();
     }
 
-    if (collapseBtn) {
-      collapseBtn.addEventListener('click', function (event) {
-        event.stopPropagation();
-        setCollapsedUI(!player.classList.contains('is-collapsed'));
-      });
-    }
-
-    player.addEventListener('click', function (event) {
-      if (!player.classList.contains('is-collapsed')) return;
-      if (event.target === toggleBtn || toggleBtn.contains(event.target)) return;
-      setCollapsedUI(false);
-    });
-
     toggleBtn.addEventListener('click', function () {
       if (audio.paused) {
-        if (player.classList.contains('is-collapsed')) {
-          setCollapsedUI(false);
-        }
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise
@@ -2221,6 +2183,7 @@
 
   function closeModal(modal) {
     if (!modal || modal.hidden) return;
+    if (window.KFX) window.KFX.returnCover(modal);
     modal.hidden = true;
     document.body.style.overflow = '';
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
@@ -2967,13 +2930,18 @@
         }
       });
       if (sum > 0) {
-        animateStatNumber(totalViewsEl, sum, '+');
         const tileEl = document.getElementById('stat-views-tile');
         const chipEl = document.getElementById('stat-milestone-chip');
         if (sum >= 1000000) {
           if (tileEl) tileEl.classList.add('is-million');
           if (chipEl) chipEl.hidden = false;
         }
+        const celebrating =
+          sum >= 1000000 &&
+          tileEl &&
+          window.KFX &&
+          window.KFX.millionRun(totalViewsEl, sum, tileEl, chipEl);
+        if (!celebrating) animateStatNumber(totalViewsEl, sum, '+');
       }
     }
   }
