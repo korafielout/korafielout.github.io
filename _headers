@@ -22,6 +22,9 @@
 /fx.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/sfx.js
+  Cache-Control: public, max-age=0, must-revalidate
+
 /fx.css
   Cache-Control: public, max-age=0, must-revalidate
 

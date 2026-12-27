@@ -437,7 +437,8 @@
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      const ctx = new AudioCtx();
+      // Share the effects' context: browsers allow only a few per page
+      const ctx = (window.KSFX && window.KSFX.context()) || new AudioCtx();
       const osc = ctx.createOscillator();
       const lfo = ctx.createOscillator();
       const lfoGain = ctx.createGain();
@@ -1202,6 +1203,7 @@
         picked.classList.add('is-roulette-active');
         picked.scrollIntoView({ behavior: 'smooth', block: 'center' });
         step += 1;
+        if (window.KSFX) window.KSFX.play('tick', { step: step / totalSteps });
         if (step < totalSteps) {
           setTimeout(spin, 80 + step * 18);
         } else {
@@ -1223,7 +1225,9 @@
     const muteBtn = document.createElement('button');
     muteBtn.type = 'button';
     muteBtn.className = 'whistle-mute-btn';
-    muteBtn.title = 'تشغيل / كتم صفارة الحكم';
+    muteBtn.title = 'تشغيل / كتم أصوات الموقع';
+    muteBtn.setAttribute('aria-label', 'كتم أصوات الموقع');
+    muteBtn.setAttribute('aria-pressed', String(isWhistleMuted()));
     muteBtn.textContent = isWhistleMuted() ? '🔇' : '🔊';
     muteBtn.addEventListener('click', function () {
       const nextMuted = !isWhistleMuted();
@@ -1231,6 +1235,8 @@
         localStorage.setItem('korafielout_whistle_muted', nextMuted ? '1' : '0');
       } catch (_) {}
       muteBtn.textContent = nextMuted ? '🔇' : '🔊';
+      muteBtn.setAttribute('aria-pressed', String(nextMuted));
+      if (nextMuted && window.KSFX) window.KSFX.hush();
       if (!nextMuted) playRefereeWhistle();
     });
 

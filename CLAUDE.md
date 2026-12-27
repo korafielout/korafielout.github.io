@@ -40,6 +40,7 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
   - Intro kick (`#kfx-overlay`, once per session via `sessionStorage`, tap to skip), pitch line-up drop-in + formation-change run, cover-flip into `#watch-modal`, and the `نادي المليون` count-up + confetti.
   - Theme show: while `#theme-audio` plays, a silhouette crowd (pre-painted rows that only move), light beams (in front of the content on phones), edge glow, dancing cards, logo/button bounce and drum syllables follow the 99 BPM beat grid and real drum hits in `assets/theme-beat.json` (precomputed from `assets/theme.mp3`; regenerate it if the song changes, under a new file name because `/assets/*` is cached as immutable).
   - `app.js` only calls it through `window.KFX`, which is `undefined` under `prefers-reduced-motion`; always guard calls so the page works without it.
+- `sfx.js` — Sound effects for the motion layer (`window.KSFX`, must load before `fx.js`): synthesized with Web Audio, no files. Silent before the first tap (browser rule), while the theme plays, and when the pitch 🔊 button is muted (`korafielout_whistle_muted`, shared with the referee whistle). Loudness: `VOLUME` at the top.
 - `admin.html` — Admin dashboard for updating KV view counts, site config, and viewing viewer suggestions (uses `styles.css` + `data.js`).
 - `functions/api/` — Cloudflare Pages Functions:
   - `views.js` — Aggregates KV / optional Sheet CSV / optional YouTube API v3 view counts (`GET`) and updates KV (`POST`, requires `ADMIN_PASSWORD`).
@@ -62,9 +63,9 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
    - Wrap numeric formation strings (`4-4-2`, `4-3-3`, `3-5-2`) in `<bdi dir="ltr">...</bdi>` inside Arabic labels so digits are never reversed.
    - Keep `#theme-progress-track` with `dir="ltr"`.
 4. **Cache Busting:**
-   - Whenever you edit `styles.css`, `data.js`, `app.js`, `fx.css`, or `fx.js`, bump its `?v=` query parameter in `index.html`.
+   - Whenever you edit `styles.css`, `data.js`, `app.js`, `fx.css`, `fx.js`, or `sfx.js`, bump its `?v=` query parameter in `index.html`.
 5. **Responsive & Visual Checks:**
    - Verify both Desktop (`1440×900`) and Mobile (`390×844`) have zero horizontal overflow (`scrollWidth <= innerWidth`), zero JS console errors, and no overlap between `.sports-ticker`, `.quick-nav`, and the `🏆 نادي المليون` `.milestone-chip`.
 6. **Git Hygiene:**
    - `assets/ep13_cover.jpg` is intentionally untracked — do not stage, commit, or delete it.
-   - Syntax-check JS after edits: `node --check data.js && node --check app.js && node --check fx.js`.
+   - Syntax-check JS after edits: `node --check data.js && node --check app.js && node --check fx.js && node --check sfx.js`.

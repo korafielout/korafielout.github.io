@@ -13,6 +13,11 @@
   const root = document.documentElement;
   const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
+  /** Sound for a motion (sfx.js); silent when the file is missing, muted, or not allowed yet. */
+  function sound(name, options) {
+    if (window.KSFX) window.KSFX.play(name, options);
+  }
+
   function inViewport(rect) {
     return rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
   }
@@ -36,6 +41,7 @@
       queue.splice(0).forEach(function (fn) { fn(); });
     }
     function skip() {
+      if (!root.classList.contains('kfx-skip')) sound('kick');
       root.classList.add('kfx-skip');
       setTimeout(finish, 180);
     }
@@ -148,7 +154,9 @@
           rowObserver.unobserve(row);
           enteredRows[row.dataset.kfxRow] = true;
           row.classList.remove('kfx-wait');
-          row.querySelectorAll('.pitch-player-card').forEach(dropIn);
+          const landing = row.querySelectorAll('.pitch-player-card');
+          landing.forEach(dropIn);
+          sound('land', { count: landing.length });
           const half = markings.querySelector('[data-half="' + CHALK_BY_ROW[row.dataset.kfxRow] + '"]');
           if (half) half.classList.remove('kfx-undrawn');
         });
@@ -190,6 +198,8 @@
       if (move.swap) dropIn(move.card, 0);
       else runTo(move.card, move.dx, move.dy, order);
     });
+    if (moves.some(function (move) { return !move.swap; })) sound('run');
+    if (moves.some(function (move) { return move.swap; })) sound('land', { count: 1 });
   }
 
   /* ----------------------------------------------------- 3. Cover -> modal flip */
@@ -271,6 +281,7 @@
       }
 
       img.style.visibility = 'hidden';
+      sound('open');
       const ghost = makeGhost(episode, from);
       const out = ghost.el.animate(
         [
@@ -328,6 +339,7 @@
       );
       fade.onfinish = fade.oncancel = function () { leaving.remove(); };
 
+      sound('close');
       const ghost = makeGhost(current.episode, to);
       const back = ghost.el.animate(
         [
@@ -416,6 +428,7 @@
   }
 
   function celebrate(tile, chip) {
+    sound('million');
     if (chip) {
       chip.hidden = false;
       chip.animate(
@@ -455,10 +468,15 @@
 
     function count() {
       const start = performance.now();
+      let clicks = 0;
       function tick(now) {
         const p = Math.min(1, Math.max(0, now - start) / 1300);
         const eased = 1 - Math.pow(1 - p, 4);
         el.textContent = Math.round(million.target * eased).toLocaleString('en-US') + '+';
+        if (eased * 14 >= clicks + 1) {
+          clicks = Math.floor(eased * 14);
+          sound('tick', { step: eased });
+        }
         if (p < 1) {
           requestAnimationFrame(tick);
           return;
