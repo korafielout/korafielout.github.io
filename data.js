@@ -104,6 +104,7 @@ window.SHOW_DATA = {
       id: 'ep13-mentality-egypt',
       slug: 'ep13-mentality-egypt',
       format: 'short',
+      shortName: 'مش أهم واحد',
       title: 'مش أهم واحد! - ليه لعيب الكورة في مصر فوق القانون؟',
       cover: 'assets/ep13_cover.webp',
       duration: '02:50',
@@ -157,6 +158,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep11-amr-zaki',
+      shortName: 'عمرو زكي',
       title: 'عمرو زكي: أسطورة الـ 63 يوم ولغز الـ 250 مليون',
       cover: 'assets/ep11-amr-zaki.webp',
       badge: 'كشف حساب بالأرقام',
@@ -180,6 +182,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep10-qomsan-ahly',
+      shortName: 'قمصان',
       title: 'سامي قمصان: 5 من 5 بـ 15 جون.. ليه لسه مدرب طوارئ؟!',
       cover: 'assets/ep10_cover.jpg',
       badge: 'حلقة استثنائية',
@@ -202,6 +205,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep9-raphinha',
+      shortName: 'رافينيا',
       title: 'رافينيا: طردوه من الـ 30.. فرد وسابق ميسي بـ 7 أهداف!',
       cover: 'assets/ep9_cover.jpg',
       badge: 'حلقة استثنائية',
@@ -224,6 +228,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep8-salah-knockout',
+      shortName: 'صلاح',
       title: 'اختبار من 4 جولات لصلاح المنتهي: النتيجة 4-0 بالقاضية! | حلبة القاضية بالأرقام',
       cover: 'assets/ep8_cover.jpg',
       badge: 'تحليل بالأرقام',
@@ -246,6 +251,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep7-ghaly-gullit',
+      shortName: 'حسام غالي',
       title: 'رود خوليت عن حسام غالي: "أكبر فشل في مسيرتي!" | عنده كل حاجة إلا العقلية؟',
       cover: 'assets/ep7_cover.jpg',
       badge: 'الأكثر مشاهدة',
@@ -268,6 +274,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep6-amouta-ahly',
+      shortName: 'عموتة',
       title: 'الأهلي طرد الحسين عموتة بنسبة فوز 79%! اتظلم ولا خدعة؟ | كشف حساب بالأرقام',
       cover: 'assets/ep6_cover.jpg',
       badge: 'كشف حساب بالأرقام',
@@ -290,6 +297,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep5-mido-zidan',
+      shortName: 'ميدو وزيدان',
       title: 'ميدو ولا محمد زيدان؟! نفس الدقايق بس النتيجة صادمة!',
       cover: 'assets/ep5_cover.jpg',
       badge: 'مواجهة بالأرقام',
@@ -312,6 +320,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep4-motamed-gamal',
+      shortName: 'معتمد جمال',
       title: 'تكتيك معتمد جمال: عبقري.. ولا طوارئ؟!',
       cover: 'assets/ep4_cover.jpg',
       badge: 'تحليل بالأرقام',
@@ -334,6 +343,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep3-khatib',
+      shortName: 'الخطيب',
       title: 'الخطيب مع المنتخب: أسطورة الأهلي.. بس؟!',
       cover: 'assets/ep3_cover.jpg',
       badge: 'تحليل بالأرقام',
@@ -355,6 +365,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep-marmoush-trez',
+      shortName: 'مرموش',
       title: 'مرموش vs تريزيجيه: الفلوس ما كسبتش؟!',
       cover: 'assets/ep_marmoush_trez.jpg',
       badge: 'تحليل بالأرقام',
@@ -371,6 +382,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep-ahly-zamalek',
+      shortName: 'أهلي وزمالك',
       title: 'حقيقتين في مقتل! | الأهلي ولا الزمالك آخر 3 مواسم',
       cover: 'assets/ep_ahly_zamalek.jpg',
       badge: 'تحليل بالأرقام',
@@ -387,6 +399,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep-bassem-belal',
+      shortName: 'باسم وبلال',
       title: 'تاريخك كله 60 جون؟! باسم مرسي vs أحمد بلال',
       cover: 'assets/ep_bassem_belal.jpg',
       badge: 'الأكثر مشاهدة',
@@ -403,6 +416,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep-billion-squad',
+      shortName: 'فرقة المليار',
       title: 'فرقة المليار؟!',
       cover: 'assets/ep_billion_squad.jpg',
       badge: 'ملف خاص',
@@ -419,6 +433,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep-united',
+      shortName: 'اليونايتد',
       title: 'اليونايتد في التشامبيونشيب؟!',
       cover: 'assets/ep_united.jpg',
       badge: 'أرشيف الأرقام',

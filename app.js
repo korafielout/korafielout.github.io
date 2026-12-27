@@ -635,7 +635,7 @@
     if (isMotm) {
       const motmChip = document.createElement('span');
       motmChip.className = 'motm-chip';
-      motmChip.textContent = '⭐ رجل المباراة';
+      motmChip.innerHTML = '⭐<span class="motm-chip-label"> رجل المباراة</span>';
       card.appendChild(motmChip);
     }
 
@@ -666,7 +666,13 @@
 
     const title = document.createElement('h3');
     title.className = 'pitch-player-title';
-    title.textContent = ep.title;
+    // Phones show the lineup name on the pitch, everything else shows the full title
+    [['pitch-title-full', ep.title], ['pitch-title-short', ep.shortName || ep.title]].forEach(function (part) {
+      const span = document.createElement('span');
+      span.className = part[0];
+      span.textContent = part[1];
+      title.appendChild(span);
+    });
 
     const totalEpViews = getEpisodeTotalViews(ep);
     let heatChip = null;
@@ -1182,7 +1188,8 @@
     const rouletteBtn = document.createElement('button');
     rouletteBtn.type = 'button';
     rouletteBtn.className = 'comic-btn comic-btn--crimson pitch-roulette-btn';
-    rouletteBtn.textContent = '🎲 فاجئني بحلقة!';
+    rouletteBtn.innerHTML = '<span>🎲 فاجئني<span class="pitch-roulette-more"> بحلقة!</span></span>';
+    rouletteBtn.setAttribute('aria-label', 'فاجئني بحلقة');
     rouletteBtn.addEventListener('click', function () {
       const cards = Array.from(pitch.querySelectorAll('.pitch-player-card'));
       if (!cards.length) return;

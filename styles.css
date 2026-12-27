@@ -1788,7 +1788,7 @@ textarea {
 
 .tactical-arena {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   align-items: start;
 }
@@ -1902,7 +1902,7 @@ textarea {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-/* Mobile-first readable wrapped pitch rows (no ultra-cramped 5-col squish!) */
+/* Phones: real side-by-side lines (see the max-width: 759px block); wider screens: grid rows */
 .pitch-row {
   position: relative;
   z-index: 2;
@@ -1993,16 +1993,157 @@ textarea {
   min-height: 32px;
 }
 
-/* On mobile pitch view, keep cards clean and readable (Watch + Sources both sit inside Watch Modal) */
+.pitch-title-short { display: none; }
+
+/* Phones: the whole XI stands on one screen. Cards shrink to cover + lineup name + views;
+   the full title, platforms and sources are in the watch modal. */
 @media (max-width: 759px) {
-  .tactical-pitch .pitch-badge,
-  .tactical-pitch .pitch-player-actions,
-  .tactical-pitch .heat-chip {
-    display: none;
+  .tactical-pitch {
+    --line-gap: 6px;
+    margin-inline: -8px;
+    padding: 14px 8px 22px;
+    gap: 13px;
+  }
+
+  .tactical-pitch-header { gap: 8px; }
+
+  .formation-btn {
+    min-width: 44px;
+    min-height: 40px;
+    padding: 4px;
+    white-space: nowrap;
+  }
+
+  .pitch-controls-bar { flex-wrap: nowrap; }
+  .pitch-roulette-btn { min-width: 0; min-height: 48px; padding: 6px 4px; white-space: nowrap; }
+  .pitch-roulette-more { display: none; }
+  .whistle-mute-btn { min-width: 48px; min-height: 48px; }
+
+  .tactical-pitch .pitch-row {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: var(--line-gap);
   }
 
   .tactical-pitch .pitch-player-card {
-    max-width: 158px;
+    width: calc((100% - 3 * var(--line-gap)) / 4);
+    max-width: 104px;
+  }
+
+  .tactical-pitch .pitch-row--mid-5 .pitch-player-card {
+    width: calc((100% - 4 * var(--line-gap)) / 5);
+  }
+
+  .tactical-pitch .pitch-row--fwd,
+  .tactical-pitch .pitch-row--mid-3,
+  .tactical-pitch .pitch-row--def-3 { gap: 22px; }
+
+  /* Wide players push up, central players sit deeper; a front three is the other way round */
+  .pitch-row--mid .pitch-player-card:not(:first-child):not(:last-child),
+  .pitch-row--def .pitch-player-card:not(:first-child):not(:last-child),
+  .pitch-row--fwd-3 .pitch-player-card:not(:nth-child(2)) { margin-top: 14px; }
+
+  .tactical-pitch .pitch-player-card,
+  .bench-card .bench-list .pitch-player-card {
+    padding: 0;
+    gap: 0;
+    border-width: 2px;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+
+  .tactical-pitch .poster-frame,
+  .bench-card .bench-list .poster-frame {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .tactical-pitch .pitch-player-body,
+  .bench-card .bench-list .pitch-player-body {
+    align-items: center;
+    gap: 0;
+    padding: 3px 2px 4px;
+    border-top: 2px solid var(--ink);
+    text-align: center;
+  }
+
+  .tactical-pitch .pitch-badge,
+  .tactical-pitch .pitch-player-actions,
+  .tactical-pitch .heat-chip,
+  .tactical-pitch .pitch-title-full,
+  .tactical-pitch .ovr-chip-pos,
+  .tactical-pitch .motm-chip-label,
+  .bench-card .bench-list .pitch-badge,
+  .bench-card .bench-list .pitch-player-actions,
+  .bench-card .bench-list .heat-chip,
+  .bench-card .bench-list .pitch-title-full,
+  .bench-card .bench-list .ovr-chip-pos { display: none; }
+
+  .tactical-pitch .pitch-title-short,
+  .bench-card .bench-list .pitch-title-short { display: inline; }
+
+  .tactical-pitch .pitch-player-title,
+  .bench-card .bench-list .pitch-player-title {
+    width: 100%;
+    font-size: clamp(0.64rem, 3vw, 0.76rem);
+    line-height: 1.45;
+  }
+
+  .tactical-pitch .pitch-row--mid-5 .pitch-player-title { font-size: clamp(0.56rem, 2.6vw, 0.7rem); }
+
+  .tactical-pitch .pitch-views-pill,
+  .bench-card .bench-list .pitch-views-pill {
+    align-self: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: clamp(0.56rem, 2.6vw, 0.66rem);
+    line-height: 1.4;
+  }
+
+  .tactical-pitch .views-live-dot,
+  .tactical-pitch .views-counter-label,
+  .bench-card .bench-list .views-live-dot,
+  .bench-card .bench-list .views-counter-label { display: none; }
+
+  .tactical-pitch .ovr-chip,
+  .bench-card .bench-list .ovr-chip {
+    top: 3px;
+    inset-inline-start: 3px;
+    min-width: 0;
+    padding: 1px 4px;
+    border-radius: 5px;
+  }
+
+  .tactical-pitch .ovr-chip-num,
+  .bench-card .bench-list .ovr-chip-num { font-size: 0.72rem; }
+
+  .tactical-pitch .motm-chip {
+    top: 3px;
+    inset-inline-end: 3px;
+    padding: 1px 4px;
+    font-size: 0.66rem;
+  }
+
+  /* The bench is a bench: one line, swiped sideways once it is longer than the screen */
+  .bench-card { padding: 12px 10px; }
+
+  .bench-card .bench-list {
+    display: flex;
+    gap: 8px;
+    margin: 0 -10px;
+    padding: 2px 10px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .bench-card .bench-list .pitch-player-card {
+    flex: none;
+    width: calc((100% - 24px) / 4);
+    min-width: 74px;
+    scroll-snap-align: center;
   }
 }
 

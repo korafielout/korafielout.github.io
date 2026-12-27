@@ -18,6 +18,7 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
   - Hall of Fame (`#hall-of-fame-section`), Footer, Modals (`#watch-modal`, `#sources-modal`, `#suggest-modal`), and compact round Theme Player (`#theme-player`).
 - `data.js` — Single source of truth (`window.SHOW_DATA`):
   - `brand`, `themeAudio`, `upcomingTrailer`, `platforms`, `spotlights` (`longId`, `shortId`), `episodes`, `hallOfFame`.
+  - `shortName` (optional, about 12 characters) is the lineup name under each card on phones; without it the full title is cut with an ellipsis.
   - `featuredEpisode` is intentionally `null` and `featuredEpisodes` is `[]` (legacy featured section was removed; `ep11-amr-zaki` lives strictly in the archive).
 - `app.js` — Vanilla JS controller:
   - Dynamically populates the sports ticker from `data.js` + live views.
@@ -34,7 +35,7 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
   - Palette: `--bg-deep: #0b0914`, `--bg-mid: #171024`, `--bg-card: #1d152e`, `--crimson: #d91e36`, `--gold-bright: #ffbe0b`, `--gold: #f5a623`, `--cream: #f7efe2`, `--ink: #000000`.
   - Font: Google Fonts `Cairo` (700, 800, 900).
   - Desktop container expands to `max-width: 1140px` at `>= 1200px`.
-  - Mobile (`< 760px`) wraps pitch rows to readable 2-column cards (`calc(50% - 6px)`), keeps `.motm-chip` inside card bounds, and renders Bench as a 2-column grid.
+  - Mobile (`< 760px`) shows the real formation: every pitch line stays on one row (up to 5 across), cards shrink to cover + `shortName` + views, and the Bench is a single swipeable row. Full titles and actions are in the watch modal.
 - `fx.js` + `fx.css` — Motion layer (loaded by `index.html` only; `fx.js` must load before `app.js`):
   - Intro kick (`#kfx-overlay`, once per session via `sessionStorage`, tap to skip), pitch line-up drop-in + formation-change run, cover-flip into `#watch-modal`, and the `نادي المليون` count-up + confetti.
   - Theme show: while `#theme-audio` plays, crowd canvas, light beams, dancing cards, logo/button bounce and drum syllables follow the 99 BPM beat grid and real drum hits in `assets/theme-beat.json` (precomputed from `assets/theme.mp3`; regenerate it if the song changes, under a new file name because `/assets/*` is cached as immutable).
