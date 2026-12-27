@@ -582,15 +582,20 @@
       return 0;
     });
 
-    // If featured episode fell outside top 11 because it's brand new (0 views), swap it in for slot 11
-    if (featuredEpisode && sorted.length > 11) {
-      const featIdx = sorted.findIndex(function (e) {
-        return e.id === featuredEpisode.id;
+    // Keep newly pinned episodes (e.g. ep13) and the featured episode inside Starting XI even before views accrue
+    if (sorted.length > 11) {
+      const pinnedList = sorted.filter(function (e) {
+        return e.pinnedInXI || (featuredEpisode && e.id === featuredEpisode.id);
       });
-      if (featIdx >= 11) {
-        const featItem = sorted.splice(featIdx, 1)[0];
-        sorted.splice(10, 0, featItem);
-      }
+      pinnedList.forEach(function (pinnedItem, offset) {
+        const idx = sorted.findIndex(function (e) {
+          return e.id === pinnedItem.id;
+        });
+        if (idx >= 11) {
+          sorted.splice(idx, 1);
+          sorted.splice(Math.max(0, 10 - offset), 0, pinnedItem);
+        }
+      });
     }
 
     const startingXI = sorted.slice(0, 11);

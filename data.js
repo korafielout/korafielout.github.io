@@ -175,6 +175,31 @@ window.SHOW_DATA = {
   },
   episodes: [
     {
+      id: 'ep13-mentality-egypt',
+      slug: 'ep13-mentality-egypt',
+      title: 'مش أهم واحد! - ليه لعيب الكورة في مصر فوق القانون؟',
+      cover: 'assets/ep13_cover.webp',
+      duration: '02:50',
+      badge: 'أحدث حلقة قصيرة',
+      pinnedInXI: true,
+      summary:
+        'الشحات اتعاقب بـ 20 ألف جنيه، يعني أجر 13 ساعة ونص شغل. ولاعب في الدرجة التالتة خد 8 ماتشات فورا من غير تظلمات. وفي أوروبا نفس الغلطة بتكلفك أسبوعين مرتب إجباري، يعني أكتر من 110 ضعف غرامة الدوري المصري.',
+      links: {
+        youtube: 'https://youtube.com/shorts/533KDWdWdW0',
+        tiktok: 'https://www.tiktok.com/@korafielout/video/7724014853861510420',
+        instagram: 'https://www.instagram.com/reel/DhdTr9etP8m/?lqvp=MzRlODBiNWFlZA==',
+        facebook: 'https://www.facebook.com/reel/1332113825758340',
+        x: 'https://x.com/korafielout'
+      },
+      views: { youtube: 0, tiktok: 0, instagram: 0, facebook: 0, x: 0 },
+      stats: { likes: 0, comments: 0, shares: 0, saves: 0 },
+      sources: [
+        'لوائح لجنة المسابقات ورابطة الأندية المصرية المحترفة: عقوبات واقعة حسين الشحات ومحمد الشيبي (20 ألف جنيه)',
+        'قواعد الانضباط والأجور في الدوريات الأوروبية الكبرى: خصم أسبوعين مرتب إجباري للسلوك غير الرياضي',
+        'تصريح محمد عبد المنعم بعد انتقاله إلى نيس الفرنسي حول مكانة وقيمة اللاعب مقارنة ببقية المهن'
+      ]
+    },
+    {
       id: 'ep11-amr-zaki',
       title: 'عمرو زكي: أسطورة الـ 63 يوم ولغز الـ 250 مليون',
       cover: 'assets/ep11-amr-zaki.webp',
