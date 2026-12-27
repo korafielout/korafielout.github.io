@@ -36,6 +36,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Phones: the page moves up and down only. A slight accidental pinch used to leave it loose sideways */
+@media (max-width: 759px) {
+  body { touch-action: pan-y; }
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -1685,6 +1690,25 @@ textarea {
   transform: translate(-50%, -50%) scale(1.08);
 }
 
+/* Phones: same corner tag as the spotlight covers */
+@media (max-width: 759px) {
+  .long-archive-play-btn,
+  .long-archive-thumb-btn:hover .long-archive-play-btn {
+    top: auto;
+    left: auto;
+    right: 10px;
+    bottom: 10px;
+    width: 46px;
+    height: 40px;
+    border: var(--border-comic);
+    border-radius: 10px;
+    background: var(--gold-bright);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(-4deg);
+  }
+}
+
 .long-archive-duration-pill {
   position: absolute;
   bottom: 8px;
@@ -3155,6 +3179,15 @@ textarea {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: var(--cream);
+}
+
+/* Phones: while playing only a small ball stays (its ring shows the progress), so the crowd is visible */
+@media (max-width: 759px) {
+  .theme-player.is-playing { bottom: 10px; left: 10px; }
+  .theme-player.is-playing .theme-toggle-btn { width: 44px; height: 44px; }
+  .theme-player.is-playing .theme-toggle-icon { width: 22px; height: 22px; }
+  .theme-player.is-playing .theme-toggle-icon svg { width: 11px; height: 11px; }
+  .theme-player.is-playing .theme-live { display: none; }
 }
 
 /* ==========================================================================

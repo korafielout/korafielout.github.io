@@ -29,7 +29,7 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
   - Pins up to 2 `pinnedInXI: true` short episodes inside the Starting XI (slots `0..10`) under default `views` sort.
   - `openWatchModal` clears `thumbEl.removeAttribute('src')` before setting the new episode cover and includes a working `"مصادر الأرقام"` button.
   - `openSourcesModal` converts URLs in source strings into clickable `<a class="source-link" target="_blank" rel="noopener noreferrer">`.
-  - Theme player is a single 54px round button with a progress ring; the seek bar + time appear only while `.is-playing`. Uses `dir="ltr"` on `#theme-progress-track`.
+  - Theme player is a single 54px round button with a progress ring; the seek bar + time appear only while `.is-playing`, and on phones only a 44px ball with the ring stays. Phones are locked to vertical panning (viewport `maximum-scale=1` + `touch-action: pan-y` on `body`). Uses `dir="ltr"` on `#theme-progress-track`.
   - Skips `/api/polls` and `/api/config` fetches when `#opinion-section` and `#next-episode-vote-section` are absent.
 - `styles.css` — Mobile-first RTL **Comic-Book Sports** design system:
   - Palette: `--bg-deep: #0b0914`, `--bg-mid: #171024`, `--bg-card: #1d152e`, `--crimson: #d91e36`, `--gold-bright: #ffbe0b`, `--gold: #f5a623`, `--cream: #f7efe2`, `--ink: #000000`.

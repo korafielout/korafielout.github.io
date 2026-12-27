@@ -104,7 +104,7 @@ window.SHOW_DATA = {
       id: 'ep13-mentality-egypt',
       slug: 'ep13-mentality-egypt',
       format: 'short',
-      shortName: 'مش أهم واحد',
+      shortName: 'عبد المنعم',
       title: 'مش أهم واحد! - ليه لعيب الكورة في مصر فوق القانون؟',
       cover: 'assets/ep13_cover.webp',
       duration: '02:50',
@@ -416,7 +416,7 @@ window.SHOW_DATA = {
     },
     {
       id: 'ep-billion-squad',
-      shortName: 'فرقة المليار',
+      shortName: 'تشيلسي',
       title: 'فرقة المليار؟!',
       cover: 'assets/ep_billion_squad.jpg',
       badge: 'ملف خاص',
