@@ -30,29 +30,46 @@
       return function (fn) { fn(); };
     }
 
+    const WAIT = 5000; // no tap: the ball kicks itself, silently
     let done = false;
+    let kickedAt = 0;
     const queue = [];
+
+    function kick() {
+      if (kickedAt) return;
+      kickedAt = performance.now();
+      root.classList.remove('kfx-await');
+      sound('kick');
+      sound('smash');
+      setTimeout(finish, 2600);
+    }
 
     function finish() {
       if (done) return;
       done = true;
-      window.removeEventListener('keydown', skip);
+      window.removeEventListener('keydown', kickOrSkip);
       overlay.remove();
       queue.splice(0).forEach(function (fn) { fn(); });
     }
     function skip() {
-      if (!root.classList.contains('kfx-skip')) sound('kick');
       root.classList.add('kfx-skip');
       setTimeout(finish, 180);
     }
 
-    overlay.addEventListener('pointerdown', skip);
-    overlay.addEventListener('wheel', skip, { passive: true });
-    window.addEventListener('keydown', skip);
+    // The first tap kicks, a later one skips the rest (not the second half of a double tap)
+    function kickOrSkip() {
+      if (!kickedAt) kick();
+      else if (performance.now() - kickedAt > 350) skip();
+    }
+
+    // pointerup, not pointerdown: that is when the browser starts allowing sound
+    overlay.addEventListener('pointerup', kickOrSkip);
+    overlay.addEventListener('wheel', kickOrSkip, { passive: true });
+    window.addEventListener('keydown', kickOrSkip);
+    setTimeout(kick, WAIT);
     overlay.addEventListener('animationend', function (event) {
       if (event.target === overlay) finish();
     });
-    setTimeout(finish, 2600);
 
     return function (fn) {
       if (done) fn();

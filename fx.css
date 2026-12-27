@@ -142,7 +142,38 @@
 .kfx-intro .hero-title { animation: kfxHeroPop 0.5s calc(var(--kfx-d) + 0.1s) both; }
 .kfx-intro .hero-badge { animation-delay: calc(var(--kfx-d) + 0.24s); }
 
-/* Tap anywhere: jump straight to the page */
+/* Before the kick: the ball waits for the visitor's tap (browsers allow sound only after one).
+   fx.js removes .kfx-await on the tap, or by itself after a few seconds. */
+.kfx-tap { display: none; }
+
+.kfx-await .kfx-overlay { animation: kfxOverlaySafety 9s linear forwards; }
+.kfx-await .kfx-half,
+.kfx-await .kfx-sky,
+.kfx-await .kfx-stage,
+.kfx-await .kfx-ball svg,
+.kfx-await .kfx-flash { animation: none; }
+.kfx-await .kfx-boom { animation: none; opacity: 0; }
+.kfx-await .kfx-lines { animation: none; opacity: 0.35; }
+.kfx-await .kfx-ball { animation: kfxBallWait 0.9s ease-in-out infinite alternate; }
+
+.kfx-await .kfx-tap {
+  display: block;
+  top: calc(50% + 21vmin);
+  padding: 4px 20px;
+  border: var(--border-comic);
+  border-radius: 10px;
+  background: var(--gold-bright);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  direction: rtl;
+  font-size: clamp(1.4rem, 7vw, 2.2rem);
+  font-weight: 900;
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: kfxTapHint 0.9s ease-in-out infinite alternate;
+}
+
+/* Tap during the kick: jump straight to the page */
 .kfx-intro.kfx-skip { --kfx-d: 0s; }
 .kfx-intro.kfx-skip .kfx-overlay {
   opacity: 0;
@@ -152,6 +183,18 @@
 @keyframes kfxOverlayEnd {
   0%, 99% { visibility: visible; }
   100% { visibility: hidden; pointer-events: none; }
+}
+@keyframes kfxOverlaySafety {
+  0%, 99% { visibility: visible; }
+  100% { visibility: hidden; pointer-events: none; }
+}
+@keyframes kfxBallWait {
+  from { transform: translateY(0) scale(0.42, 0.4); }
+  to { transform: translateY(-5vmin) scale(0.42) rotate(14deg); }
+}
+@keyframes kfxTapHint {
+  from { transform: rotate(-3deg) scale(1); }
+  to { transform: rotate(-3deg) scale(1.08); }
 }
 @keyframes kfxRipUp { to { transform: translateY(-60%) rotate(-3deg); } }
 @keyframes kfxRipDown { to { transform: translateY(60%) rotate(-3deg); } }
@@ -163,10 +206,8 @@
   100% { transform: scale(1.25); opacity: 0; }
 }
 @keyframes kfxBall {
-  0% { transform: translate(34vw, -30vh) scale(0.03); }
-  30% { transform: translate(24vw, -31vh) scale(0.09); }
-  55% { transform: translate(13vw, -22vh) scale(0.24); }
-  78% { transform: translate(5vw, -9vh) scale(0.72); }
+  0% { transform: translate(0, 0) scale(0.42); animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1); }
+  45% { transform: translate(17vw, -27vh) scale(0.13); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
   94% { transform: translate(0, 0) scale(2.1); opacity: 1; }
   100% { transform: translate(0, 0) scale(2.4); opacity: 0; }
 }

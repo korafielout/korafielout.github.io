@@ -56,7 +56,7 @@
     />
 
     <link rel="stylesheet" href="styles.css?v=46" />
-    <link rel="stylesheet" href="fx.css?v=3" />
+    <link rel="stylesheet" href="fx.css?v=4" />
     <script>
       // Intro plays once per session, never on deep links or with reduced motion
       try {
@@ -65,14 +65,14 @@
           !sessionStorage.getItem('korafielout_intro') &&
           !matchMedia('(prefers-reduced-motion: reduce)').matches
         ) {
-          document.documentElement.classList.add('kfx-intro');
+          document.documentElement.classList.add('kfx-intro', 'kfx-await');
           sessionStorage.setItem('korafielout_intro', '1');
         }
       } catch (_) {}
     </script>
     <script src="data.js?v=31" defer></script>
-    <script src="sfx.js?v=1" defer></script>
-    <script src="fx.js?v=5" defer></script>
+    <script src="sfx.js?v=2" defer></script>
+    <script src="fx.js?v=6" defer></script>
     <script src="app.js?v=30" defer></script>
   </head>
   <body>
@@ -98,6 +98,7 @@
           </svg>
           <span class="kfx-boom-text">أوووت!</span>
         </div>
+        <span class="kfx-tap">شوط الكورة!</span>
       </div>
       <div class="kfx-flash"></div>
     </div>

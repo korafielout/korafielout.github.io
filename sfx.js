@@ -70,6 +70,13 @@
       tone(ctx, out, t, { type: 'triangle', from: 230, to: 62, glide: 0.09, length: 0.26, peak: 0.85 });
       noise(ctx, out, t, { from: 1700, to: 500, length: 0.06, peak: 0.6 });
     },
+    // Intro: the ball slams into the screen 0.6s after the kick, and the stands react
+    smash: function (ctx, out, t) {
+      noise(ctx, out, t + 0.12, { from: 420, to: 2600, length: 0.5, attack: 0.44, peak: 0.4, q: 1.2 });
+      tone(ctx, out, t + 0.6, { type: 'triangle', from: 260, to: 48, length: 0.42, peak: 0.9 });
+      noise(ctx, out, t + 0.6, { filter: 'lowpass', from: 5200, to: 500, length: 0.24, peak: 0.6 });
+      noise(ctx, out, t + 0.66, { from: 900, to: 520, length: 1.1, attack: 0.16, peak: 0.42, q: 0.8 });
+    },
     // Cards of one line landing on the grass; same timing as dropIn() in fx.js
     land: function (ctx, out, t, o) {
       const count = Math.min(5, o.count || 1);
@@ -99,8 +106,8 @@
     // Roulette and counter clicks; `step` 0 to 1 raises the pitch
     tick: function (ctx, out, t, o) {
       const step = o.step || 0;
-      tone(ctx, out, t, { type: 'square', from: 520 + step * 520, length: 0.045, peak: 0.1 });
-      noise(ctx, out, t, { from: 3200, length: 0.02, peak: 0.16 });
+      tone(ctx, out, t, { type: 'square', from: 520 + step * 520, length: 0.05, peak: 0.24 });
+      noise(ctx, out, t, { from: 3200, length: 0.025, peak: 0.4 });
     },
     // Million club: the stamp hits, then the stands go up
     million: function (ctx, out, t) {
@@ -120,7 +127,7 @@
   let ctx = null;
   let bus = null;
   let unlockedAt = 0;
-  let pending = null; // an effect asked for by the very tap that unlocks sound
+  let pending = null; // an effect asked for by the very key press that unlocks sound
   const theme = document.getElementById('theme-audio');
 
   function isMuted() {
