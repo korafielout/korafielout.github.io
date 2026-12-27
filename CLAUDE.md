@@ -41,6 +41,7 @@ Static Arabic (`dir="rtl"`) football-analytics & comic-book show hub deployed on
   - Theme show: while `#theme-audio` plays, a silhouette crowd (pre-painted rows that only move), light beams (in front of the content on phones), edge glow, dancing cards, logo/button bounce and drum syllables follow the 99 BPM beat grid and real drum hits in `assets/theme-beat.json` (precomputed from `assets/theme.mp3`; regenerate it if the song changes, under a new file name because `/assets/*` is cached as immutable).
   - `app.js` only calls it through `window.KFX`, which is `undefined` under `prefers-reduced-motion`; always guard calls so the page works without it.
 - `sfx.js` — Sound effects for the motion layer (`window.KSFX`, must load before `fx.js`): synthesized with Web Audio, no files. Silent before the first tap (browser rule), while the theme plays, and when the pitch 🔊 button is muted (`korafielout_whistle_muted`, shared with the referee whistle). Loudness: `VOLUME` at the top.
+- `assets/share-logo.jpg` — Link preview image (`og:image` / `twitter:image`, 1200×630, logo centered). It is the show logo on purpose, not an episode cover; use a new file name when it changes, because apps cache previews.
 - `admin.html` — Admin dashboard for updating KV view counts, site config, and viewing viewer suggestions (uses `styles.css` + `data.js`).
 - `functions/api/` — Cloudflare Pages Functions:
   - `views.js` — Aggregates KV / optional Sheet CSV / optional YouTube API v3 view counts (`GET`) and updates KV (`POST`, requires `ADMIN_PASSWORD`).
